@@ -110,6 +110,35 @@ Form
 				CIField { name: "coefficientCiLevel" }
 			}
 		}
+		Group
+		{
+			title: qsTr("Model equations")
+			enabled: input.otherFamilyNotSelected
+
+			CheckBox
+			{
+				name: "equationTable"
+				label: qsTr("Systematic component")
+				checked: false
+				info: qsTr("Display the fitted model in vector notation on the link and response scales.")
+			}
+
+			CheckBox
+			{
+				name: "distributionTable"
+				label: qsTr("Random component")
+				checked: false
+				info: qsTr("Display the conditional distribution and its estimated variance.")
+			}
+
+			CheckBox
+			{
+				name: "percentileTable"
+				label: qsTr("Conditional percentiles")
+				checked: false
+				info: qsTr("Display the conditional cumulative distribution function, percentile formulas and R code.")
+			}
+		}
 	}
 
 	Section
