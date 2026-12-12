@@ -233,5 +233,5 @@ RegressionLinear <- function(
 
    # Options not given in the call get their default from the form, which can depend on the other options.
    options <- options[names(options) %in% names(match.call())[-1L]]
-   return(jaspBase::runWrappedAnalysis("jaspRegression", "RegressionLinear", "RegressionLinear.qml", options, version, TRUE))
+   return(jaspBase::runWrappedAnalysis("jaspRegressionPlus", "RegressionLinear", "RegressionLinear.qml", options, version, TRUE))
 }

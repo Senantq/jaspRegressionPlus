@@ -166,5 +166,5 @@ RegressionLinearBayesian <- function(
 
    # Options not given in the call get their default from the form, which can depend on the other options.
    options <- options[names(options) %in% names(match.call())[-1L]]
-   return(jaspBase::runWrappedAnalysis("jaspRegression", "RegressionLinearBayesian", "RegressionLinearBayesian.qml", options, version, TRUE))
+   return(jaspBase::runWrappedAnalysis("jaspRegressionPlus", "RegressionLinearBayesian", "RegressionLinearBayesian.qml", options, version, TRUE))
 }

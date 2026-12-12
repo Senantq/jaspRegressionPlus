@@ -16,7 +16,7 @@ addCommonQmlOptions <- function(options) {
 
   # If development path doesn't exist, try installed package path (for coverage testing)
   if (!dir.exists(root)) {
-    root <- system.file("qml", "common", package = "jaspRegression")
+    root <- system.file("qml", "common", package = "jaspRegressionPlus")
   }
 
   if (!dir.exists(root) || root == "") {

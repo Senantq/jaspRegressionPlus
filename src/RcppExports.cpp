@@ -12,7 +12,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // concordanceVector_cpp
 IntegerVector concordanceVector_cpp(const NumericVector& x, const NumericVector& y);
-RcppExport SEXP _jaspRegression_concordanceVector_cpp(SEXP xSEXP, SEXP ySEXP) {
+RcppExport SEXP _jaspRegressionPlus_concordanceVector_cpp(SEXP xSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -24,11 +24,11 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_jaspRegression_concordanceVector_cpp", (DL_FUNC) &_jaspRegression_concordanceVector_cpp, 2},
+    {"_jaspRegressionPlus_concordanceVector_cpp", (DL_FUNC) &_jaspRegressionPlus_concordanceVector_cpp, 2},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_jaspRegression(DllInfo *dll) {
+RcppExport void R_init_jaspRegressionPlus(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

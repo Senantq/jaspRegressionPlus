@@ -1,12 +1,12 @@
-Package: jaspRegression
+Package: jaspRegressionPlus
 Type: Package
-Title: Regression Module for JASP
+Title: Regression Plus Module for JASP
 Version: 0.96.5
 Date: 2022-10-05
-Author: JASP Team
-Website: jasp-stats.org
+Author: JASP Team, Quentin Sénant, and a LLM
+Website: https://github.com/Senantq/Pimp-My-JASP
 Maintainer: JASP Team <info@jasp-stats.org>
-Description: Evaluate the association between variables
+Description: Extended regression analyses for statistical interpretability, education and regression-based norming of psychometric tests in neuropsychology.
 License: GPL (>= 2)
 Encoding: UTF-8
 Imports:

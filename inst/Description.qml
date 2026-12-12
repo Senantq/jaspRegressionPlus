@@ -3,8 +3,8 @@ import JASP.Module
 
 Description
 {
-	title		: qsTr("Regression")
-	description	: qsTr("Evaluate the association between variables")
+	title		: qsTr("Regression Plus")
+	description: qsTr("Extended regression analyses for statistical interpretability, education and psychometric test norming.")
 	icon		: "analysis-classical-regression.svg"
 	hasWrappers	: true
 

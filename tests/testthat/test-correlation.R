@@ -243,7 +243,7 @@ test_that("Concordance function works", {
 
   testthat::expect_equal(
     concordanceVector(x, y),
-    jaspRegression:::concordanceVector_cpp(x, y))
+    jaspRegressionPlus:::concordanceVector_cpp(x, y))
 })
 
 test_that("Bootstrapping results match", {

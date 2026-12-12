@@ -9,10 +9,10 @@ test_that("Test that .glmCheckDataErrors requires a positive dependent variable 
   for (family in c("gamma", "inverseGaussian")) {
     options$family <- family
     expect_error(
-      jaspRegression:::.glmCheckDataErrors(data.frame(y = c(1.2, 0, 3.4)), options),
+      jaspRegressionPlus:::.glmCheckDataErrors(data.frame(y = c(1.2, 0, 3.4)), options),
       "require the dependent variable to be positive",
       class = "validationError"
     )
-    expect_no_error(jaspRegression:::.glmCheckDataErrors(data.frame(y = c(1.2, 0.5, 3.4)), options))
+    expect_no_error(jaspRegressionPlus:::.glmCheckDataErrors(data.frame(y = c(1.2, 0.5, 3.4)), options))
   }
 })
