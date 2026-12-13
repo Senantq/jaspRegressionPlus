@@ -1,5 +1,7 @@
 # Regression Plus for JASP
 
+[![DOI](https://zenodo.org/badge/github/1494461492.svg)](https://doi.org/10.5281/zenodo.25166029)
+
 ## Responsible AI for sustainable research
 
 This project uses AI-assisted software development to create free,
