@@ -1,6 +1,12 @@
 # Regression Plus for JASP
 
+<!-- PLUS:BEGIN:BADGES -->
 [![DOI](https://zenodo.org/badge/github/1494461492.svg)](https://doi.org/10.5281/zenodo.25166029)
+[![GitHub release](https://img.shields.io/github/v/release/Senantq/jaspRegressionPlus)](https://github.com/Senantq/jaspRegressionPlus/releases/latest)
+[![Licence](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue.svg)](https://github.com/Senantq/jaspRegressionPlus)
+[![R](https://img.shields.io/badge/language-R-276DC3.svg)](https://www.r-project.org/)
+[![JASP](https://img.shields.io/badge/software-JASP-orange.svg)](https://jasp-stats.org/)
+<!-- PLUS:END:BADGES -->
 
 ## Responsible AI for sustainable research
 
@@ -180,3 +186,48 @@ A formal citation is in preparation. In the meantime, please refer to the [Regre
 ## Licence
 
 Regression Plus retains the copyright and licence notices of the original source files. The modified R source carries a GNU GPL version 2 or later notice, and the modified QML source carries a GNU AGPL version 3 or later notice. The repository-level licensing documentation will be reviewed against the original module and package metadata before wider distribution.
+
+<!-- PLUS:BEGIN:CITATION -->
+## Citing this software
+
+When reporting analyses performed with this software,
+please cite the specific version used to ensure reproducibility.
+
+Current archived release:
+
+> Sénant, Q. (2026). *Regression Plus for JASP*
+> (Version 0.96.6) [Computer software].
+> Zenodo. https://doi.org/10.5281/zenodo.25166030
+
+- Version DOI: [10.5281/zenodo.25166030](https://doi.org/10.5281/zenodo.25166030)
+- Concept DOI: [10.5281/zenodo.25166029](https://doi.org/10.5281/zenodo.25166029)
+
+The concept DOI identifies the software across all releases.
+The version DOI identifies a specific archived release.
+<!-- PLUS:END:CITATION -->
+
+<!-- PLUS:BEGIN:VALIDATION -->
+## Development and scientific validation
+
+This software extends the original open-source JASP modules
+through AI-assisted development.
+
+The additional statistical methods require ongoing verification,
+independent numerical validation and community review.
+
+Researchers should interpret results in accordance with
+the assumptions and limitations of each statistical method.
+
+The original JASP developers and contributors retain credit
+for their respective contributions.
+<!-- PLUS:END:VALIDATION -->
+
+<!-- PLUS:BEGIN:CONTRIBUTIONS -->
+## Contributions and bug reports
+
+Contributions, methodological discussions, independent
+validations and bug reports are welcome.
+
+Please use the [GitHub issue tracker](https://github.com/Senantq/jaspRegressionPlus/issues)
+to report problems or suggest improvements.
+<!-- PLUS:END:CONTRIBUTIONS -->
