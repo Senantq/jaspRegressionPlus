@@ -6,7 +6,7 @@ sha=d668992267288ea7fbf68e4f14b683886b30a1ab
 cache="${JASP_COMPAT_CACHE:-$root/dev/cache/compat-$sha}"
 branch="${JASP_FLATPAK_BRANCH:-beta}"
 app=org.jaspstats.JASP
-workspace="${JASP_FLATPAK_WORKSPACE:-$HOME/Desktop/JASP-Development}"
+workspace="${JASP_FLATPAK_WORKSPACE:-$HOME/Desktop/JASP-Development-Diagnostics}"
 lib="$workspace/library"
 official="${JASP_FLATPAK_OFFICIAL_LIB:-$HOME/.var/app/$app/data/JASP/JASP/Modules/module_libs/jaspRegression}"
 mode="${1:-all}"
@@ -73,7 +73,7 @@ install() {
     grep -qx 'Package: jaspRegressionPlus' "$port/DESCRIPTION" || fail 'Expected Regression Plus source.'
     [[ -f "$port/tools/validate_glm.R" && -f "$port/tools/repoint_examples.py" ]] || fail 'Use the corrected port, not the old source.'
     source_dir="$(mktemp -d "$workspace/sources/port-XXXXXXXX")"
-    rsync -a --exclude='.git' --exclude='renv/' --exclude='.Rproj.user' \
+    rsync -a --exclude='.git' --exclude='dev/cache/' --exclude='renv/' --exclude='.Rproj.user' \
         --exclude='*.o' --exclude='*.so' --exclude='*.new.svg' --exclude='*.new.rds' \
         --exclude='*.Rout.fail' "$port/" "$source_dir/"
     python3 "$source_dir/tools/repoint_examples.py" --root "$source_dir" --apply
