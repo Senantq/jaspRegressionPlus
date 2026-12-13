@@ -29,7 +29,7 @@ RS
 a <- commandArgs(TRUE); .libPaths(c(a[4],.Library),include.site=FALSE)
 options(repos=c(CRAN='https://cloud.r-project.org'))
 install.packages('remotes',lib=a[4]); remotes::install_github(paste0('jasp-stats/jaspModuleTools@',a[5]),lib=a[4],upgrade='never',dependencies=NA)
-setwd(a[2]); if (a[7] == 'lock') { jaspModuleTools::updateLockfile(a[1]); stopifnot(file.copy(file.path(a[1],'renv.lock'),file.path(a[3],'renv.candidate.lock'))); quit(status=0) }
+setwd(a[2]); if (a[7] == 'lock') { setwd(dirname(a[1])); jaspModuleTools::updateLockfile(basename(a[1])); stopifnot(file.copy(file.path(a[1],'renv.lock'),file.path(a[3],'renv.candidate.lock'))); quit(status=0) }
 if (!file.exists(file.path(a[1],'renv.lock'))) stop('Missing lockfile')
 d <- read.dcf(file.path(a[1],'DESCRIPTION'))
 f <- intersect(c('Depends','Imports','LinkingTo'),colnames(d))
