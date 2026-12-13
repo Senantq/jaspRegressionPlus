@@ -9,6 +9,7 @@ GeneralizedLinearModel(
   version = "1",
   formula = NULL,
   isNuisance = NULL,
+  brantTest = FALSE,
   coefficientCi = FALSE,
   coefficientCiLevel = 0.95,
   coefficientEstimate = TRUE,
@@ -55,6 +56,8 @@ GeneralizedLinearModel(
   glmCustomPlot = FALSE,
   glmCustomPlotCode = "theme(axis.title = element_text(face = 'bold'))",
   glmDiagnosticsPage = "residual",
+  glmAssumptionSummary = FALSE,
+  glmAssumptionAlpha = 0.05,
   glmDispersionCheck = FALSE,
   glmDispersionPredictors = list(types = list(), value = list()),
   glmDispersionSimulations = 499,
@@ -85,7 +88,6 @@ GeneralizedLinearModel(
   glmNormOffset = 0,
   glmNormScore = 0,
   glmNormStandard = TRUE,
-  glmNormT = TRUE,
   glmNormTrials = 1,
   glmNormValues = "",
   glmNormWeight = 1,
@@ -128,10 +130,12 @@ GeneralizedLinearModel(
   glmQQEnvelopeSeed = 42,
   glmQQEnvelopeType = "pointwise",
   glmResidualOrder = FALSE,
+  glmDependenceMaxLag = 10,
   glmSaveCentiles = FALSE,
   glmSaveMid = TRUE,
   glmSaveStandard = FALSE,
-  glmSaveT = FALSE,
+  glmStandardMean = 100,
+  glmStandardSD = 15,
   glmSaveZ = TRUE,
   glmScaleLocation = FALSE,
   glmThemeAxisAngle = 0,
@@ -205,6 +209,8 @@ GeneralizedLinearModel(
 )
 }
 \arguments{
+\item{glmDependenceMaxLag}{Maximum lag for the descriptive residual dependence plot and table.}
+
 \item{coefficientCi, }{Provide the confidence intervals around the parameter estimates. The level of the confidence intervals can be specified (default is 95%).
 Defaults to \code{FALSE}.}
 
@@ -259,7 +265,15 @@ Defaults to \code{FALSE}.}
 
 \item{glmDiagnosticsPage, }{Switch between option groups. Selected diagnostics remain active.}
 
-\item{glmDispersionCheck, }{For Poisson and grouped binomial models, test under- and overdispersion. For continuous models, test variation of dispersion with predictors. Individual Bernoulli data have no separate dispersion parameter.
+\item{glmStandardMean, }{Target mean of the standard score.}
+
+\item{glmStandardSD, }{Strictly positive target standard deviation of the standard score.}
+
+\item{glmAssumptionSummary, }{Display analytical conditional assumption diagnostics.}
+
+\item{glmAssumptionAlpha, }{Significance threshold for calibrated diagnostics.}
+
+\item{glmDispersionCheck, }{Calibrate conditional-distribution, mean, dispersion and zero-frequency discrepancies using shared classical GLM bootstrap refits.
 Defaults to \code{FALSE}.}
 
 \item{glmEffectsScale, }{Independent of the estimated marginal means display. Response-scale effects average predictions on the response scale over the reference grid.}

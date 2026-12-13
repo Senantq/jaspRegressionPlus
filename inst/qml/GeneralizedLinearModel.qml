@@ -1,3 +1,4 @@
+// Plus UI help revision 09
 //
 // Copyright (C) 2013-2018 University of Amsterdam
 //
@@ -40,7 +41,7 @@ Form
 	"## " + qsTr("Assumptions") + "\n" + "- Lack of outliers: All responses were generated from the same process, so that the same model is appropriate for all the observations.\n" +
     "- Independence: The responses are independent of each other.\n" + "- Distribution: The responses come from the specified EDM.\n" + "- Link function: The correct link function is used.\n" +
 	"- Linearity: All important explanatory variables are included, and each explanatory variable is included in the linear predictor on the correct scale.\n" + "- Variance function: The correct variance function is used.\n" +
-	"- Dispersion parameter: The dispersion parameter is constant.\n" + "## " + qsTr("Input") 
+	"- Dispersion parameter: The dispersion parameter is constant only when a constant-dispersion model is specified.\n" + "## " + qsTr("Input") 
 	
 	id: form
 	property int analysis:	Common.Type.Analysis.GLM
@@ -81,7 +82,30 @@ Form
 			info: qsTr("Selected by default. This adds an intercept term to the model.")
 			checked:	true
 		}
+	
+    Group {
+        title: qsTr("Dispersion model")
+        enabled: input.otherFamilyNotSelected
+        CheckBox {
+            name: "glmVariableDispersion"; label: qsTr("Model dispersion (continuous families)")
+            info: qsTr("Separate maximum-likelihood fit for Gaussian, Gamma and inverse Gaussian models. Select dispersion predictors. Existing GLM tables remain unchanged.")
+            VariablesForm {
+                preferredHeight: jaspTheme.smallDefaultVariablesFormHeight
+                AvailableVariablesList { name: "glmDispersionAvailable"; title: qsTr("Predictors"); source: ["covariates", "factors"] }
+                AssignedVariablesList { name: "glmDispersionPredictors"; title: qsTr("Dispersion predictors") }
+            }
+            CheckBox { name: "glmUseVariableDispersion"; label: qsTr("Use this model for normative assessment and percentile curves"); checked: true }
+        }
+    }
+}
+	Section
+	{
+		title: qsTr("Estimation settings")
+		SetSeed {}
+		info: qsTr("Set seeds: This gives you the possibility of setting a random seed for the bootstrap dispersion diagnostics and the plots and tables based on quantile residuals in the Diagnostics Section. Concretely, every time you generate a plot or a table based on quantile residuals, you get a slightly different plot or table because one step in the calculation of the quantile residuals involves drawing random values from a distribution. By setting a random seed of your choice here (the default is 1), you make sure that you can get exactly the same plots and tables based on quantile residuals.")
+		enabled: input.otherFamilyNotSelected
 	}
+
 
 	Section
 	{
@@ -202,20 +226,23 @@ Form
 				}
 			}
 		}
+
 	}
 
 	Section
 	{
-		title: qsTr("Diagnostics")
-		enabled: input.otherFamilyNotSelected
+		title: qsTr("Assumption checks")
+		enabled: input.otherFamilyNotSelected || input.isOrdinalModel
 		columns: 1
 
         DropDown {
             id: diagnosticsPage
-            name: "glmDiagnosticsPage"; label: qsTr("Diagnostic options")
+            visible: input.otherFamilyNotSelected
+            enabled: input.otherFamilyNotSelected
+            name: "glmDiagnosticsPage"; label: qsTr("Diagnostic category")
             startValue: "residual"
             values: [ { label: qsTr("Residual plots"), value: "residual" },
-                      { label: qsTr("Assumption checks"), value: "assumptions" },
+                      { label: qsTr("Summary and calibrated checks"), value: "assumptions" },
                       { label: qsTr("Influence diagnostics"), value: "influence" },
                       { label: qsTr("Show outliers"), value: "outliers" },
                       { label: qsTr("Multicollinearity"), value: "collinearity" } ]
@@ -224,44 +251,88 @@ Form
 
 		Group
 		{
-			visible: diagnosticsPage.currentValue === "influence"
+			visible: input.otherFamilyNotSelected && diagnosticsPage.currentValue === "influence"
 			title: qsTr("Influence diagnostics")
 			columns: 1
 			Common.OutlierComponent { id: outlierComponent }
-			CheckBox { name: "glmCookPlot"; label: qsTr("Cook's distance plot") }
+			CheckBox { info: qsTr("Cook distance measures the change in fitted coefficients or predictions induced by deleting an observation; a large value warrants investigation, not automatic exclusion."); name: "glmCookPlot"; label: qsTr("Cook's distance plot") }
 		}
 
 		Group
 		{
-			visible: diagnosticsPage.currentValue === "residual"
+			visible: input.otherFamilyNotSelected && diagnosticsPage.currentValue === "residual"
 			title: qsTr("Residual plots")
 			columns: 1
-			Common.GlmResidualAnalysisPlotsComponent {}
+			Group
+{
+	title: qsTr("Analysis of Residuals"); info: qsTr("The following options provide visual diagnostics of the model assumptions based on residuals.")
+	Layout.rowSpan: 3
+	Group
+	{
+		title: qsTr("Deviance Residuals"); info: qsTr("Provides different types of diagnostic plots based on deviance residuals.")
+		CheckBox { name: "devianceResidualVsFittedPlot";	label: qsTr("Residuals vs. fitted"); info: qsTr("Displays a scatter plot of the standardized deviance residuals against the fitted values (with constant-information scale transformations).")	}
+		CheckBox { name: "devianceResidualVsPredictorPlot";	label: qsTr("Residuals vs. predictor"); info: qsTr("Displays a scatter plot of the standardized deviance residuals against every predictor on its original scale.")	}
+		CheckBox { name: "devianceResidualQqPlot"; visible: false;	label: qsTr("Q-Q plot")		; info: qsTr("Displays a Q-Q plot of the standardized deviance residuals.")		}
+	}
+
+	Group
+	{
+		title: qsTr("Pearson Residuals"); info: qsTr("Provides different types of diagnostic plots based on Pearson residuals.")
+		CheckBox { name: "pearsonResidualVsFittedPlot";	label: qsTr("Residuals vs. fitted"); info: qsTr("Displays a scatter plot of the standardized Pearson residuals against the fitted values (with constant-information scale transformations).") 	}
+		CheckBox { name: "pearsonResidualVsPredictorPlot";	label: qsTr("Residuals vs. predictor"); info: qsTr("Displays a scatter plot of the standardized Pearson residuals against every predictor on its original scale.")	}
+		CheckBox { name: "pearsonResidualQqPlot"; visible: false;	label: qsTr("Q-Q plot"); info: qsTr("Displays a Q-Q plot of the standardized Pearson residuals.")			}
+
+	}
+
+	Group
+	{
+		title: qsTr("Quantile Residuals"); info: qsTr("Provides different types of diagnostic plots based on quantile residuals. Highly recommended for discrete families (e.g., Bernoulli, Binomial, Poisson).")
+		CheckBox { name: "quantileResidualVsFittedPlot";	label: qsTr("Residuals vs. fitted"); info: qsTr("Displays a scatter plot of the standardized quantile residuals against the fitted values (with constant-information scale transformations).")		}
+		CheckBox { name: "quantileResidualVsPredictorPlot";	label: qsTr("Residuals vs. predictor"); info: qsTr("Displays a scatter plot of the standardized quantile residuals against every predictor on its original scale.")	}
+		CheckBox { name: "quantileResidualQqPlot";	label: qsTr("Quantile residual Q-Q plot"); info: qsTr("Compares randomised quantile residuals with a normal reference. Systematic departures may indicate conditional distribution or mean misspecification. Fitted parameters affect the reference.")					}
             CheckBox {
-                name: "glmQQEnvelope"; label: qsTr("Q-Q plot with simulated envelope")
-                info: qsTr("Simulate from the classical GLM and refit each simulated data set. The simulated envelope is the reference for all residual types.")
+                name: "glmQQEnvelope"; label: qsTr("Add simulated envelope to Q-Q plot")
+                info: qsTr("Simulate from the classical GLM and refit each simulated data set. The default uses randomised quantile residuals. Refitting accounts for parameter estimation under the fitted classical model. Legacy analyses may retain their original residual type.")
                 CIField { name: "glmQQEnvelopeLevel" }
-                DropDown { name: "glmQQEnvelopeResidual"; label: qsTr("Residuals"); startValue: "quantile"
+                DropDown { visible: false; name: "glmQQEnvelopeResidual"; label: qsTr("Residuals"); startValue: "quantile"
                     values: [{label: qsTr("Randomised quantile"), value: "quantile"}, {label: qsTr("Scaled Pearson"), value: "pearson"}, {label: qsTr("Scaled deviance"), value: "deviance"}] }
                 DropDown { name: "glmQQEnvelopeType"; label: qsTr("Envelope"); startValue: "pointwise"
                     values: [{label: qsTr("Pointwise"), value: "pointwise"}, {label: qsTr("Simultaneous (approximate)"), value: "global"}] }
                 IntegerField { name: "glmQQEnvelopeB"; label: qsTr("Simulations"); min: 99; max: 1999; defaultValue: 199 }
                 IntegerField { name: "glmQQEnvelopeSeed"; label: qsTr("Seed"); min: 1; defaultValue: 42 }
             }
-			CheckBox { name: "glmScaleLocation"; label: qsTr("Scale-location plot") }
-			CheckBox { name: "glmResidualOrder"; label: qsTr("Residuals in observation order") }
+	}
+
+	Group
+	{
+		title: qsTr("Other Plots")
+		CheckBox { name: "partialResidualPlot";	label: qsTr("Partial residual plots"); info: qsTr("Displays partial residual plots across predictors.")					}
+		CheckBox { name: "workingResponseVsLinearPredictorPlot";	label: qsTr("Working responses vs. linear predictor"); info: qsTr("Displays a scatter plot of the model's working responses z against the predicted linear predictor values.")	}
+	}
+}
+
+			CheckBox { info: qsTr("Examine the spread of standardised residuals across fitted values. The response variance need not be constant in a GLM."); name: "glmScaleLocation"; label: qsTr("Scale-location plot") }
+			CheckBox { info: qsTr("Look for systematic changes across observation order. This plot is useful only when the row order has a meaningful interpretation."); name: "glmResidualOrder"; label: qsTr("Residual dependence (included observation order)") 
+                IntegerField { name: "glmDependenceMaxLag"; label: qsTr("Maximum lag"); defaultValue: 10; min: 1; max: 100 }
+            }
 		}
 
 		Group
 		{
 			columns: 1
-			visible: diagnosticsPage.currentValue === "assumptions"
-			title: qsTr("Assumption checks")
+			visible: input.otherFamilyNotSelected && diagnosticsPage.currentValue === "assumptions"
+			title: qsTr("Summary and calibrated checks")
+            CheckBox {
+                name: "glmAssumptionSummary"
+                label: qsTr("Conditional assumption summary (fast)")
+                info: qsTr("Check the response support, fitting criteria, conditional distribution, mean and variance. Descriptive indicators do not establish that an assumption is satisfied. Also reports the fitted variable dispersion model when available.")
+            }
+            DoubleField { info: qsTr("Threshold for calibrated p-values. A non-significant result means no violation was detected, not that the assumption is proven."); name: "glmAssumptionAlpha"; label: qsTr("Diagnostic significance level"); defaultValue: 0.05; min: 0.001; max: 0.5; decimals: 3; fieldWidth: 75 }
 			CheckBox
 			{
 				name: "glmDispersionCheck"
-				label: qsTr("Dispersion diagnostics (parametric bootstrap)")
-				info: qsTr("For Poisson and grouped binomial models, test under- and overdispersion. For continuous models, test variation of dispersion with predictors. Individual Bernoulli data have no separate dispersion parameter.")
+				label: qsTr("Calibrated assumption checks (parametric bootstrap)")
+				info: qsTr("One classical GLM refit per simulated data set supplies conditional distribution, mean, dispersion and zero-frequency checks. Individual Bernoulli models omit redundant dispersion and zero-frequency tests. No joint dispersion or mixed model refits here.")
 				IntegerField { name: "glmDispersionSimulations"; label: qsTr("Simulations"); defaultValue: 499; min: 99; max: 9999; fieldWidth: 75 }
 			}
 		}
@@ -269,18 +340,18 @@ Form
 		Group
 		{
 			columns: 1
-			visible: diagnosticsPage.currentValue === "outliers"
+			visible: input.otherFamilyNotSelected && diagnosticsPage.currentValue === "outliers"
 			title: qsTr("Show Outliers"); info: qsTr("A table showing the top n cases, ranked descendingly based on the size of the residuals. Note that the shown cases are not necessarily outliers. The column Case Number refers to the row number of the observation in the data set.")
 			CheckBox
 			{
 				name:				"quantileResidualOutlierTable"
-				label:				qsTr("Standardized quantile residuals : top")
+				label: qsTr("Largest absolute quantile residuals")
 				info: qsTr("Top n standardized quantile residuals.")
 				childrenOnSameRow:	true
 				IntegerField { name: "quantileResidualOutlierTableTopN"; defaultValue: 3	}
 			}
 			CheckBox
-			{
+			{ visible: false;
 				name:				"standardizedResidualOutlierTable"
 				label:				qsTr("Standardized deviance residuals: top")
 				info: qsTr("Top n standardized deviance residuals.")
@@ -288,7 +359,7 @@ Form
 				IntegerField { name: "standardizedResidualOutlierTableTopN"; defaultValue: 3		}
 			}
 			CheckBox
-			{
+			{ visible: false;
 				name:				"studentizedResidualOutlierTable"
 				label:				qsTr("Studentized deviance residuals: top")
 				info: qsTr("Top n studentized deviance residuals.")
@@ -302,12 +373,24 @@ Form
 		Group
 		{
 			columns: 1
-			visible: diagnosticsPage.currentValue === "collinearity"
+			visible: input.otherFamilyNotSelected && diagnosticsPage.currentValue === "collinearity"
 			title: qsTr("Multicollinearity"); info: qsTr(" A table showing multicollinearity diagnostics of the model. The choices of measures are as follows.")
 			CheckBox { name: "tolerance";	label: qsTr("Tolerance"); info: qsTr("Indicates how much of a predictor’s variance is not explained by other predictors.")	}
 			CheckBox { name: "vif";			label: qsTr("VIF")	; info: qsTr("Variance inflation factor, which indicates how much variance of a predictor is inflated by multicollinearity among the predictor variables.")		}
 		}
-	}
+	
+		Group
+		{
+			title:   qsTr("Proportional odds")
+			visible: input.isOrdinalModel
+
+			CheckBox
+			{
+				name:  "brantTest"
+				label: qsTr("Brant test of proportional odds")
+			}
+		}
+}
 
 	Section
 	{
@@ -553,7 +636,7 @@ Form
 	}
 
     Section {
-        title: qsTr("Normative Assessment")
+        title: qsTr("Normative assessment")
         enabled: input.otherFamilyNotSelected
         CheckBox {
             name: "glmIndividualNorm"; label: qsTr("Individual assessment")
@@ -574,8 +657,13 @@ Form
             IntegerField { name: "glmIndividualCISimulations"; label: qsTr("Simulations"); min: 99; max: 1999; defaultValue: 199 }
             IntegerField { name: "glmIndividualCISeed"; label: qsTr("Seed"); min: 1; defaultValue: 42 }
         }
-        CheckBox { name: "glmNormT"; label: qsTr("T scores (mean 50, SD 10)"); checked: true }
-        CheckBox { name: "glmNormStandard"; label: qsTr("Standard scores (mean 100, SD 15)"); checked: true }
+        Group {
+            title: qsTr("Standard score scale")
+            info: qsTr("Transform the normal-equivalent z score as target mean + target SD × z. The scale also applies to saved columns and executable formulas. Examples: 50/10 for T scores, 100/15 for IQ-type scores, 10/3 for scaled scores.")
+            CheckBox { name: "glmNormStandard"; label: qsTr("Display and export standard scores"); checked: true }
+            DoubleField { info: qsTr("Target location M of the transformed normal-equivalent score S = M + SD * z. This changes the reporting scale, not the fitted model."); name: "glmStandardMean"; label: qsTr("Target mean"); negativeValues: true; defaultValue: 100; fieldWidth: 90; decimals: 4 }
+            DoubleField { info: qsTr("Strictly positive target standard deviation. Use 10 with mean 50 for T scores or 15 with mean 100 for IQ-like scores."); name: "glmStandardSD"; label: qsTr("Target standard deviation"); min: 0.0001; defaultValue: 15; fieldWidth: 90; decimals: 4 }
+        }
         CheckBox { name: "glmNormCases"; label: qsTr("Conditional scores for fitted cases"); info: qsTr("Copyable table of in-sample centiles and normal-equivalent scores.") }
         CheckBox {
             name: "glmSaveCentiles"; label: qsTr("Save conditional percentiles to data")
@@ -583,13 +671,12 @@ Form
             TextField { name: "glmCentilePrefix"; label: qsTr("Column prefix"); defaultValue: "GLM"; fieldWidth: 140 }
             CheckBox { name: "glmSaveMid"; label: qsTr("Mid-percentiles (discrete families)"); checked: true }
             CheckBox { name: "glmSaveZ"; label: qsTr("Normal-equivalent z scores"); checked: true }
-            CheckBox { name: "glmSaveT"; label: qsTr("T scores") }
             CheckBox { name: "glmSaveStandard"; label: qsTr("Standard scores") }
         }
     }
 
     Section {
-        title: qsTr("Predictive Validation")
+        title: qsTr("Predictive validation")
         enabled: input.otherFamilyNotSelected
         CheckBox {
             name: "glmCV"; label: qsTr("Repeated K-fold cross-validation")
@@ -608,28 +695,9 @@ Form
         }
     }
 
-    Section {
-        title: qsTr("Dispersion Model")
-        enabled: input.otherFamilyNotSelected
-        CheckBox {
-            name: "glmVariableDispersion"; label: qsTr("Model dispersion (continuous families)")
-            info: qsTr("Separate maximum-likelihood fit for Gaussian, Gamma and inverse Gaussian models. Select dispersion predictors. Existing GLM tables remain unchanged.")
-            VariablesForm {
-                preferredHeight: jaspTheme.smallDefaultVariablesFormHeight
-                AvailableVariablesList { name: "glmDispersionAvailable"; title: qsTr("Predictors"); source: ["covariates", "factors"] }
-                AssignedVariablesList { name: "glmDispersionPredictors"; title: qsTr("Dispersion predictors") }
-            }
-            CheckBox { name: "glmUseVariableDispersion"; label: qsTr("Use this model for normative assessment and percentile curves"); checked: true }
-        }
-    }
 
-	Section
-	{
-		title: qsTr("Advanced Options")
-		SetSeed {}
-		info: qsTr("Set seeds: This gives you the possibility of setting a random seed for the bootstrap dispersion diagnostics and the plots and tables based on quantile residuals in the Diagnostics Section. Concretely, every time you generate a plot or a table based on quantile residuals, you get a slightly different plot or table because one step in the calculation of the quantile residuals involves drawing random values from a distribution. By setting a random seed of your choice here (the default is 1), you make sure that you can get exactly the same plots and tables based on quantile residuals.")
-		enabled: input.otherFamilyNotSelected
-	}
+
+
 
 	Common.ExportFreq 
 	{  

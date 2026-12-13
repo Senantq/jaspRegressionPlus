@@ -24,7 +24,7 @@ The following table summarized the available distributions (also called families
 - Link function: The correct link function is used.
 - Linearity: All important explanatory variables are included, and each explanatory variable is included in the linear predictor on the correct scale.
 - Variance function: The correct variance function is used.
-- Dispersion parameter: The dispersion parameter is constant.
+- Dispersion parameter: Constant only when the model assumes constant dispersion.
 
 ### Input and Output
 #### Variables
@@ -65,11 +65,11 @@ The following table summarized the available distributions (also called families
   - Deviance Residuals: Provide different types of diagnostic plots based on deviance residuals.
     - Residuals vs. fitted: A scatter plot of the standardized deviance residuals against the fitted values (with constant-information scale transformations).
     - Residuals vs. predictor: Scatter plots of the standardized deviance residuals against every predictor on its original scale.
-    - Q-Q plot: Q-Q plot of the standardized deviance residuals.
+
   - Pearson Residuals: Provide different types of diagnostic plots based on Pearson residuals.
     - Residuals vs. fitted: A scatter plot of the standardized Pearson residuals against the fitted values (with constant-information scale transformations).
     - Residuals vs. predictor: Scatter plots of the standardized Pearson residuals against every predictor on its original scale.
-    - Q-Q plot: Q-Q plot of the standardized Pearson residuals.
+
   - Quantile Residuals: Provide different types of diagnostic plots based on quantile residuals. Highly recommended for discrete families (e.g. Bernoulli, Binomial, Poisson)
     - Residuals vs. fitted: A scatter plot of the standardized quantile residuals against the fitted values (with constant-information scale transformations).
     - Residuals vs. predictor: Scatter plots of the standardized quantile residuals against every predictor on its original scale.
@@ -128,3 +128,41 @@ Dunn, P. K., & Smyth, G. K. (2018). *Generalized linear models with examples in 
 - statmod
 - emmeans
 - ggplot2
+
+### Custom standard scores
+
+The normal-equivalent score is obtained from the conditional percentile (the mid-percentile for discrete outcomes). Select a target mean M and a strictly positive target SD S to obtain M + S × z. This same scale is used in the individual and casewise tables, their confidence intervals, saved standard-score columns, and executable formula exports. For example, 50 and 10 give T scores; 100 and 15 give IQ-type scores. These are transformations of model-based scores, not separate normative distributions.
+
+When upgrading a 0.96.5 analysis, a legacy T-only scale maps to 50/10, while a saved standard-score scale takes precedence if both saved scales were selected. If only legacy T was saved, its scale takes precedence. Otherwise 100/15 is retained when both display scales were selected. Existing data columns are not renamed by this upgrade; inspect any old T-score columns before reusing them. The new interface produces one standard-score scale per analysis.
+
+### Conditional assumption diagnostics
+
+The fast summary checks the response support, convergence and rank, and computes plug-in conditional probability integral transforms (PIT), fitted-value mean discrepancies, squared Pearson residuals and observed/expected zero frequencies where relevant. Discrete responses use randomised PIT values with a reproducible seed (the advanced seed when selected, otherwise 42). It also describes the joint variable-dispersion model when one is fitted. The conservative asymptotic Pearson check is reported only for eligible count models. Support and numerical checks are structural; other descriptive indicators do not imply that a distribution is adequate. Residual dependence and separation require additional investigation.
+
+The optional classical GLM parametric bootstrap refits each simulated data set once for all four discrepancy statistics. It uses Cramer-von Mises PIT distance, binned Pearson mean patterns, either the Pearson dispersion ratio or the variation of squared residuals across the fitted design, and the absolute standardised zero-frequency discrepancy. Individual Bernoulli models have no separate dispersion test or informative separate zero-frequency test. P-values are unadjusted exploratory checks and are withheld when inapplicable or fewer than 95% of refits provide finite statistics. Changing alpha does not require refitting the bootstrap. The existing Q-Q envelope is separate and still uses its own refits. The joint variable-dispersion model receives descriptive diagnostics only.
+
+## Regression Plus: practical guidance
+
+### Assumption checks
+Choose the response family before interpreting residual plots. Gaussian responses have variance phi; Gamma responses have variance phi times the squared mean; inverse Gaussian responses have variance phi times the cubed mean. Poisson counts have variance equal to their mean; binomial counts with n trials have variance n p(1-p). For a single Bernoulli response the variance is determined by p. A variable dispersion model changes phi where supported. Prior weights change the variance interpretation.
+
+The analytical summary checks the response support, fitting criteria and conditional mean and variance patterns. Structural checks can be satisfied or violated directly. Descriptive discrepancies are exploratory. Calibrated tests report evidence of violation or no violation detected at the chosen significance level; a large p-value does not establish that the model is correct. Independence requires design knowledge and, when appropriate, residual-order or group diagnostics.
+
+Use the quantile residual Q-Q plot to assess distributional fit across families. For discrete responses, the probability integral transform is randomised within the probability mass of each observation. The normal reference is approximate after fitting. A simulated envelope refits classical GLMs and is more computationally demanding; pointwise envelopes do not provide simultaneous coverage. Legacy residual-type options remain available to saved analyses. Pearson and deviance residual-versus-predictor plots remain useful for mean and variance patterns; their distributions need not be normal.
+
+The calibrated assumption checks share parametric bootstrap refits. They currently apply to classical GLMs, not joint variable-dispersion fits. Sparse grouped counts may invalidate asymptotic goodness-of-fit tests. Inspect influence and collinearity separately; an atypical observation is not necessarily influential.
+
+### Normative assessment
+The conditional percentile describes the fitted response distribution at specified predictors. Discrete responses use a mid-percentile convention when reporting normative scores. The normal-equivalent score is the standard normal quantile of that probability. A standard score is M + SD times the normal-equivalent score. Choose M = 50 and SD = 10 for T scores, or M = 100 and SD = 15 for IQ-like reporting. These choices do not validate a clinical norm. Confidence intervals quantify estimation uncertainty according to the selected method; they are not individual prediction intervals.
+
+### Estimation and validation
+Model-based and robust covariance estimators change uncertainty estimates, not the fitted mean. Cluster-robust inference requires suitable independent clusters. Grouped cross-validation keeps each selected group in one fold; ordinary row-wise validation assumes that rows can be separated without leakage. Use held-out scores to assess generalisation rather than in-sample fit alone. Conditional dispersion and marginal means answer different questions; response-scale averages need not equal inverse-link transformations of averaged linear predictors.
+
+### Interface organisation
+
+Model contains mean-model terms, intercept and the optional dispersion model. The latter is a separate fit for supported continuous families; existing classical GLM coefficient tables remain unchanged. Statistics contains fit measures and coefficient output. Assumption checks groups the analytical summary, calibrated checks, residual plots, influence, unusual observations and collinearity. The diagnostic category selector changes the visible controls, not the selected outputs. Estimation settings includes the random seed. For ordinal logistic regression, the proportional-odds check is shown in this same section instead of the classical GLM diagnostic categories. The quantile residual Q-Q plot is the common distributional diagnostic; an optional simulated envelope gives a different reference, not a second residual definition.
+
+### Residual checks
+The normal Q-Q plot is restricted to randomised quantile residuals. Selecting a simulated envelope replaces the plain plot, rather than producing a second Q-Q plot. The envelope simulates and refits the classical GLM; it does not assess the separately fitted variable-dispersion model. The envelope-only switch remains usable for older analyses. Legacy Pearson and deviance Q-Q options are retained in the syntax interface but are not rendered by the GLM. Residuals against predictors remain available for deviance, Pearson and quantile residuals because they support different exploratory views. The default outlier table uses the largest absolute quantile residuals. Legacy deviance outlier table flags remain supported for saved analyses.
+
+Residual dependence combines the existing residual sequence plot with a table and plot of lagged correlations of standardised Pearson residuals. Use this only when included observation order represents a meaningful sequence. Lag is counted in included observations, not calendar time. If observations were omitted, gaps are not represented. The correlations are descriptive and have no naive p-values or independence confidence limits. Conditional independence cannot be established from a near-zero correlation. A GLM does not model clustered residual dependence by itself; use a model appropriate to the design.

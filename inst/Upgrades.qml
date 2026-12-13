@@ -565,4 +565,34 @@ Upgrades
 		}
 	}
 
+    // Regression Plus: consolidate the two fixed normative scales.
+    Upgrade {
+        functionName: "GeneralizedLinearModel"
+        fromVersion: "0.96.5"
+        toVersion: "0.96.6"
+
+        ChangeJS {
+            name: "glmStandardMean"
+            jsFunction: function(options) {
+                var tOnly = (options["glmSaveT"] === true && options["glmSaveStandard"] !== true) ||
+                            (options["glmSaveStandard"] !== true && options["glmNormT"] === true && options["glmNormStandard"] === false);
+                return tOnly ? 50 : 100;
+            }
+        }
+        ChangeJS {
+            name: "glmStandardSD"
+            jsFunction: function(options) { return options["glmStandardMean"] === 50 ? 10 : 15; }
+        }
+        ChangeJS {
+            name: "glmNormStandard"
+            jsFunction: function(options) { return options["glmNormT"] === true || options["glmNormStandard"] !== false; }
+        }
+        ChangeJS {
+            name: "glmSaveStandard"
+            jsFunction: function(options) { return options["glmSaveT"] === true || options["glmSaveStandard"] === true; }
+        }
+        ChangeRemove { name: "glmNormT"; condition: function(options) { return options["glmNormT"] !== undefined; } }
+        ChangeRemove { name: "glmSaveT"; condition: function(options) { return options["glmSaveT"] !== undefined; } }
+    }
+
 }

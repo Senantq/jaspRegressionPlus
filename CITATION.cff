@@ -6,7 +6,7 @@ authors:
   - family-names: "Sénant"
     given-names: "Quentin"
     affiliation: "Laboratoire de Psychologie et NeuroCognition (LPNC), UMR 5105"
-version: "0.96.5"
+version: "0.96.6"
 abstract: "An open-source extension of JASP for advanced regression, generalised linear models, regression-based normative assessment and distribution-specific model diagnostics."
 keywords:
   - "JASP"
@@ -16,3 +16,5 @@ keywords:
   - "psychometrics"
   - "neuropsychology"
   - "normative assessment"
+license: "GPL-2.0-or-later"
+repository-code: "https://github.com/Senantq/jaspRegressionPlus"

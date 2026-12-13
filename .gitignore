@@ -69,3 +69,10 @@ _processedLockFile.lock
 /compatibility-test-*.log
 /tests/testthat/_snaps/**/*.new.svg
 /tests/testthat/_snaps/**/*.new.rds
+
+# Generated test output and local backups
+*.Rout.fail
+*.before-*
+*.bak
+*.orig
+*.rej

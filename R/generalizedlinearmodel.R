@@ -22,27 +22,35 @@
 GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options, ...) {
   if (options[["family"]] == "binomial") {
     ready <- (options[["dependent"]] != "" && options[["weights"]] != "")
-    
+
   } else {
     ready <- options[["dependent"]] != ""
   }
-  
+
   rawDataset <- dataset
   if (ready) {
     dataset <- .glmReadData(dataset, options)
     .glmCheckDataErrors(dataset, options)
   }
-  
+
   #output tables
   .glmModelSummaryTable(jaspResults, dataset, options, ready, position = 1)
   .glmModelFitTable(    jaspResults, dataset, options, ready, position = 2)
   .glmEstimatesTable(   jaspResults, dataset, options, ready, position = 3)
+
+  #Brant test
+  # Only trigger the Brant test for ordinal logistic regression
+  isOrdinal <- options[["family"]] == "other" && options[["otherGlmModel"]] == "ordinalLogistic"
+  #both checks below necessary, switching model hides checkbox but does not reset
+  if (isOrdinal && isTRUE(options[["brantTest"]])) {
+    .glmBrantTable(jaspResults, dataset, options, ready, position = 4)
+  }
   if (options$family == "other") return()
-  
+
   # fitted model equations and conditional distribution
   .glmEquationTable(    jaspResults, dataset, options, ready, position = 4)
   .glmDistributionTable(jaspResults, dataset, options, ready, position = 5)
-  
+
   .glmPercentileTable(jaspResults, dataset, options, ready, position = 6)
 
 
@@ -55,6 +63,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   if (ready && !is.null(jaspResults[["glmModels"]])) {
     fit <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
     dispersion <- .glmDispersionModelOutput(jaspResults, fit, dataset, options)
+    .glmAssumptionOverview(jaspResults, fit, dataset, options, dispersion)
     .glmFormulaExportTable(jaspResults, dataset, options, ready, position = 7, dispersion = dispersion)
     .glmSaveNormColumns(jaspResults, fit, dataset, rawDataset, options, dispersion)
     .glmIndividualOutput(jaspResults, fit, dataset, options, dispersion)
@@ -65,14 +74,14 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     .glmComparisonOutput(jaspResults, fit, dataset, options, dispersion)
   }
 
-  
+
   if (options[["residualsSavedToData"]] && options[["residualsSavedToDataColumn"]] != "" && is.null(jaspResults[["residualsSavedToDataColumn"]]))
     .regressionExportResiduals(jaspResults, jaspResults[["glmModels"]][["object"]][["fullModel"]], dataset, options)
-  
+
   if (options[["predictionsSavedToData"]] && options[["predictionsSavedToDataColumn"]] != "" && is.null(jaspResults[["predictionsSavedToDataColumn"]]))
     .regressionExportPredictions(jaspResults, jaspResults[["glmModels"]][["object"]][["fullModel"]], dataset, options)
-  
-  
+
+
   return()
 }
 
@@ -84,7 +93,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   factorVars   <- factorVars[factorVars != ""]
   dependentVar <- options[["dependent"]]
   dependentVar <- dependentVar[dependentVar != ""]
-  
+
   return(
     excludeNaListwise(dataset, columns = c(numericVars, factorVars, dependentVar, recursive = TRUE))
   )
@@ -92,12 +101,12 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 # Function to check errors when reading data
 .glmCheckDataErrors <- function(dataset, options){
-  
+
   if (length(options[["factors"]]) == 0)
     nFactorParameters <- 0
   else
     nFactorParameters <- sum(apply(dataset[options[["factors"]]], 2, function(x) length(unique(x)))) - length(options[["factors"]])
-  
+
   if (length(options[["covariates"]]) == 0) {
     nCovariateParameters <- 0
   }
@@ -113,11 +122,11 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
                observations.amount  = "< 2",
                exitAnalysisIfErrors = TRUE)
   }
-  
+
   nParameters <- options[["interceptTerm"]] + nFactorParameters + nCovariateParameters
   if (nrow(dataset) < nParameters)
     .quitAnalysis("The dataset contains fewer observations than the number of parameters (after excluding NAs/NaN/Inf).")
-  
+
   if (options[["weights"]] != "")
     .hasErrors(dataset,
                type = "limits",
@@ -125,45 +134,45 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
                limits.min = 0,
                limits.max = Inf,
                exitAnalysisIfErrors = TRUE)
-  
+
   if (length(options$factors) != 0)
     .hasErrors(dataset,
                type = "factorLevels",
                factorLevels.target  = options$factors,
                factorLevels.amount  = '< 2',
                exitAnalysisIfErrors = TRUE)
-  
+
   if (options[["family"]] == "bernoulli") {
-    
+
     if (length(levels(dataset[, options[["dependent"]]])) != 2)
       .quitAnalysis(gettext("The Bernoulli family requires the dependent variable to be a factor with 2 levels."))
-    
+
   } else if (options[["family"]] == "binomial") {
-    
+
     if (any(dataset[, options[["weights"]]] == 0))
       .quitAnalysis(gettext("The Binomial family requires the weights variable (i.e. total number of trials) to be non-zero."))
-    
+
     if (any(dataset[, options[["dependent"]]] < 0) || any(dataset[, options[["dependent"]]] > 1))
       .quitAnalysis(gettext("The Binomial family requires the dependent variable (i.e. proportion of successes) to be between 0 and 1 (inclusive)."))
-    
+
     if (any(dataset[, options[["weights"]]] < 0) || any(!.is.wholenumber(dataset[, options[["weights"]]])))
       .quitAnalysis(gettext("The Binomial family requires the weights variable (i.e. total number of trials) to be an integer."))
-    
+
   } else if (options[["family"]] %in% c("gamma", "inverseGaussian")) {
-    
+
     if (any(dataset[, options[["dependent"]]] <= 0))
       .quitAnalysis(gettext("The Gamma family and the Inverse Gaussian family require the dependent variable to be positive."))
-    
+
   } else if (options[["family"]] == "poisson") {
-    
+
     if (any(dataset[, options[["dependent"]]] < 0 | any(!.is.wholenumber(dataset[, options[["dependent"]]]))))
       .quitAnalysis(gettext("The Poisson family requires the dependent variable to be an integer."))
-    
+
   } else if (options[["family"]] == "gaussian") {
-    
+
     if (options[["link"]] == "log" & any(dataset[[options[["dependent"]]]] <= 0))
       .quitAnalysis(gettextf("The Gaussian family with the log link requires the dependent variable to be positive."))
-    
+
     if (!is.numeric(dataset[, options[["dependent"]]]))
       .quitAnalysis(gettextf("The Gaussian family requires the dependent variable to be a numerical variable."))
   } else if (options[["family"]] == "other") {
@@ -224,20 +233,20 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   if (!is.null(jaspResults[["modelSummary"]])) {
     return()
   }
-  
+
   if (!ready) {
     modelSummary <- createJaspTable(gettext("Model Summary"))
   }
   else {
     modelSummary <- createJaspTable(gettextf("Model Summary - %s", options[['dependent']]))
   }
-  
+
   dependList <- c("dependent", "family", "link", "modelTerms", "interceptTerm", "weights", "offset", "otherGlmModel",
                   "glmExplainedDeviance", "glmCovariance")
   modelSummary$dependOn(dependList)
   modelSummary$position <- position
   modelSummary$showSpecifiedColumnsOnly <- TRUE
-  
+
   modelSummary$addColumnInfo(name = "mod", title = gettext("Model"),    type = "string")
   modelSummary$addColumnInfo(name = "dev", title = gettext("Deviance"), type = "number")
   modelSummary$addColumnInfo(name = "dof", title = gettext("Residual df"), type = "integer")
@@ -248,7 +257,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   if (!(options[["family"]] == "other" && options[["otherGlmModel"]] == "firthLogistic"))
     modelSummary$addColumnInfo(name = "ddf", title = gettext("df"),     type = "integer")
   modelSummary$addColumnInfo(name = "pvl", title = gettext("p"),        type = "pvalue")
-  
+
   if (options[["family"]] != "other" && isTRUE(.glmOption(options, "glmExplainedDeviance", TRUE)))
     modelSummary$addColumnInfo(name = "explainedDev", title = gettext("Explained deviance"), type = "number")
   showR2 <- options[["family"]] == "gaussian" && options[["link"]] == "identity" &&
@@ -261,7 +270,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
   jaspResults[["modelSummary"]] <- modelSummary
   .glmModelSummaryTableFill(jaspResults, dataset, options, ready)
-  
+
   return()
 }
 
@@ -282,7 +291,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
                           paste(nuisanceTerms, collapse = ", "))
       jaspResults[["modelSummary"]]$addFootnote(message)
     }
-    
+
     if (options[["family"]] != "other" && .glmOption(options, "glmCovariance", "model") != "model")
       jaspResults[["modelSummary"]]$addFootnote(gettext("Model comparison uses the original model-based test, not robust covariance."))
 
@@ -295,19 +304,19 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       testType <- "Chisq"
       pvalName <- "Pr(>Chi)"
     }
-    
+
     if (options[["family"]] == "other") {
       if (options[["otherGlmModel"]] == "firthLogistic") {
         devNullModel <- glmModels[["nullModel"]][["loglik"]]["full"]*-2
         aicNullModel <- devNullModel + 2*glmModels[["nullModel"]][["df"]]
         bicNullModel <- devNullModel + log(nobs(glmModels[["nullModel"]]))*glmModels[["nullModel"]][["df"]]
         dofNullModel <- glmModels[["nullModel"]][["n"]] - glmModels[["nullModel"]][["df"]]
-        
+
         devFullModel <- glmModels[["fullModel"]][["loglik"]]["full"]*-2
         aicFullModel <- devFullModel + 2*glmModels[["fullModel"]][["df"]]
         bicFullModel <- devFullModel + log(nobs(glmModels[["fullModel"]]))*glmModels[["fullModel"]][["df"]]
         dofFullModel <- glmModels[["fullModel"]][["n"]] - glmModels[["fullModel"]][["df"]]
-        
+
         chiValue     <- devNullModel - devFullModel
         pValue       <- 1 - pchisq(chiValue, glmModels[["fullModel"]][["df"]])
       }
@@ -316,12 +325,12 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
         aicNullModel <- VGAM::AIC(glmModels[["nullModel"]])
         bicNullModel <- VGAM::BIC(glmModels[["nullModel"]])
         dofNullModel <- VGAM::df.residual(glmModels[["nullModel"]])
-        
+
         devFullModel <- VGAM::deviance(glmModels[["fullModel"]])
         aicFullModel <- VGAM::AIC(glmModels[["fullModel"]])
         bicFullModel <- VGAM::BIC(glmModels[["fullModel"]])
         dofFullModel <- VGAM::df.residual(glmModels[["fullModel"]])
-        
+
         anovaRes     <- VGAM::anova.vglm(glmModels[["nullModel"]], glmModels[["fullModel"]], type = 1)
         chiValue     <- devNullModel - devFullModel
         pValue       <- anovaRes[["Pr(>Chi)"]][[2]]
@@ -331,19 +340,19 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       aicNullModel <- glmModels[["nullModel"]][["aic"]]
       bicNullModel <- BIC(glmModels[["nullModel"]])
       dofNullModel <- glmModels[["nullModel"]][["df.residual"]]
-      
+
       devFullModel <- glmModels[["fullModel"]][["deviance"]]
       aicFullModel <- glmModels[["fullModel"]][["aic"]]
       bicFullModel <- BIC(glmModels[["fullModel"]])
       dofFullModel <- glmModels[["fullModel"]][["df.residual"]]
-      
+
       anovaRes     <- anova(glmModels[["nullModel"]], glmModels[["fullModel"]],
                             test = testType)
       # for the chi-squared test the statistic is the difference in deviance
       chiValue     <- if (testType == "F") anovaRes$F[[2]] else anovaRes$Deviance[[2]]
       pValue       <- anovaRes[[pvalName]][[2]]
     }
-    
+
     rows <- list(
       list(mod = "H\u2080",
            dev = devNullModel,
@@ -390,43 +399,43 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   if (!is.null(jaspResults[["modelFitTable"]]) || (!options[["devianceGoodnessOfFit"]] & !options[["pearsonGoodnessOfFit"]])) {
     return()
   }
-  
+
   modelFitTable <- createJaspTable(gettext("Model Fit"))
-  
-  
+
+
   modelFitTable$dependOn(optionsFromObject   = jaspResults[["modelSummary"]],
                          options             = c("devianceGoodnessOfFit", "pearsonGoodnessOfFit"))
-  
+
   modelFitTable$position <- position
   modelFitTable$showSpecifiedColumnsOnly <- TRUE
-  
+
   modelFitTable$addColumnInfo(name = "gofType",   title = "",                    type = "string")
   modelFitTable$addColumnInfo(name = "gof",       title = gettext("Statistic"),  type = "number")
   modelFitTable$addColumnInfo(name = "dof",       title = gettext("df"),         type = "integer")
   modelFitTable$addColumnInfo(name = "pval",      title = gettext("p"),          type = "pvalue")
-  
+
   jaspResults[["modelFitTable"]] <- modelFitTable
   .glmModelFitTableFill(jaspResults, dataset, options, ready)
-  
+
   return()
 }
 
 .glmModelFitTableFill <- function(jaspResults, dataset, options, ready) {
   if (!ready)
     return()
-  
+
   # compute glm models
   glmModels <- .glmComputeModel(jaspResults, dataset, options)
   modelObj  <- glmModels[["fullModel"]]
-  
+
   if (options[["family"]] == "other" && options[["otherGlmModel"]] == "firthLogistic") {
     dev <- modelObj[["loglik"]]["full"]*-2
     pearsonResid <- (modelObj[['y']] - modelObj[["predict"]])/sqrt(modelObj[["predict"]]*(1-modelObj[["predict"]]))
     pearson <- sum(pearsonResid^2)
     dof <- modelObj[["n"]] - modelObj[["df"]]
-    
+
   } else {
-    
+
     if (options[["family"]] == "other")
       pearson <- sum(VGAM::residuals(modelObj, type = "pearson")^2)
     else
@@ -434,7 +443,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     dev <- deviance(modelObj)
     dof <- df.residual(modelObj)
   }
-  
+
   useChiSquare <- .glmChiSquareGofAvailable(modelObj, options[["family"]])
   if (!useChiSquare) {
     jaspResults[["modelFitTable"]]$addFootnote(gettext("Chi-square tests require suitable count data and expected frequencies. Use bootstrap diagnostics where available."))
@@ -450,7 +459,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
            pval    = if (useChiSquare) pchisq(dev, df = dof, lower.tail = FALSE) else NA_real_)
     )
   }
-  
+
   if (options[["pearsonGoodnessOfFit"]]) {
     jaspResults[["modelFitTable"]]$addRows(
       list(gofType = "Pearson",
@@ -465,29 +474,29 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmEstimatesTable <- function(jaspResults, dataset, options, ready, position) {
   if (!options[["coefficientEstimate"]] || !is.null(jaspResults[["estimatesTable"]]))
     return()
-  
+
   estimatesTable <- createJaspTable(gettext("Coefficients"))
   estimatesTable$dependOn(optionsFromObject   = jaspResults[["modelSummary"]],
                           options             = c("coefficientEstimate", "coefficientCi", "coefficientCiLevel", "glmLinkEffects", "glmCovariance", "glmCluster"))
   estimatesTable$position <- position
   estimatesTable$showSpecifiedColumnsOnly <- TRUE
-  
+
   if (options[["family"]] %in% c("bernoulli", "binomial", "poisson", "other"))
     testStat <- "z"
   else
     testStat <- "t"
-  
+
   if (options[["family"]] != "other" && .glmOption(options, "glmCovariance", "model") != "model") testStat <- "z"
 
   if (options["otherGlmModel"] == "firthLogistic")
     testStat <- "\u03A7\u00B2"
-  
+
   estimatesTable$addColumnInfo(name = "param",    title = "", type = "string")
   estimatesTable$addColumnInfo(name = "est",      title = gettext("Estimate"), type = "number")
   estimatesTable$addColumnInfo(name = "se",       title = gettext("Standard Error"), type = "number")
   estimatesTable$addColumnInfo(name = "testStat", title = gettext(testStat), type = "number")
   estimatesTable$addColumnInfo(name = "pval",     title = gettext("p"), type = "pvalue")
-  
+
   if (options[["coefficientCi"]]) {
     ciPercentage <- options[["coefficientCiLevel"]] * 100
     if (floor(ciPercentage) == ciPercentage)
@@ -496,7 +505,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     estimatesTable$addColumnInfo(name = "ciLow",    title = gettext("Lower Bound"), type = "number", overtitle = ciTitle)
     estimatesTable$addColumnInfo(name = "ciUpp",    title = gettext("Upper Bound"), type = "number", overtitle = ciTitle)
   }
-  
+
   effectLabel <- if (isTRUE(.glmOption(options, "glmLinkEffects", FALSE)))
     .glmLinkEffectLabel(options[["family"]], options[["link"]]) else NULL
   if (!is.null(effectLabel)) {
@@ -519,16 +528,16 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   # compute glm models
   glmModels <- .glmComputeModel(jaspResults, dataset, options)
   fullModel <- glmModels[["fullModel"]]
-  
+
   if ((options[["family"]] == "other") & (options[["otherGlmModel"]] %in% c("multinomialLogistic", "ordinalLogistic")))
     modelSummary <- VGAM::coef(VGAM::summaryvglm(fullModel))
-  
+
   if (options[["family"]] == "other" && options[["otherGlmModel"]] == "firthLogistic")
     modelSummary <- cbind(coef(fullModel), sqrt(diag(fullModel$var)), qchisq(1 - fullModel$prob, 1), fullModel$prob)
-  
+
   if (options[["family"]] != "other")
     modelSummary <- coef(summary(fullModel))
-  
+
   robust <- options[["family"]] != "other" && .glmOption(options, "glmCovariance", "model") != "model"
   if (robust) {
     cov <- tryCatch(.glmCovarianceMatrix(fullModel, dataset, options), error = function(e) e)
@@ -538,7 +547,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     jaspResults[["estimatesTable"]]$addFootnote(.glmCovarianceNote(options))
   }
   rowNames <- rownames(modelSummary)
-  
+
   if (options[["coefficientCi"]] && robust) {
     critical <- stats::qnorm((1 + options[["coefficientCiLevel"]]) / 2)
     coefCiSummary <- cbind(b - critical * se, b + critical * se)
@@ -554,7 +563,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
                             ncol = 2,
                             data = rep(0, length(rowNames)*2))
   }
-  
+
   paramDf <- data.frame(param = sapply(rowNames, jaspBase::gsubInteractionSymbol))
   colnames(modelSummary) <- c('est', 'se', 'testStat', 'pval')
   colnames(coefCiSummary) <- c('ciLow', 'ciUpp')
@@ -581,28 +590,28 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       jaspResults[["estimatesTable"]]$addFootnote(gettext("Count ratios hold the offset constant; a log-exposure offset yields rate ratios."))
   }
   jaspResults[["estimatesTable"]]$setData(estimatesTableData)
-  
+
   if (options[["family"]] == "bernoulli" || (options[["family"]] == "other" && options[["otherGlmModel"]] == "firthLogistic")) {
     dv      <- options$dependent
     dvLevel <- levels(dataset[[dv]])[2]
-    
+
     jaspResults[["estimatesTable"]]$addFootnote(gettextf("%1$s level '%2$s' coded as class 1.", dv, dvLevel))
   }
-  
+
   if (options["family"] == "other" && options[["otherGlmModel"]] == "multinomialLogistic") {
     dv      <- options$dependent
     dvLevels <- levels(dataset[[dv]])
     dvReferenceLevel <- tail(dvLevels, 1)
     dvLevelsWithNum <- paste(paste(seq(1, length(dvLevels)), dvLevels, sep = ":"), collapse = ", ")
-    
+
     jaspResults[["estimatesTable"]]$addFootnote(gettextf("%1$s levels: %2$s. '%3$s' is the reference level.", dv, dvLevelsWithNum, dvReferenceLevel))
   }
-  
+
   if (options["family"] == "other" && options[["otherGlmModel"]] == "ordinalLogistic") {
     dv      <- options$dependent
     dvLevels <- paste(paste(seq(1, length(dv)), levels(dataset[[dv]]), sep = ":"), collapse = ", ")
     linearPredictors <- paste(VGAM::summaryvglm(fullModel)@misc$predictors.names, collapse = ", ")
-    
+
     jaspResults[["estimatesTable"]]$addFootnote(gettextf("%1$s levels: %2$s. Linear predictors: %3$s.", dv, dvLevels, linearPredictors))
   }
 }
@@ -630,7 +639,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 # Escape arbitrary variable names before inserting them into LaTeX text.
 .glmMathText <- function(x) {
-  special <- c("\\" = r"{\textbackslash{}}", "{" = r"{\{}", "}" = r"{\}}", 
+  special <- c("\\" = r"{\textbackslash{}}", "{" = r"{\{}", "}" = r"{\}}",
                "_" = r"{\_}", "%" = r"{\%}", "&" = r"{\&}",
                "#" = r"{\#}", "$" = r"{\$}", "^" = r"{\textasciicircum{}}",
                "~" = r"{\textasciitilde{}}", "<" = r"{\textless{}}", ">" = r"{\textgreater{}}")
@@ -675,7 +684,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   if (!ready || !isTRUE(options[["equationTable"]]) ||
       !is.null(jaspResults[["equationTable"]]))
     return()
-  
+
   equationTable <- createJaspTable(gettext("Systematic Component"))
   equationTable$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
                          options = "equationTable")
@@ -684,7 +693,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   equationTable$addColumnInfo(name = "component", title = gettext("Component"), type = "string")
   equationTable$addColumnInfo(name = "equation", title = gettext("Equation"), type = "string")
   jaspResults[["equationTable"]] <- equationTable
-  
+
   fit <- .glmComputeModel(jaspResults, dataset, options)[["fullModel"]]
   beta <- coef(fit)
   designNames <- colnames(model.matrix(fit))
@@ -695,7 +704,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     }
     designNames <- names(beta)
   }
-  
+
   # Aliased coefficients are undefined; report an equivalent predictor on
   # the observed design using the estimable coefficients only.
   aliased <- is.na(beta)
@@ -710,20 +719,20 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     equationTable$setError(gettext("Some model coefficients are not finite."))
     return()
   }
-  
+
   designNames[designNames == "(Intercept)"] <- "1"
   designNames <- vapply(designNames, jaspBase::gsubInteractionSymbol, character(1))
   predictor <- if (length(beta)) r"{\hat{\beta}^{\top}X_i}" else "0"
   hasOffset <- !is.null(fit$offset)
   if (hasOffset)
     predictor <- paste0(predictor, " + o_i")
-  
+
   equations <- .glmLinkEquations(family(fit)$link, eta = predictor)
   if (is.null(equations)) {
     equationTable$setError(gettext("The selected link function is not supported by the equation table."))
     return()
   }
-  
+
   # The identity link needs only one equation for both scales.
   components <- c(gettext("Predictor vector"), gettext("Coefficients"),
                   gettext("Link scale"), gettext("Response scale"))
@@ -772,7 +781,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     equationTable$addFootnote(gettext("The square-root link requires non-negative linear predictors."))
   if (!isTRUE(fit$converged))
     equationTable$addFootnote(gettext("Model convergence failed."))
-  
+
   # Document the factor coding stored in the fitted model, rather than
   # assuming that every factor is dummy coded.
   for (factorName in names(fit$contrasts)) {
@@ -791,7 +800,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
                                          factorName, paste(codingRows, collapse = "; ")))
     }
   }
-  
+
   if (options[["family"]] == "bernoulli")
     equationTable$addFootnote(gettextf("%1$s level '%2$s' coded as class 1.",
                                        options[["dependent"]], levels(dataset[[options[["dependent"]]]])[2]))
@@ -1185,7 +1194,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   if (!format %in% names(titles)) format <- "r"
   variable <- identical(.glmOption(options, "formulaExportModel", "classical"), "variable")
   tab <- createJaspTable(gettextf("Executable Formulas — %s", titles[[format]]))
-  tab$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c("formulaExport", "formulaExportFormat", "formulaExportModel", "glmVariableDispersion", "glmDispersionPredictors", "glmExportIndividualCI", .glmIndividualCIOptions()))
+  tab$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c("formulaExport", "formulaExportFormat", "formulaExportModel", "glmVariableDispersion", "glmDispersionPredictors", "glmExportIndividualCI", "glmNormStandard", "glmStandardMean", "glmStandardSD", .glmIndividualCIOptions()))
   tab$position <- position
   tab$showSpecifiedColumnsOnly <- TRUE
   tab$addColumnInfo(name = "component", title = gettext("Component"), type = "string")
@@ -1233,7 +1242,8 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     if (inherits(rows, "error")) { tab$setError(conditionMessage(rows)); return() }
     tab$addFootnote(gettext("Model-based delta CI. Extreme probabilities may yield undefined limits."))
   }
-  rows <- tryCatch(.glmAppendScoreExport(rows, settings$familyName, format), error = function(e) e)
+  rows <- tryCatch(.glmAppendScoreExport(rows, settings$familyName, format,
+    scale = if (isTRUE(.glmOption(options, "glmNormStandard", TRUE))) .glmScoreScale(options) else FALSE), error = function(e) e)
   if (inherits(rows, "error")) { tab$setError(conditionMessage(rows)); return() }
   tab$setData(rows)
   tab$addFootnote(if (variable) gettext("Joint maximum likelihood: mean and log dispersion.") else gettext("Classical GLM."))
@@ -1304,40 +1314,44 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 # Diagnostics container
 .glmDiagnostics <- function(jaspResults, dataset, options, ready, position) {
-  
+
   if (!ready) return()
-  
+
   diagnosticsContainer <- createJaspContainer(title = gettext("Diagnostics"))
   diagnosticsContainer$position <- position
   jaspResults[["diagnosticsContainer"]] <- diagnosticsContainer
-  
+
   .glmPlotResVsFitted(jaspResults, dataset, options, ready, position = 1)
-  
+
   .glmPlotResVsPredictor(jaspResults, dataset, options, ready, residType = "deviance", position = 2)
   .glmPlotResVsPredictor(jaspResults, dataset, options, ready, residType = "Pearson", position = 3)
   .glmPlotResVsPredictor(jaspResults, dataset, options, ready, residType = "quantile", position = 4)
-  
-  .glmPlotResQQ(jaspResults, dataset, options, ready, position = 5)
-  
+
+  qqOptions <- options
+  qqOptions$devianceResidualQqPlot <- FALSE
+  qqOptions$pearsonResidualQqPlot <- FALSE
+  if (isTRUE(options$glmQQEnvelope)) qqOptions$quantileResidualQqPlot <- FALSE
+  .glmPlotResQQ(jaspResults, dataset, qqOptions, ready, position = 5)
+
   .glmPlotResPartial(jaspResults, dataset, options, ready, position = 6)
-  
+
   .glmPlotZVsEta(jaspResults, dataset, options, ready, position = 7)
-  
+
   .glmOutlierTable(jaspResults, dataset, options, ready, position = 8, residType = "quantile")
   .glmOutlierTable(jaspResults, dataset, options, ready, position = 8, residType = "standardized deviance")
   .glmOutlierTable(jaspResults, dataset, options, ready, position = 8, residType = "studentized deviance")
-  
+
   .glmInfluenceTable(jaspResults[["diagnosticsContainer"]],
                      jaspResults[["glmModels"]][["object"]][["fullModel"]],
                      dataset, options, ready, position = 9)
-  
+
   .glmMulticolliTable(jaspResults, dataset, options, ready, position = 10)
 
   fit <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
   .glmDispersionDiagnostics(jaspResults, fit, options, position = 11)
   .glmAssumptionPlots(jaspResults, fit, options, position = 12)
   .glmQQEnvelopeOutput(jaspResults, fit, options, position = 13)
-  
+
   return()
 }
 
@@ -1391,141 +1405,32 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   length(squares) * max(0, min(1, 1 - sum(a$residuals^2) / tss))
 }
 
-.glmBootstrapDispersion <- function(fit, familyName, simulations = 499L, seed = NULL) {
-  if (length(simulations) != 1L || !is.finite(simulations) || simulations < 1L || simulations != as.integer(simulations))
-    stop(gettext("The simulation count must be a positive integer."))
-  d <- .glmDiagnosticData(fit)
-  if (!isTRUE(fit$converged) || any(!is.finite(stats::coef(fit))) || d$df <= 0)
-    stop(gettext("Dispersion diagnostics require a converged, full-rank model with positive residual degrees of freedom."))
-  sq <- .glmPearsonSquares(d$y, d$mu, d$w, d$family)
-  phi <- sum(sq) / d$df
-  if (!is.finite(phi)) stop(gettext("Pearson dispersion could not be calculated."))
-  result <- list(phi = phi, df = d$df, statistic = NA_real_, reference = NA_real_,
-                 pUnder = NA_real_, pOver = NA_real_, pTwo = NA_real_, valid = 0L,
-                 requested = as.integer(simulations), kind = "none", reason = "")
-  fixed <- familyName %in% c("poisson", "binomial", "bernoulli")
-  if (familyName == "bernoulli" || (familyName == "binomial" && all(d$w == 1))) {
-    result$reason <- gettext("For individual Bernoulli responses, a separate dispersion parameter is not identifiable. Inspect calibration and residual patterns; grouped trials or cluster information are needed to assess extra-binomial variation.")
-    return(result)
-  }
-  if (familyName == "poisson" && any(d$w != 1)) {
-    result$reason <- gettext("The Poisson bootstrap assumes independent, unit-weight counts. The interpretation of non-unit prior weights must be specified before simulating.")
-    return(result)
-  }
-  if (familyName == "binomial" && (any(d$w != round(d$w)) || any(abs(d$y * d$w - round(d$y * d$w)) > 1e-6))) {
-    result$reason <- gettext("The binomial bootstrap requires integer trial sizes and integer success counts.")
-    return(result)
-  }
-  if (!fixed && (phi <= 0 || !familyName %in% c("gaussian", "gamma", "inverseGaussian"))) {
-    result$reason <- gettext("The fitted continuous distribution requires a positive finite dispersion estimate.")
-    return(result)
-  }
-  result$kind <- if (fixed) "fixed" else "continuous"
-  statistic <- function(y, mu, df) {
-    squares <- .glmPearsonSquares(y, mu, d$w, d$family)
-    if (fixed) sum(squares) / df else .glmVarianceStructureStatistic(squares, d$x)
-  }
-  result$statistic <- statistic(d$y, d$mu, d$df)
-  if (!is.finite(result$statistic)) {
-    result$reason <- gettext("The variance-structure test requires variation in the model predictors and squared Pearson residuals.")
-    return(result)
-  }
-  if (!is.null(seed)) {
-    hadSeed <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
-    if (hadSeed) oldSeed <- get(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
-    on.exit(if (hadSeed) assign(".Random.seed", oldSeed, envir = .GlobalEnv) else
-      if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) rm(".Random.seed", envir = .GlobalEnv), add = TRUE)
-    set.seed(as.integer(seed))
-  }
-  n <- length(d$y)
-  control <- if (is.null(fit$control)) stats::glm.control() else fit$control
-  beta <- stats::coef(fit)
-  simulateOne <- function() {
-    y <- switch(familyName,
-      poisson = stats::rpois(n, d$mu),
-      binomial = stats::rbinom(n, d$w, d$mu) / d$w,
-      gaussian = stats::rnorm(n, d$mu, sqrt(phi / d$w)),
-      gamma = stats::rgamma(n, shape = d$w / phi, scale = d$mu * phi / d$w),
-      inverseGaussian = statmod::rinvgauss(n, mean = d$mu, dispersion = phi / d$w))
-    refit <- suppressWarnings(stats::glm.fit(x = d$x, y = y, weights = d$w, offset = d$offset,
-      family = d$family, control = control, intercept = d$intercept,
-      start = if (length(beta)) beta else NULL))
-    if (!isTRUE(refit$converged) || refit$rank != d$rank || refit$df.residual <= 0 ||
-        any(!is.finite(refit$coefficients))) return(NA_real_)
-    statistic(y, refit$fitted.values, refit$df.residual)
-  }
-  values <- replicate(simulations, tryCatch(simulateOne(), error = function(e) NA_real_))
-  values <- values[is.finite(values)]
-  result$valid <- length(values)
-  if (length(values) < ceiling(.95 * simulations)) {
-    result$reason <- gettext("Fewer than 95% of bootstrap models could be fitted. P-values are withheld because failed refits may bias the reference distribution.")
-    return(result)
-  }
-  result$reference <- stats::median(values)
-  upper <- (1 + sum(values >= result$statistic)) / (length(values) + 1)
-  if (fixed) {
-    lower <- (1 + sum(values <= result$statistic)) / (length(values) + 1)
-    result$pUnder <- lower; result$pOver <- upper
-    result$pTwo <- min(1, 2 * min(lower, upper))
-  } else result$pTwo <- upper
-  result
-}
-
-.glmDispersionDiagnostics <- function(jaspResults, fit, options, position) {
-  if (!isTRUE(.glmOption(options, "glmDispersionCheck", FALSE))) return()
-  tab <- createJaspTable(gettext("Dispersion Diagnostics"))
-  tab$position <- position
-  tab$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options =
-    c("glmDispersionCheck", "glmDispersionSimulations", "seed", "setSeed"))
-  jaspResults[["diagnosticsContainer"]][["dispersionDiagnostics"]] <- tab
-  tab$addColumnInfo(name = "phi", title = gettext("Pearson dispersion"), type = "number")
-  tab$addColumnInfo(name = "df", title = gettext("Residual df"), type = "integer")
-  sims <- as.integer(.glmOption(options, "glmDispersionSimulations", 499L))
-  if (!is.finite(sims) || sims < 99L || sims > 9999L) {
-    tab$setError(gettext("Choose between 99 and 9999 bootstrap simulations.")); return()
-  }
-  seed <- if (isTRUE(.glmOption(options, "setSeed", FALSE))) .glmOption(options, "seed", 1L) else NULL
-  res <- tryCatch(.glmBootstrapDispersion(fit, options[["family"]], sims, seed), error = identity)
-  if (inherits(res, "error")) { tab$setError(conditionMessage(res)); return() }
-  row <- list(phi = res$phi, df = res$df)
-  if (res$kind != "none") {
-    if (res$kind == "continuous") {
-      tab$addColumnInfo(name = "statistic", title = gettext("Variance statistic"), type = "number")
-      row$statistic <- res$statistic
-    }
-    tab$addColumnInfo(name = "reference", title = gettext("Simulated median"), type = "number")
-    row$reference <- res$reference
-    if (res$kind == "fixed") {
-      tab$addColumnInfo(name = "under", title = gettext("p (under)"), type = "pvalue")
-      tab$addColumnInfo(name = "over", title = gettext("p (over)"), type = "pvalue")
-      row$under <- res$pUnder; row$over <- res$pOver
-      tab$addFootnote(gettext("Bootstrap refits test under- and overdispersion. Choose the direction in advance or use the two-sided test."))
-    } else {
-      tab$addFootnote(gettext("Bootstrap test of constant dispersion across predictors using squared Pearson residuals."))
-      if (any(fit$prior.weights != 1)) tab$addFootnote(gettext("Continuous-model weights are treated as relative precision weights."))
-    }
-    tab$addColumnInfo(name = "p", title = if (res$kind == "fixed") gettext("p (two-sided)") else gettext("p"), type = "pvalue")
-    tab$addColumnInfo(name = "valid", title = gettext("Valid refits"), type = "integer")
-    row$p <- res$pTwo; row$valid <- res$valid
-    tab$addFootnote(gettextf("Requested simulations: %d.", res$requested))
-  }
-  tab$addRows(row)
-  if (nzchar(res$reason)) tab$addFootnote(res$reason)
-  tab$addFootnote(gettext("Assumes independence. Mean misspecification may also affect the test."))
-}
-
 .glmAssumptionPlots <- function(jaspResults, fit, options, position) {
   keys <- c("glmScaleLocation", "glmResidualOrder", "glmCookPlot")
   enabled <- vapply(keys, function(k) isTRUE(.glmOption(options, k, FALSE)), logical(1))
   if (!any(enabled)) return()
   box <- createJaspContainer(gettext("Additional Assumption Plots"))
   box$position <- position
-  box$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = keys)
+  box$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c(keys,"glmDependenceMaxLag"))
   jaspResults[["diagnosticsContainer"]][["assumptionPlots"]] <- box
   titles <- c(gettext("Scale-Location Plot"), gettext("Residuals in Observation Order"), gettext("Cook's Distance"))
   for (i in which(enabled)) {
     .glmCreatePlotPlaceholder(box, index = keys[i], title = titles[i])
     .glmInsertPlot(box[[keys[i]]], .glmFillAssumptionPlot, model = fit, plotType = keys[i])
+  }
+  if (isTRUE(.glmOption(options,"glmResidualOrder",FALSE))) {
+    tab <- createJaspTable(gettext("Lagged Residual Dependence")); box[["laggedDependence"]] <- tab
+    tryCatch({
+      r <- stats::rstandard(fit,type="pearson")
+      # Keep the included-row position. Missing/non-finite residuals cannot be silently re-ordered.
+      if(any(!is.finite(r))) stop(gettext("Non-finite standardised Pearson residuals; lagged dependence is unavailable."))
+      dep <- .plusLagCorrelation(r,rep("all",length(r)),seq_along(r),.glmOption(options,"glmDependenceMaxLag",10L))
+      if(!nrow(dep$data)) stop(gettext("At least two included observations are needed."))
+      .glmAddData(tab,dep$data,c(gettext("Lag"),gettext("Pairs"),gettext("Correlation")))
+      tab$addFootnote(gettext("Only interpret lagged correlations when row order has a meaningful sequence. Lags count included observations, not elapsed time. Descriptive only; no independence test or calibrated confidence limits."))
+      .glmCreatePlotPlaceholder(box,index="laggedDependencePlot",title=gettext("Lagged Residual Correlations"))
+      .glmInsertPlot(box[["laggedDependencePlot"]],.plusDrawLagCorrelation,data=dep$data)
+    },error=function(e) tab$setError(conditionMessage(e)))
   }
 }
 
@@ -1554,20 +1459,20 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 # Plots: Residuals vs. fitted
 .glmPlotResVsFitted <- function(jaspResults, dataset, options, ready, position = 4) {
-  
+
   plotNames <- c("devianceResidualVsFittedPlot", "pearsonResidualVsFittedPlot", "quantileResidualVsFittedPlot")
   if (!ready || !any(unlist(options[plotNames])))
     return()
-  
+
   residNames <- c("deviance", "Pearson", "quantile")
-  
+
   glmPlotResVsFittedContainer <- createJaspContainer(gettext("Residuals vs. Fitted Plots"))
   glmPlotResVsFittedContainer$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
                                        options           = c(plotNames, "seed", "setSeed"))
   glmPlotResVsFittedContainer$position <- position
   jaspResults[["diagnosticsContainer"]][["glmPlotResVsFitted"]] <- glmPlotResVsFittedContainer
-  
-  
+
+
   if (!is.null(jaspResults[["glmModels"]])) {
     glmFullModel <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
     for (i in 1:length(plotNames)) {
@@ -1575,7 +1480,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
         .glmCreatePlotPlaceholder(glmPlotResVsFittedContainer,
                                   index = plotNames[[i]],
                                   title = gettextf("Standardized %1s residuals vs. fitted values", residNames[[i]]))
-        
+
         .glmInsertPlot(glmPlotResVsFittedContainer[[plotNames[[i]]]],
                        .glmFillPlotResVsFitted,
                        residType = residNames[[i]],
@@ -1589,22 +1494,22 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 }
 
 .glmFillPlotResVsFitted <- function(residType, model, family, options) {
-  
+
   # compute residuals and fitted values
   stdResid <- .glmStdResidCompute(model = model, residType = residType, options = options)
   fittedY  <- fitted(model)
-  
+
   # decide on constant-information scale transformations of fitted values
   fittedY  <- .constInfoTransform(family, fittedY)
   xlabText <- .constInfoTransName(family)
-  
+
   # breaks and limits for pretty plots
   xBreaks <- pretty(fittedY)
   xLimits <- range(xBreaks)
-  
+
   yBreaks <- pretty(stdResid)
   yLimits <- range(yBreaks)
-  
+
   # make plot
   thePlot <- ggplot2::ggplot(mapping = ggplot2::aes(x = x, y = y),
                              data = data.frame(y = stdResid,
@@ -1620,7 +1525,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     ggplot2::scale_x_continuous(breaks = xBreaks, limits = xLimits) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw()
-  
+
   return(thePlot)
 }
 
@@ -1630,31 +1535,31 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmPlotResVsPredictor <- function(jaspResults, dataset, options, ready, residType, position) {
   if (!ready)
     return()
-  
+
   plotType <- switch(residType,
                      "deviance" = "devianceResidualVsPredictorPlot",
                      "Pearson"  = "pearsonResidualVsPredictorPlot",
                      "quantile" = "quantileResidualVsPredictorPlot")
-  
+
   if (!options[[plotType]])
     return()
-  
+
   predictors <- c(options[["covariates"]], options[["factors"]])
-  
+
   glmPlotResVsPredictorContainer <- createJaspContainer(gettextf("%1s Residuals vs. Predictor Plots", .capitalize(residType)))
   glmPlotResVsPredictorContainer$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
                                           options           = c(plotType, "seed", "setSeed"))
   glmPlotResVsPredictorContainer$position <- position
   jaspResults[["diagnosticsContainer"]][[plotType]] <- glmPlotResVsPredictorContainer
-  
-  
+
+
   if (!is.null(jaspResults[["glmModels"]])) {
     glmFullModel <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
     for (predictor in predictors) {
       .glmCreatePlotPlaceholder(glmPlotResVsPredictorContainer,
                                 index = predictor,
                                 title = gettextf("Standardized %1$s residuals vs. %2$s", residType, predictor))
-      
+
       .glmInsertPlot(glmPlotResVsPredictorContainer[[predictor]],
                      .glmFillPlotResVsPredictor,
                      residType = residType,
@@ -1667,7 +1572,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 }
 
 .glmFillPlotResVsPredictor <- function(residType, predictor, model, options) {
-  
+
   # compute residuals
   stdResid <- .glmStdResidCompute(model = model, residType = residType, options = options)
   # get predictor values
@@ -1676,14 +1581,14 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   } else {
     predictorVec <- model$data[[predictor]]
   }
-  
+
   # make plot
   d <- data.frame(y = stdResid,
                   x = predictorVec)
-  
+
   yBreaks <- pretty(stdResid) #note that the breaks and limits work for y axis too
   yLimits <- range(yBreaks)
-  
+
   if (is.factor(predictorVec)) {
     thePlot <- ggplot2::ggplot(mapping = ggplot2::aes(x = x, y = y),
                                data = d) +
@@ -1719,26 +1624,26 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmPlotResPartial <- function(jaspResults, dataset, options, ready, position) {
   if (!ready)
     return()
-  
+
   if (!options[["partialResidualPlot"]])
     return()
-  
+
   predictors <- c(options[["covariates"]], options[["factors"]])
-  
+
   glmPlotResPartialContainer <- createJaspContainer(gettext("Partial Residual Plots"))
   glmPlotResPartialContainer$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
                                       options           = "partialResidualPlot")
   glmPlotResPartialContainer$position <- position
   jaspResults[["diagnosticsContainer"]][["partialResidualPlot"]] <- glmPlotResPartialContainer
-  
-  
+
+
   if (!is.null(jaspResults[["glmModels"]])) {
     glmFullModel <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
     for (predictor in predictors) {
       .glmCreatePlotPlaceholder(glmPlotResPartialContainer,
                                 index = predictor,
                                 title = gettextf("Partial residual plot for %1s", predictor))
-      
+
       .glmInsertPlot(glmPlotResPartialContainer[[predictor]],
                      .glmFillPlotResPartial,
                      predictor = predictor,
@@ -1750,21 +1655,21 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 }
 
 .glmFillPlotResPartial <- function(predictor, model, options) {
-  
+
   # compute residuals
   partResidDf <- as.data.frame(resid(model, type = "partial"))
   partResid   <- partResidDf[[predictor]]
-  
+
   yBreaks <- pretty(partResid)
   yLimits <- range(yBreaks)
-  
+
   # get original predictor values
   if (predictor %in% options[["factors"]]) {
     predictorVec <- factor(model$data[[predictor]])
   } else {
     predictorVec <- model$data[[predictor]]
   }
-  
+
   # make plot
   d <- data.frame(y = partResid,
                   x = predictorVec)
@@ -1804,22 +1709,22 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmPlotZVsEta <- function(jaspResults, dataset, options, ready, position) {
   if (!ready)
     return()
-  
+
   if (!options[["workingResponseVsLinearPredictorPlot"]])
     return()
-  
+
   glmPlotZVsEtaContainer <- createJaspContainer(gettext("Plot: Working responses vs. linear predictor"))
   glmPlotZVsEtaContainer$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
                                   options           = "workingResponseVsLinearPredictorPlot")
   glmPlotZVsEtaContainer$position <- position
   jaspResults[["diagnosticsContainer"]][["glmPlotZVsEta"]] <- glmPlotZVsEtaContainer
-  
+
   if (!is.null(jaspResults[["glmModels"]])) {
     glmFullModel <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
     .glmCreatePlotPlaceholder(glmPlotZVsEtaContainer,
                               index = "glmPlotZVsEta",
                               title = gettext("Plot: Working responses vs. linear predictor"))
-    
+
     .glmInsertPlot(glmPlotZVsEtaContainer[["glmPlotZVsEta"]],
                    .glmFillPlotZVsEta,
                    model = glmFullModel,
@@ -1829,17 +1734,17 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 }
 
 .glmFillPlotZVsEta <- function(model, options) {
-  
+
   # compute linear predictor eta and working responses z
   eta <- model[["linear.predictors"]]
   z <- resid(model, type="working") + eta
-  
+
   # make plot
   xBreaks <- pretty(z)
   xLimits <- range(xBreaks)
   yBreaks <- pretty(eta)
   yLimits <- range(yBreaks)
-  
+
   thePlot <- ggplot2::ggplot(mapping = ggplot2::aes(x = x,
                                                     y = y),
                              data = data.frame(x = z,
@@ -1855,7 +1760,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     ggplot2::scale_y_continuous(breaks = yBreaks, limits = yLimits) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw()
-  
+
   return(thePlot)
 }
 
@@ -1863,20 +1768,20 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 # Table: GLM outliers
 .glmOutlierTable <- function(jaspResults, dataset, options, ready, position, residType) {
-  
+
   optionName <- switch(residType,
                        "quantile"              = "quantileResidualOutlierTable",
                        "standardized deviance" = "standardizedResidualOutlierTable",
                        "studentized deviance"  = "studentizedResidualOutlierTable")
-  
+
   optionTopN <- switch(residType,
                        "quantile"              = "quantileResidualOutlierTableTopN",
                        "standardized deviance" = "standardizedResidualOutlierTableTopN",
                        "studentized deviance"  = "studentizedResidualOutlierTableTopN")
-  
+
   if (!options[[optionName]] || !ready)
     return()
-  
+
   if (is.null(jaspResults[["diagnosticsContainer"]][["outlierTables"]])) {
     glmOutlierTablesContainer <- createJaspContainer(gettext("Outliers Tables"))
     glmOutlierTablesContainer$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
@@ -1884,15 +1789,15 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     glmOutlierTablesContainer$position <- position
     jaspResults[["diagnosticsContainer"]][["outlierTables"]]     <- glmOutlierTablesContainer
   }
-  
+
   outlierTable <- createJaspTable(gettextf("Table: Top n outliers based on %1s residuals", residType))
   outlierTable$dependOn(optionsFromObject   = jaspResults[["modelSummary"]],
                         options             = c(optionName, optionTopN, "seed", "setSeed"))
   outlierTable$showSpecifiedColumnsOnly <- TRUE
-  
+
   outlierTable$addColumnInfo(name = "caseN",      title = gettext("Case Number"), type = "integer")
   outlierTable$addColumnInfo(name = "residScore", title = gettext("Residual"),    type = "number")
-  
+
   jaspResults[["diagnosticsContainer"]][["outlierTables"]][[optionName]] <- outlierTable
   topN <- options[[optionTopN]]
   .glmOutlierTableFill(jaspResults, dataset, options, ready, residType, optionName, topN)
@@ -1901,7 +1806,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmOutlierTableFill <- function(jaspResults, dataset, options, ready, residType, optionName, topN) {
   if (!ready)
     return()
-  
+
   if (!is.null(jaspResults[["glmModels"]])) {
     glmFullModel <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
     if (residType == "quantile")
@@ -1913,7 +1818,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     residDf <- data.frame(caseN       = seq.int(length(residVec)),
                           residScore  = residVec)
     residRankedDf <- residDf[order(abs(residVec), decreasing = TRUE), ]
-    
+
     for (i in 1:topN) {
       jaspResults[["diagnosticsContainer"]][["outlierTables"]][[optionName]]$addRows(
         list(caseN = residRankedDf[i, "caseN"],
@@ -1925,16 +1830,16 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 # Table: Multicollinearity
 .glmMulticolliTable <- function(jaspResults, dataset, options, ready, position) {
-  
+
   tableOptionsOn <- c(options[["tolerance"]],
                       options[["vif"]])
-  
+
   if (!ready | !any(tableOptionsOn))
     return()
-  
+
   if (length(c(options[["covariates"]], options[["factors"]])) == 1)
     .quitAnalysis("Multicollinearity analysis requires at least two predictors.")
-  
+
   if (is.null(jaspResults[["diagnosticsContainer"]][["multicolliTable"]])) {
     multicolliTable <- createJaspTable(gettext("Multicollinearity Diagnostics"))
     multicolliTable$dependOn(optionsFromObject   = jaspResults[["modelSummary"]],
@@ -1943,27 +1848,27 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     multicolliTable$showSpecifiedColumnsOnly <- TRUE
     jaspResults[["diagnosticsContainer"]][["multicolliTable"]] <- multicolliTable
   }
-  
-  
+
+
   jaspResults[["diagnosticsContainer"]][["multicolliTable"]]$addColumnInfo(name = "var", title = "", type = "string")
-  
+
   if (is.null(jaspResults[["glmModels"]]))
     return()
-  
+
   if (options[["tolerance"]])
     jaspResults[["diagnosticsContainer"]][["multicolliTable"]]$addColumnInfo(name = "tolerance", title = gettext("Tolerance"), type = "number")
-  
+
   if (options[["vif"]])
     jaspResults[["diagnosticsContainer"]][["multicolliTable"]]$addColumnInfo(name = "VIF", title = gettext("VIF"), type = "number")
-  
+
   glmFullModel <- jaspResults[["glmModels"]][["object"]][["fullModel"]]
   .glmMulticolliTableFill(jaspResults, dataset, options, ready, glmObj = glmFullModel)
-  
+
 }
 
 .glmMulticolliTableFill <- function(jaspResults, dataset, options, ready, glmObj) {
   vif_obj       <- .vif.default(glmObj)
-  
+
   if (is.matrix(vif_obj)) {
     var_names     <- rownames(vif_obj)
     n_var         <- length(var_names)
@@ -1976,7 +1881,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     vif_vec       <- vif_obj
     tolerance_vec <- 1/vif_vec
   }
-  
+
   for (i in 1:n_var) {
     jaspResults[["diagnosticsContainer"]][["multicolliTable"]]$addRows(list(var       = var_names[[i]],
                                                                             tolerance = tolerance_vec[[i]],
@@ -2799,6 +2704,18 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       (fam %in% c("binomial", "bernoulli") && y > w)) stop(gettext("Observed score is outside the distribution support."))
 }
 
+# One user-defined location/scale transformation for all normative outputs.
+.glmScoreScale <- function(options) {
+  m <- .glmOption(options, "glmStandardMean", 100)
+  s <- .glmOption(options, "glmStandardSD", 15)
+  if (!is.numeric(m) || !is.numeric(s) || length(m) != 1L || length(s) != 1L ||
+      !is.finite(m) || !is.finite(s) || s <= 0)
+    stop(gettext("The standard score requires a finite target mean and a strictly positive finite target SD."))
+  c(mean = m, sd = s)
+}
+
+.glmStandardScore <- function(z, scale) unname(scale[["mean"]]) + unname(scale[["sd"]]) * z
+
 .glmNormSummary <- function(fam, y, mu, phi, w) {
   .glmNormCheckScore(fam, y, w)
   discrete <- fam %in% c("binomial", "bernoulli", "poisson")
@@ -2819,7 +2736,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmIndividualOutput <- function(jaspResults, fit, dataset, options, dispersion) {
   if (!isTRUE(options[["glmIndividualNorm"]]) || !is.null(jaspResults[["individualNorm"]])) return()
   keys <- c("glmIndividualNorm", "glmNormValues", "glmNormScore", "glmNormTrials", "glmNormWeight", "glmNormOffset",
-            "glmVariableDispersion", "glmDispersionPredictors", "glmUseVariableDispersion", "glmNormT", "glmNormStandard", .glmIndividualCIOptions())
+            "glmVariableDispersion", "glmDispersionPredictors", "glmUseVariableDispersion", "glmNormStandard", "glmStandardMean", "glmStandardSD", .glmIndividualCIOptions())
   box <- createJaspContainer(gettext("Individual Normative Assessment")); box$position <- 12
   box$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = keys); jaspResults[["individualNorm"]] <- box
   input <- createJaspTable(gettext("Predictor Input Order")); input$position <- 1; box[["input"]] <- input
@@ -2846,8 +2763,12 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     labels <- c(gettext("Conditional mean"), gettext("Conditional SD"), gettext("Percentile"), gettext("Mid-percentile"), gettext("Normal-equivalent z"))
     keep <- if (fam %in% c("poisson", "binomial", "bernoulli")) seq_along(ans) else c(1:3, 5)
     values <- ans[keep]; labels <- labels[keep]
-    if (isTRUE(.glmOption(options, "glmNormT", TRUE))) { values <- c(values, T = 50 + 10*ans[["z"]]); labels <- c(labels, gettext("T score")) }
-    if (isTRUE(.glmOption(options, "glmNormStandard", TRUE))) { values <- c(values, standard = 100 + 15*ans[["z"]]); labels <- c(labels, gettext("Standard score")) }
+    if (isTRUE(.glmOption(options, "glmNormStandard", TRUE))) {
+      scale <- .glmScoreScale(options)
+      values <- c(values, standard = .glmStandardScore(ans[["z"]], scale))
+      labels <- c(labels, gettext("Standard score"))
+      result$addFootnote(gettextf("Standard score: target mean %1$s, SD %2$s.", scale[["mean"]], scale[["sd"]]))
+    }
     results <- data.frame(quantity = labels, value = unname(values))
     if (isTRUE(options[["glmIndividualCI"]])) {
       level <- .glmOption(options, "glmIndividualCILevel", .95)
@@ -2858,6 +2779,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
           .glmOption(options, "glmIndividualCISimulations", 199L), .glmOption(options, "glmIndividualCISeed", 42L))
         bounds <- .glmIndividualBounds(fit, profile, off, w, y, fam, dm, boot, level)
       }
+      if ("standard" %in% names(values)) bounds[, "standard"] <- .glmStandardScore(bounds[, "z"], scale)
       results$lower <- unname(bounds[1L, names(values)]); results$upper <- unname(bounds[2L, names(values)])
       .glmAddData(result, results, c(gettext("Quantity"), gettext("Value"), gettext("CI lower"), gettext("CI upper")))
       result$addFootnote(if (delta) gettext("Model-based delta CI; normal-score transformation for centiles.") else gettextf("%1$s%% model-based bootstrap CI; %2$s/%3$s refits.", 100*level, length(boot$fits), boot$requested))
@@ -3228,7 +3150,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmNormCasesOutput <- function(jaspResults, fit, dataset, options, dispersion) {
   if (!isTRUE(options[["glmNormCases"]]) || !is.null(jaspResults[["normativeCases"]])) return()
   tab <- .glmNewTable(jaspResults, "normativeCases", gettext("Conditional Scores for Fitted Cases"), 16,
-    c("glmNormCases", "glmVariableDispersion", "glmDispersionPredictors", "glmUseVariableDispersion", "glmNormT", "glmNormStandard"))
+    c("glmNormCases", "glmVariableDispersion", "glmDispersionPredictors", "glmUseVariableDispersion", "glmNormStandard", "glmStandardMean", "glmStandardSD"))
   tryCatch({
     dm <- .glmNormModel(options, dispersion)
     data <- .glmAlignedData(fit, dataset)
@@ -3254,8 +3176,12 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     }
     out$z <- stats::qnorm(cdf)
     labels <- c(labels, gettext("Normal-equivalent z"))
-    if (isTRUE(.glmOption(options, "glmNormT", TRUE))) { out$T <- 50+10*out$z; labels <- c(labels, gettext("T score")) }
-    if (isTRUE(.glmOption(options, "glmNormStandard", TRUE))) { out$standard <- 100+15*out$z; labels <- c(labels, gettext("Standard score")) }
+    if (isTRUE(.glmOption(options, "glmNormStandard", TRUE))) {
+      scale <- .glmScoreScale(options)
+      out$standard <- .glmStandardScore(out$z, scale)
+      labels <- c(labels, gettext("Standard score"))
+      tab$addFootnote(gettextf("Standard score: target mean %1$s, SD %2$s.", scale[["mean"]], scale[["sd"]]))
+    }
     .glmAddData(tab, out, labels)
     tab$addFootnote(if (is.null(dm)) gettext("Classical GLM; in-sample plug-in estimates.") else gettext("Variable dispersion model; in-sample plug-in estimates."))
     if (fam == "binomial") tab$addFootnote(gettext("Observed and expected success counts."))
@@ -3342,20 +3268,21 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   mid <- if (discrete) pmax(0, pmin(1, cdf - .5*exp(.glmNormDistribution(fam, p$mu, p$phi, w, y = y, what = "logdensity")))) else cdf
   z <- stats::qnorm(mid); z[!is.finite(z)] <- NA_real_
   pad <- function(x) { v <- rep(NA_real_, nrow(rawDataset)); v[idx] <- x; v }
-  list(percentile = pad(100*cdf), mid = if (discrete) pad(100*mid) else NULL, z = pad(z), T = pad(50+10*z), standard = pad(100+15*z))
+  list(percentile = pad(100*cdf), mid = if (discrete) pad(100*mid) else NULL, z = pad(z),
+       standard = if (isTRUE(options[["glmSaveStandard"]])) pad(.glmStandardScore(z, .glmScoreScale(options))) else NULL)
 }
 
 .glmSaveNormColumns <- function(jaspResults, fit, dataset, rawDataset, options, dispersion) {
   if (!isTRUE(options[["glmSaveCentiles"]]) || !is.null(jaspResults[["normativeColumns"]])) return()
   box <- createJaspContainer(gettext("Saved Normative Scores")); box$position <- 17
-  box$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c("glmSaveCentiles", "glmCentilePrefix", "glmSaveMid", "glmSaveZ", "glmSaveT", "glmSaveStandard", "glmVariableDispersion", "glmDispersionPredictors", "glmUseVariableDispersion"))
+  box$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c("glmSaveCentiles", "glmCentilePrefix", "glmSaveMid", "glmSaveZ", "glmSaveStandard", "glmStandardMean", "glmStandardSD", "glmVariableDispersion", "glmDispersionPredictors", "glmUseVariableDispersion"))
   jaspResults[["normativeColumns"]] <- box
   tab <- createJaspTable(gettext("Saved Columns")); box[["summary"]] <- tab
   tryCatch({
     prefix <- trimws(.glmOption(options, "glmCentilePrefix", "GLM"))
     if (!nzchar(prefix)) stop(gettext("Enter a column prefix."))
     values <- .glmNormColumnValues(fit, dataset, rawDataset, options, dispersion)
-    selected <- c("percentile", if (isTRUE(options[["glmSaveMid"]]) && !is.null(values$mid)) "mid", if (isTRUE(options[["glmSaveZ"]])) "z", if (isTRUE(options[["glmSaveT"]])) "T", if (isTRUE(options[["glmSaveStandard"]])) "standard")
+    selected <- c("percentile", if (isTRUE(options[["glmSaveMid"]]) && !is.null(values$mid)) "mid", if (isTRUE(options[["glmSaveZ"]])) "z", if (isTRUE(options[["glmSaveStandard"]])) "standard")
     labels <- paste0(prefix, "_", selected)
     # Never overwrite columns belonging to the original data or another analysis.
     sourceVars <- unique(unlist(c(.glmModelVariables(fit), options[["dependent"]], options[["weights"]], options[["offset"]], options[["factors"]], options[["covariates"]], options[["glmDispersionPredictors"]]), use.names = FALSE))
@@ -3368,6 +3295,10 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       box[[key]]$setScale(values[[selected[i]]])
     }
     .glmAddData(tab, data.frame(column = labels), gettext("Column"))
+    if ("standard" %in% selected) {
+      scale <- .glmScoreScale(options)
+      tab$addFootnote(gettextf("Standard score: target mean %1$s, SD %2$s.", scale[["mean"]], scale[["sd"]]))
+    }
     tab$addFootnote(gettext("In-sample scores. Excluded rows and infinite z scores are missing."))
   }, error = function(e) tab$setError(conditionMessage(e)))
 }
@@ -3667,7 +3598,9 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 # Export standard-score transformations and, when available, the corresponding
 # monotone transformations of percentile CI endpoints. Spreadsheet tails yield
 # an error at 0/100, while R retains mathematically infinite z values.
-.glmAppendScoreExport <- function(rows, fam, format) {
+# NULL retains the historical direct-helper output for existing scripts. The
+# JASP analysis always passes a named scale or FALSE (only normal-equivalent z).
+.glmAppendScoreExport <- function(rows, fam, format, scale = NULL) {
   discrete <- fam %in% c("bernoulli", "binomial", "poisson")
   isR <- identical(format, "r")
   sourceLabel <- if (discrete) gettext("Conditional mid-percentile") else gettext("Conditional percentile")
@@ -3681,28 +3614,33 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       formula = if (isR) paste0(variable, " <- ", expression) else paste0("=", expression), stringsAsFactors = FALSE))
     location
   }
+  legacy <- is.null(scale)
+  if (legacy) scale <- c(mean = 100, sd = 15)
+  showStandard <- !identical(scale, FALSE)
+  num <- function(x) .glmExportNumber(x, if (format %in% c("excelFr", "calcComma")) "," else ".", if (isR) 17L else 15L)
+  scoreExpr <- function(z) paste0("(", num(scale[["mean"]]), ")+(" , num(scale[["sd"]]), ")*", z)
   if (isR) {
     z <- add(gettext("Normal-equivalent z"), "z", paste0("stats::qnorm(", source, "/100)"))
-    add(gettext("T score"), "T_score", paste0("50+10*", z))
-    add(gettext("Standard score"), "standard_score", paste0("100+15*", z))
+    if (legacy) add(gettext("T score"), "T_score", paste0("50+10*", z))
+    if (showStandard) add(gettext("Standard score"), "standard_score", scoreExpr(z))
     ci <- if (discrete) "mid_percentile_ci" else "percentile_ci"
     if (ci %in% rows$location) {
       zci <- add(gettext("Normal-equivalent z CI"), "z_ci", paste0("stats::qnorm(", ci, "/100)"))
-      add(gettext("T score CI"), "T_score_ci", paste0("50+10*", zci))
-      add(gettext("Standard score CI"), "standard_score_ci", paste0("100+15*", zci))
+      if (legacy) add(gettext("T score CI"), "T_score_ci", paste0("50+10*", zci))
+      if (showStandard) add(gettext("Standard score CI"), "standard_score_ci", scoreExpr(zci))
     }
   } else {
     norm <- if (format == "excelFr") "LOI.NORMALE.STANDARD.INVERSE.N" else "NORM.S.INV"
     z <- add(gettext("Normal-equivalent z"), "z", paste0(norm, "(", source, "/100)"))
-    add(gettext("T score"), "T_score", paste0("50+10*", z))
-    add(gettext("Standard score"), "standard_score", paste0("100+15*", z))
+    if (legacy) add(gettext("T score"), "T_score", paste0("50+10*", z))
+    if (showStandard) add(gettext("Standard score"), "standard_score", scoreExpr(z))
     ci <- if (discrete) gettext("Mid-percentile CI") else gettext("Percentile CI")
     for (side in c(gettext(" lower"), gettext(" upper"))) {
       i <- match(paste0(ci, side), rows$component)
       if (!is.na(i)) {
         zci <- add(paste0(gettext("Normal-equivalent z CI"), side), "z_ci", paste0(norm, "(", rows$location[i], "/100)"))
-        add(paste0(gettext("T score CI"), side), "T_score_ci", paste0("50+10*", zci))
-        add(paste0(gettext("Standard score CI"), side), "standard_score_ci", paste0("100+15*", zci))
+        if (legacy) add(paste0(gettext("T score CI"), side), "T_score_ci", paste0("50+10*", zci))
+        if (showStandard) add(paste0(gettext("Standard score CI"), side), "standard_score_ci", scoreExpr(zci))
       }
     }
   }
@@ -4007,7 +3945,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmFillQQEnvelope <- function(model,options) {
   fam <- if(options[["family"]]=="bernoulli") "bernoulli" else .glmNormFamily(model)
   level <- .glmOption(options,"glmQQEnvelopeLevel",.95); type <- .glmOption(options,"glmQQEnvelopeType","pointwise")
-  residualType <- .glmOption(options,"glmQQEnvelopeResidual","quantile")
+  residualType <- "quantile"
   d <- .glmQQEnvelopeData(model,fam,.glmOption(options,"glmQQEnvelopeB",199L),.glmOption(options,"glmQQEnvelopeSeed",42L),level,type,residualType)
   label <- switch(residualType, pearson=gettext("Scaled Pearson residuals"), deviance=gettext("Scaled deviance residuals"), gettext("Randomised quantile residuals"))
   ggplot2::ggplot(d,ggplot2::aes(x=x,y=y)) +
@@ -4016,6 +3954,66 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     ggplot2::geom_line(ggplot2::aes(y=center),colour="grey40") + ggplot2::geom_point() +
     ggplot2::labs(x=gettext("Theoretical normal quantiles"),y=label,
       subtitle=if(type=="global") gettextf("%s%% approximate simultaneous simulation envelope",100*level) else gettextf("%s%% pointwise simulation envelope",100*level)) + jaspGraphs::themeJaspRaw()
+}
+#Brant test
+.glmBrantTable <- function(jaspResults, dataset, options, ready, position) {
+  if (!ready || !isTRUE(options[["brantTest"]]) || !is.null(jaspResults[["brantTable"]]))
+    return()
+
+  brantTable <- createJaspTable(title = gettext("Brant Test for Proportional Odds Assumption"))
+  brantTable$dependOn(options = c("dependent", "modelTerms", "otherGlmModel", "brantTest", "weights", "offset",
+                                  "family","link","interceptTerm"))
+  brantTable$position <- position
+
+  brantTable$addColumnInfo(name = "variable", title = "",      type = "string")
+  brantTable$addColumnInfo(name = "chiSq",    title = "\u03A7\u00B2",    type = "number")
+  brantTable$addColumnInfo(name = "df",       title = gettext("df"),    type = "integer")
+  brantTable$addColumnInfo(name = "p",        title = gettext("p"),     type = "pvalue")
+  brantTable$addFootnote(gettext("H0: The proportional odds (parallel lines) assumption holds."))
+
+  jaspResults[["brantTable"]] <- brantTable
+
+  models <- .glmComputeModel(jaspResults, dataset, options)
+  fullModel <- models[["fullModel"]]
+
+  # Error if no variables in model
+  if (.isInterceptOnly(fullModel)) {
+    brantTable$setError(gettext("The Brant test requires at least one predictor in the model."))
+    return()
+  }
+  # Offset calculation not implemented
+  if (options[["offset"]] != "") {
+    brantTable$setError(gettext("The Brant test does not support offset terms."))
+    return()
+  }
+  # Weights calculation not implemented
+  if (options[["weights"]] != "") {
+    brantTable$setError(gettext("The Brant test does not support weighted models."))
+    return()
+  }
+
+  brantResult <- try(.glmBrantTest(fullModel, dataset, options),silent=TRUE)
+
+
+  if (jaspBase::isTryError(brantResult)) {
+    brantTable$setError(jaspBase::.extractErrorMessage(brantResult))
+    return()
+  }
+
+  # Add warning if negative chi-squares detected. This can happen for e.g. very small samples
+  # e.g. mtcars dataset, with gear~hp as model.
+  if (any(brantResult$chiSq < 0, na.rm = TRUE)) {
+    brantTable$addFootnote(gettext("Negative \u03A7\u00B2 statistics are computational artifacts. They indicate the estimated covariance matrix is not positive semi-definite or is ill-conditioned, often due to small samples or sparse data. Test results might be misleading."))
+  }
+
+  for (rowIndex in seq_len(nrow(brantResult))) {
+    brantTable$addRows(list(
+      variable = rownames(brantResult)[rowIndex],
+      chiSq    = brantResult[rowIndex, "chiSq"],
+      df       = brantResult[rowIndex, "df"],
+      p        = brantResult[rowIndex, "p"]
+    ))
+  }
 }
 
 .glmQQEnvelopeOutput <- function(jaspResults,fit,options,position) {

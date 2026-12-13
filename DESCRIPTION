@@ -1,7 +1,7 @@
 Package: jaspRegressionPlus
 Type: Package
 Title: Regression Plus Module for JASP
-Version: 0.96.5
+Version: 0.96.6
 Date: 2022-10-05
 Author: JASP Team, Quentin Sénant, and a LLM
 Website: https://github.com/Senantq/Pimp-My-JASP
@@ -44,10 +44,11 @@ Remotes:
   jasp-stats/jaspDescriptives,
   jasp-stats/jaspGraphs,
   jasp-stats/jaspTTests,
-  vandenman/jaspTools
+  jasp-stats/jaspTools
 LinkingTo:
   Rcpp
 Suggests:
   jaspTools,
   sandwich,
-  testthat
+  testthat,
+  withr

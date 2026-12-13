@@ -53,6 +53,7 @@
 #' - Dispersion parameter: The dispersion parameter is constant.
 #' ## Input
 #'
+#' @param glmDependenceMaxLag Maximum lag for the descriptive residual dependence plot and table.
 #' @param coefficientCi, Provide the confidence intervals around the parameter estimates. The level of the confidence intervals can be specified (default is 95%).
 #'    Defaults to \code{FALSE}.
 #' @param coefficientEstimate, Selected by default. This gives a table summarizing the model's parameter estimates, standard error around the parameter estimates, the test statistic (t or z), and the p-value.
@@ -87,7 +88,11 @@
 #' @param glmCustomPlot, Add styling expressions to the existing plot. Only supported ggplot2 styling calls and literal arguments are accepted; general R scripts are not executed. Ctrl+Enter applies the code.
 #'    Defaults to \code{FALSE}.
 #' @param glmDiagnosticsPage, Switch between option groups. Selected diagnostics remain active.
-#' @param glmDispersionCheck, For Poisson and grouped binomial models, test under- and overdispersion. For continuous models, test variation of dispersion with predictors. Individual Bernoulli data have no separate dispersion parameter.
+#' @param glmStandardMean, Target mean of the standard score.
+#' @param glmStandardSD, Strictly positive target standard deviation of the standard score.
+#' @param glmAssumptionSummary, Display analytical conditional assumption diagnostics.
+#' @param glmAssumptionAlpha, Significance threshold for calibrated diagnostics.
+#' @param glmDispersionCheck, Calibrate conditional-distribution, mean, dispersion and zero-frequency discrepancies using shared classical GLM bootstrap refits.
 #'    Defaults to \code{FALSE}.
 #' @param glmEffectsScale, Independent of the estimated marginal means display. Response-scale effects average predictions on the response scale over the reference grid.
 #' @param glmEmmAverageResponse, Applies when response-scale estimated marginal means are selected. Otherwise, average on the link scale and then apply the inverse link.
@@ -194,6 +199,7 @@ GeneralizedLinearModel <- function(
           version = "1",
           formula = NULL,
           isNuisance = NULL,
+          brantTest = FALSE,
           coefficientCi = FALSE,
           coefficientCiLevel = 0.95,
           coefficientEstimate = TRUE,
@@ -240,6 +246,8 @@ GeneralizedLinearModel <- function(
           glmCustomPlot = FALSE,
           glmCustomPlotCode = "theme(axis.title = element_text(face = 'bold'))",
           glmDiagnosticsPage = "residual",
+          glmAssumptionSummary = FALSE,
+          glmAssumptionAlpha = 0.05,
           glmDispersionCheck = FALSE,
           glmDispersionPredictors = list(types = list(), value = list()),
           glmDispersionSimulations = 499,
@@ -270,7 +278,6 @@ GeneralizedLinearModel <- function(
           glmNormOffset = 0,
           glmNormScore = 0,
           glmNormStandard = TRUE,
-          glmNormT = TRUE,
           glmNormTrials = 1,
           glmNormValues = "",
           glmNormWeight = 1,
@@ -313,10 +320,12 @@ GeneralizedLinearModel <- function(
           glmQQEnvelopeSeed = 42,
           glmQQEnvelopeType = "pointwise",
           glmResidualOrder = FALSE,
+          glmDependenceMaxLag = 10,
           glmSaveCentiles = FALSE,
           glmSaveMid = TRUE,
           glmSaveStandard = FALSE,
-          glmSaveT = FALSE,
+          glmStandardMean = 100,
+          glmStandardSD = 15,
           glmSaveZ = TRUE,
           glmScaleLocation = FALSE,
           glmThemeAxisAngle = 0,
