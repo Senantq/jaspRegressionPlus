@@ -16,6 +16,8 @@
 // <http://www.gnu.org/licenses/>.
 //
 
+// Modified by Quentin Sénant, 2026: fitted equations and executable percentile formulas.
+
 import QtQuick
 import QtQuick.Layouts
 import JASP
@@ -88,9 +90,35 @@ Form
 		Group
 		{
 			title: qsTr("Model Fit"); info: qsTr("A table providing information about the goodness-of-fit of the model, including the corresponding fit statistic, the degree of freedom (df) and the p-value.")
-			CheckBox { name: "devianceGoodnessOfFit";	label: qsTr("Deviance goodness-of-fit test"); info: qsTr("Goodness-of-fit test based on deviance residuals, comparing the current model against the saturated model.")}
-			CheckBox { name: "pearsonGoodnessOfFit";	label: qsTr("Pearson goodness-of-fit test"); info: qsTr("Goodness-of-fit test based on Pearson residuals, comparing the current model against the saturated model.")	}
+			CheckBox { name: "devianceGoodnessOfFit";	label: qsTr("Deviance goodness of fit"); info: qsTr("Reports the residual deviance. The chi-square p-value is available only when the count-model approximation is appropriate.")}
+			CheckBox { name: "pearsonGoodnessOfFit";	label: qsTr("Pearson goodness of fit"); info: qsTr("Reports the sum of squared Pearson residuals. The chi-square p-value is available only when the count-model approximation is appropriate.")	}
+			CheckBox { name: "glmExplainedDeviance"; label: qsTr("Explained deviance"); checked: true; enabled: input.otherFamilyNotSelected
+                info: qsTr("Relative reduction in deviance from the displayed reference model to the full model.") }
+            CheckBox {
+                name: "glmCompareModels"; label: qsTr("Compare models (maximum likelihood)"); enabled: input.otherFamilyNotSelected
+                CheckBox { name: "glmCompareCV"; label: qsTr("Include cross-validated predictive log likelihood"); info: qsTr("Uses the fold, repetition and seed settings in Predictive Validation.") }
+            }
 		}
+
+        Group {
+            title: qsTr("Inference")
+            enabled: input.otherFamilyNotSelected
+            DropDown {
+                id: glmCovariance
+                name: "glmCovariance"; label: qsTr("Coefficient covariance"); startValue: "model"
+                values: [ { label: qsTr("Model-based"), value: "model" },
+                          { label: "HC0", value: "HC0" }, { label: "HC1", value: "HC1" },
+                          { label: "HC2", value: "HC2" }, { label: "HC3", value: "HC3" },
+                          { label: "HC4", value: "HC4" },
+                          { label: qsTr("Cluster-robust (one-way)"), value: "cluster" } ]
+                info: qsTr("Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.")
+            }
+            DropDown {
+                name: "glmCluster"; label: qsTr("Cluster variable")
+                source: "factors"; addEmptyValue: true
+                visible: glmCovariance.currentValue === "cluster"
+            }
+        }
 
 		Group
 		{
@@ -108,6 +136,11 @@ Form
 				info: qsTr("Provide the confidence intervals around the parameter estimates. The level of the confidence intervals can be specified (default is 95%).")
 				childrenOnSameRow:	true
 				CIField { name: "coefficientCiLevel" }
+			}
+			CheckBox {
+				name: "glmLinkEffects"; label: qsTr("Link-specific effect sizes"); checked: false
+				enabled: input.otherFamilyNotSelected
+				info: qsTr("Exponentiate coefficients for log, logit and complementary log-log links. For other links use response-scale differences or slopes.")
 			}
 		}
 		Group
@@ -136,7 +169,37 @@ Form
 				name: "percentileTable"
 				label: qsTr("Conditional percentiles")
 				checked: false
-				info: qsTr("Display the conditional cumulative distribution function, percentile formulas and R code.")
+				info: qsTr("Display the conditional cumulative distribution function and percentile formulas.")
+			}
+
+			CheckBox
+			{
+				name: "formulaExport"
+				label: qsTr("Exportable formulas")
+				checked: false
+				info: qsTr("Display executable formulas with fitted coefficients and dispersion for new observations.")
+                DropDown {
+                    name: "formulaExportModel"; label: qsTr("Model"); startValue: "classical"
+                    values: [ { label: qsTr("Classical GLM"), value: "classical" },
+                              { label: qsTr("Variable dispersion"), value: "variable" } ]
+                }
+                CheckBox {
+                    name: "glmExportIndividualCI"; label: qsTr("Export individual percentile CI formulas")
+                    info: qsTr("Compact model-based delta formulas using the confidence level in Normative Assessment.")
+                }
+				DropDown
+				{
+					name: "formulaExportFormat"
+					label: qsTr("Format")
+					startValue: "r"
+					values: [
+						{ label: "R", value: "r" },
+						{ label: qsTr("LibreOffice Calc (decimal point)"), value: "calc" },
+						{ label: qsTr("LibreOffice Calc (decimal comma)"), value: "calcComma" },
+						{ label: qsTr("Excel (English)"), value: "excel" },
+						{ label: qsTr("Excel (French)"), value: "excelFr" }
+					]
+				}
 			}
 		}
 	}
@@ -145,13 +208,68 @@ Form
 	{
 		title: qsTr("Diagnostics")
 		enabled: input.otherFamilyNotSelected
+		columns: 1
 
-		Common.OutlierComponent { id: outlierComponent}
-
-		Common.GlmResidualAnalysisPlotsComponent {}
+        DropDown {
+            id: diagnosticsPage
+            name: "glmDiagnosticsPage"; label: qsTr("Diagnostic options")
+            startValue: "residual"
+            values: [ { label: qsTr("Residual plots"), value: "residual" },
+                      { label: qsTr("Assumption checks"), value: "assumptions" },
+                      { label: qsTr("Influence diagnostics"), value: "influence" },
+                      { label: qsTr("Show outliers"), value: "outliers" },
+                      { label: qsTr("Multicollinearity"), value: "collinearity" } ]
+            info: qsTr("Switch between option groups. Selected diagnostics remain active.")
+        }
 
 		Group
 		{
+			visible: diagnosticsPage.currentValue === "influence"
+			title: qsTr("Influence diagnostics")
+			columns: 1
+			Common.OutlierComponent { id: outlierComponent }
+			CheckBox { name: "glmCookPlot"; label: qsTr("Cook's distance plot") }
+		}
+
+		Group
+		{
+			visible: diagnosticsPage.currentValue === "residual"
+			title: qsTr("Residual plots")
+			columns: 1
+			Common.GlmResidualAnalysisPlotsComponent {}
+            CheckBox {
+                name: "glmQQEnvelope"; label: qsTr("Q-Q plot with simulated envelope")
+                info: qsTr("Simulate from the classical GLM and refit each simulated data set. The simulated envelope is the reference for all residual types.")
+                CIField { name: "glmQQEnvelopeLevel" }
+                DropDown { name: "glmQQEnvelopeResidual"; label: qsTr("Residuals"); startValue: "quantile"
+                    values: [{label: qsTr("Randomised quantile"), value: "quantile"}, {label: qsTr("Scaled Pearson"), value: "pearson"}, {label: qsTr("Scaled deviance"), value: "deviance"}] }
+                DropDown { name: "glmQQEnvelopeType"; label: qsTr("Envelope"); startValue: "pointwise"
+                    values: [{label: qsTr("Pointwise"), value: "pointwise"}, {label: qsTr("Simultaneous (approximate)"), value: "global"}] }
+                IntegerField { name: "glmQQEnvelopeB"; label: qsTr("Simulations"); min: 99; max: 1999; defaultValue: 199 }
+                IntegerField { name: "glmQQEnvelopeSeed"; label: qsTr("Seed"); min: 1; defaultValue: 42 }
+            }
+			CheckBox { name: "glmScaleLocation"; label: qsTr("Scale-location plot") }
+			CheckBox { name: "glmResidualOrder"; label: qsTr("Residuals in observation order") }
+		}
+
+		Group
+		{
+			columns: 1
+			visible: diagnosticsPage.currentValue === "assumptions"
+			title: qsTr("Assumption checks")
+			CheckBox
+			{
+				name: "glmDispersionCheck"
+				label: qsTr("Dispersion diagnostics (parametric bootstrap)")
+				info: qsTr("For Poisson and grouped binomial models, test under- and overdispersion. For continuous models, test variation of dispersion with predictors. Individual Bernoulli data have no separate dispersion parameter.")
+				IntegerField { name: "glmDispersionSimulations"; label: qsTr("Simulations"); defaultValue: 499; min: 99; max: 9999; fieldWidth: 75 }
+			}
+		}
+
+		Group
+		{
+			columns: 1
+			visible: diagnosticsPage.currentValue === "outliers"
 			title: qsTr("Show Outliers"); info: qsTr("A table showing the top n cases, ranked descendingly based on the size of the residuals. Note that the shown cases are not necessarily outliers. The column Case Number refers to the row number of the observation in the data set.")
 			CheckBox
 			{
@@ -183,9 +301,195 @@ Form
 
 		Group
 		{
+			columns: 1
+			visible: diagnosticsPage.currentValue === "collinearity"
 			title: qsTr("Multicollinearity"); info: qsTr(" A table showing multicollinearity diagnostics of the model. The choices of measures are as follows.")
 			CheckBox { name: "tolerance";	label: qsTr("Tolerance"); info: qsTr("Indicates how much of a predictor’s variance is not explained by other predictors.")	}
 			CheckBox { name: "vif";			label: qsTr("VIF")	; info: qsTr("Variance inflation factor, which indicates how much variance of a predictor is inflated by multicollinearity among the predictor variables.")		}
+		}
+	}
+
+	Section
+	{
+		title: qsTr("Plots")
+		enabled: input.otherFamilyNotSelected
+
+		Group
+		{
+			title: qsTr("Model plot")
+			DropDown {
+				id: glmPlotX
+				name: "glmPlotX"; label: qsTr("Horizontal axis")
+				source: ["covariates", "factors"]
+				addEmptyValue: true
+			}
+			DropDown {
+				id: glmPlotY
+				name: "glmPlotY"; label: qsTr("Vertical axis")
+				startValue: "response"
+				values: [ { label: qsTr("Estimated mean (response scale)"), value: "response" },
+				          { label: qsTr("Linear predictor (link scale)"), value: "link" } ]
+			}
+			DropDown {
+				name: "glmPlotGroup"; label: qsTr("Colour factor")
+				source: "factors"; addEmptyValue: true
+			}
+			DropDown {
+				name: "glmPlotLine"; label: qsTr("Line type factor")
+				source: "factors"; addEmptyValue: true
+			}
+			DropDown {
+				name: "glmPlotFacet"; label: qsTr("Separate panels")
+				source: "factors"; addEmptyValue: true
+			}
+			DropDown {
+				name: "glmPlotMode"; label: qsTr("Other predictors")
+				startValue: "marginal"
+				values: [ { label: qsTr("Average factors on link scale"), value: "marginal" },
+				          { label: qsTr("Average factors on response scale"), value: "marginalResponse" },
+				          { label: qsTr("Hold at reference levels and means"), value: "conditional" } ]
+				info: qsTr("Unselected covariates are held at their means. Response-scale averaging applies only when the vertical axis is on the response scale.")
+			}
+			CheckBox {
+				name: "glmPlotObservations"; label: qsTr("Show observations"); checked: false
+				enabled: glmPlotY.currentValue === "response"
+				DoubleField { name: "glmPlotJitterX"; label: qsTr("Horizontal jitter"); defaultValue: 0.1; min: 0; fieldWidth: 75; info: qsTr("In predictor units, or in units of subgroup spacing for categorical predictors.") }
+				DoubleField { name: "glmPlotJitterY"; label: qsTr("Vertical jitter"); defaultValue: 0; min: 0; fieldWidth: 75; info: qsTr("In response units.") }
+			}
+			CheckBox {
+				name: "glmPlotViolins"; label: qsTr("Show violins"); checked: false
+				enabled: glmPlotY.currentValue === "response"
+				info: qsTr("Observed score densities for a categorical horizontal axis, excluding Bernoulli responses. These are descriptive, not model-based distributions.")
+			}
+			CheckBox {
+				name: "glmPlotCI"; label: qsTr("Confidence intervals for the estimated mean"); checked: true
+				childrenOnSameRow: true
+				CIField { name: "glmPlotCILevel" }
+			}
+		}
+
+        Group {
+            title: qsTr("Conditional percentile curves")
+            CheckBox {
+                name: "glmPercentilePlot"; label: qsTr("Show percentile curves")
+                info: qsTr("Use the axes, groups and panels of the model plot. Unselected factors are fixed at reference levels; covariates at means.")
+                TextField { name: "glmPercentileLevels"; label: qsTr("Percentiles (%)"); defaultValue: "5;10;25;50;75;90;95"; fieldWidth: 180 }
+                CheckBox {
+                    name: "glmPercentileCI"; label: qsTr("Pointwise confidence intervals")
+                    info: qsTr("Uncertainty of estimated quantiles, assuming independent observations and the fitted distribution. Not prediction intervals.")
+                    CIField { name: "glmPercentileCILevel" }
+                    DropDown { name: "glmPercentileCIMethod"; label: qsTr("Method"); startValue: "delta"
+                        values: [{label: qsTr("Parametric delta (continuous; bootstrap for discrete)"), value: "delta"}, {label: qsTr("Parametric bootstrap"), value: "bootstrap"}] }
+                    IntegerField { name: "glmPercentileCISimulations"; label: qsTr("Simulations"); min: 99; max: 1999; defaultValue: 199; fieldWidth: 75 }
+                    IntegerField { name: "glmPercentileCISeed"; label: qsTr("Seed"); min: 1; defaultValue: 42; fieldWidth: 75 }
+                }
+                IntegerField { name: "glmPercentileTrials"; label: qsTr("Binomial trials"); min: 1; defaultValue: 1; fieldWidth: 70 }
+                DoubleField { name: "glmPercentileWeight"; label: qsTr("Precision weight (continuous)"); min: 0.000001; defaultValue: 1; fieldWidth: 75 }
+            }
+        }
+
+		Group
+		{
+			title: qsTr("Appearance")
+
+            DropDown {
+                id: glmPlotTheme
+                name: "glmPlotTheme"; label: qsTr("Plot theme"); startValue: "jasp"
+                info: qsTr("Applies to the fitted model and conditional percentile plots. Diagnostic plots retain the JASP theme. Void hides axes and axis labels.")
+                values: [ { label: qsTr("JASP (default)"), value: "jasp" },
+                          { label: qsTr("Grey"), value: "grey" },
+                          { label: qsTr("Black and white"), value: "bw" },
+                          { label: qsTr("Classic"), value: "classic" },
+                          { label: qsTr("Minimal"), value: "minimal" },
+                          { label: qsTr("Light"), value: "light" },
+                          { label: qsTr("Dark"), value: "dark" },
+                          { label: qsTr("Line drawing"), value: "linedraw" },
+                          { label: qsTr("Void"), value: "void" },
+                          { label: qsTr("Publication"), value: "publication" },
+                          { label: qsTr("Presentation"), value: "presentation" },
+                          { label: qsTr("Custom"), value: "custom" } ]
+            }
+            Group {
+                title: qsTr("Custom theme")
+                columns: 1
+                visible: glmPlotTheme.currentValue === "custom"
+                DropDown {
+                    name: "glmThemeBase"; label: qsTr("Base theme"); startValue: "classic"
+                    values: [ { label: qsTr("Classic"), value: "classic" },
+                              { label: qsTr("Minimal"), value: "minimal" },
+                              { label: qsTr("Black and white"), value: "bw" },
+                              { label: qsTr("Light"), value: "light" } ]
+                }
+                TextField { name: "glmThemeFont"; label: qsTr("Font family"); defaultValue: "sans"; fieldWidth: 140; info: qsTr("Use sans, serif, mono or an installed font name. Font availability varies by platform.") }
+                IntegerField { name: "glmThemeSize"; label: qsTr("Base font size (pt)"); min: 6; max: 36; defaultValue: 12; fieldWidth: 70 }
+                TextField { name: "glmThemePanel"; label: qsTr("Panel background"); defaultValue: "white"; fieldWidth: 100; info: qsTr("R colour name or hexadecimal colour. Use a light background for dark plot elements.") }
+                TextField { name: "glmThemeBackground"; label: qsTr("Plot background"); defaultValue: "white"; fieldWidth: 100; info: qsTr("R colour name or hexadecimal colour, or transparent.") }
+                CheckBox { name: "glmThemeMajorGrid"; label: qsTr("Major grid lines"); checked: false }
+                CheckBox { name: "glmThemeMinorGrid"; label: qsTr("Minor grid lines"); checked: false }
+                CheckBox { name: "glmThemeBorder"; label: qsTr("Panel border"); checked: false }
+                CheckBox { name: "glmThemeAxisLines"; label: qsTr("Axis lines"); checked: true }
+                IntegerField { name: "glmThemeAxisAngle"; label: qsTr("X-axis label angle (degrees)"); min: 0; max: 90; defaultValue: 0; fieldWidth: 70 }
+                CheckBox { name: "glmThemeBoldLabels"; label: qsTr("Bold axis, legend and panel titles"); checked: false }
+            }
+            DropDown {
+                id: glmPalette; name: "glmPalette"; label: qsTr("Colour palette"); startValue: "default"
+                values: [ { label: qsTr("Default"), value: "default" }, { label: "Okabe–Ito", value: "okabe" },
+                          { label: "Viridis", value: "viridis" }, { label: "Cividis", value: "cividis" },
+                          { label: "ColorBrewer Dark2", value: "dark2" }, { label: "ColorBrewer Set2", value: "set2" },
+                          { label: qsTr("Custom"), value: "custom" } ]
+            }
+            TextField { name: "glmManualPalette"; label: qsTr("Colours (semicolon-separated)"); defaultValue: "#0072B2;#D55E00;#009E73"; fieldWidth: 220; visible: glmPalette.currentValue === "custom" }
+            Group {
+                title: qsTr("Geometries")
+                DoubleField { name: "glmPointSize"; label: qsTr("Observation size"); min: 0.1; max: 10; defaultValue: 1.5 }
+                DoubleField { name: "glmPointAlpha"; label: qsTr("Observation opacity"); min: 0; max: 1; defaultValue: 0.35 }
+                DoubleField { name: "glmLineWidth"; label: qsTr("Line width"); min: 0.1; max: 5; defaultValue: 0.9 }
+                DoubleField { name: "glmEstimateSize"; label: qsTr("Estimate point size"); min: 0.1; max: 10; defaultValue: 2.5 }
+                DoubleField { name: "glmBandAlpha"; label: qsTr("Confidence band opacity"); min: 0; max: 1; defaultValue: 0.16 }
+                DoubleField { name: "glmViolinWidth"; label: qsTr("Relative violin width"); min: 0.1; max: 1; defaultValue: 0.9 }
+                DoubleField { name: "glmViolinAlpha"; label: qsTr("Violin opacity"); min: 0; max: 1; defaultValue: 0.2 }
+            }
+            Group {
+                title: qsTr("Labels and scales")
+                TextField { name: "glmTitle"; label: qsTr("Title"); fieldWidth: 180 }
+                TextField { name: "glmXLabel"; label: qsTr("Horizontal axis label"); fieldWidth: 180 }
+                TextField { name: "glmYLabel"; label: qsTr("Vertical axis label"); fieldWidth: 180 }
+                TextField { name: "glmColourLabel"; label: qsTr("Colour legend title"); fieldWidth: 180 }
+                TextField { name: "glmLineLabel"; label: qsTr("Line legend title"); fieldWidth: 180 }
+                CheckBox { name: "glmLogX"; label: qsTr("Logarithmic horizontal scale") }
+                CheckBox { name: "glmLogY"; label: qsTr("Logarithmic vertical scale") }
+                CheckBox { name: "glmFlip"; label: qsTr("Flip coordinates") }
+            }
+            CheckBox {
+                name: "glmCustomPlot"; label: qsTr("Custom ggplot2 expressions")
+                info: qsTr("Add styling expressions to the existing plot. Only supported ggplot2 styling calls and literal arguments are accepted; general R scripts are not executed. Ctrl+Enter applies the code.")
+                TextArea {
+                    name: "glmCustomPlotCode"
+                    title: qsTr("R plot styling")
+                    text: "theme(axis.title = element_text(face = 'bold'))"
+                }
+            }
+			DropDown {
+				name: "glmPlotLegend"; label: qsTr("Legend position"); startValue: "right"
+				values: [ { label: qsTr("Right"), value: "right" }, { label: qsTr("Left"), value: "left" },
+				          { label: qsTr("Top"), value: "top" }, { label: qsTr("Bottom"), value: "bottom" },
+				          { label: qsTr("None"), value: "none" } ]
+			}
+		}
+
+		Group
+		{
+			title: qsTr("Axis limits")
+			CheckBox {
+				name: "glmPlotXLimits"; label: qsTr("Custom horizontal range (continuous predictors)"); checked: false
+				DoubleField { name: "glmPlotXMin"; label: qsTr("Minimum"); negativeValues: true; defaultValue: 0; fieldWidth: 75 }
+				DoubleField { name: "glmPlotXMax"; label: qsTr("Maximum"); negativeValues: true; defaultValue: 1; fieldWidth: 75 }
+			}
+			CheckBox {
+				name: "glmPlotYLimits"; label: qsTr("Custom vertical limits"); checked: false
+				DoubleField { name: "glmPlotYMin"; label: qsTr("Minimum"); negativeValues: true; defaultValue: 0; fieldWidth: 75 }
+				DoubleField { name: "glmPlotYMax"; label: qsTr("Maximum"); negativeValues: true; defaultValue: 1; fieldWidth: 75 }
+			}
 		}
 	}
 
@@ -193,9 +497,137 @@ Form
 
 	Section
 	{
+		title: qsTr("Marginal and conditional effects")
+		enabled: input.otherFamilyNotSelected
+		info: qsTr("Select variables in Estimated Marginal Means and Contrast Analysis first. These settings extend those results. The factor weights also apply to marginal model plots.")
+		DropDown {
+			name: "glmEmmWeights"; label: qsTr("Factor weights"); startValue: "equal"
+			values: [ { label: qsTr("Equal"), value: "equal" }, { label: qsTr("Proportional"), value: "proportional" } ]
+		}
+		CheckBox {
+			name: "glmEmmAverageResponse"; label: qsTr("Average predictions on the response scale"); checked: false
+			info: qsTr("Applies when response-scale estimated marginal means are selected. Otherwise, average on the link scale and then apply the inverse link.")
+		}
+		DropDown {
+			name: "glmEffectsScale"; label: qsTr("Scale for contrasts and slopes"); startValue: "response"
+			values: [ { label: qsTr("Response scale"), value: "response" }, { label: qsTr("Link scale"), value: "link" } ]
+			info: qsTr("Independent of the estimated marginal means display. Response-scale effects average predictions on the response scale over the reference grid.")
+		}
+		CheckBox {
+			name: "glmEmmPairwise"; label: qsTr("Pairwise comparisons of the first selected variable"); checked: false
+			info: qsTr("Compare levels separately for each combination of the other selected variables. Contrasts are differences on the selected scale.")
+		}
+		CheckBox { name: "glmEmmContrastCI"; label: qsTr("Confidence intervals for contrasts"); checked: true }
+		CheckBox {
+			name: "glmEmmSlopes"; label: qsTr("Conditional slopes"); checked: false
+			DropDown {
+				name: "glmEmmSlopeVar"; label: qsTr("Continuous predictor")
+				source: "covariates"; addEmptyValue: true
+			}
+			info: qsTr("Estimate slopes at the selected reference-grid values on the selected effects scale.")
+		}
+        Group {
+            title: qsTr("Additional marginal and conditional effects")
+            CheckBox {
+                name: "glmAME"; label: qsTr("Effects on the response scale")
+                DropDown {
+                    name: "glmAMETarget"; label: qsTr("Reference population"); startValue: "observed"
+                    values: [ { label: qsTr("Observed profiles (AME)"), value: "observed" },
+                              { label: qsTr("Reference levels and means"), value: "reference" },
+                              { label: qsTr("Individual profile from Normative Assessment"), value: "individual" } ]
+                }
+                DropDown { name: "glmAMEVar"; label: qsTr("Predictor"); source: ["covariates", "factors"]; addEmptyValue: true }
+                DropDown {
+                    id: glmAMEMeasure
+                    name: "glmAMEMeasure"; label: qsTr("Effect"); startValue: "difference"
+                    values: [ { label: qsTr("Difference / slope"), value: "difference" },
+                              { label: qsTr("Ratio of average predictions"), value: "ratio" },
+                              { label: qsTr("Relative change (%)"), value: "percent" } ]
+                }
+                CheckBox { name: "glmAMEFinite"; label: qsTr("Finite change for continuous predictor"); checked: false }
+                DoubleField { name: "glmAMEStep"; label: qsTr("Change in predictor units"); defaultValue: 1; min: 0.000001; fieldWidth: 75 }
+                CIField { name: "glmAMECI"; label: qsTr("Confidence interval") }
+            }
+        }
+
+	}
+
+    Section {
+        title: qsTr("Normative Assessment")
+        enabled: input.otherFamilyNotSelected
+        CheckBox {
+            name: "glmIndividualNorm"; label: qsTr("Individual assessment")
+            info: qsTr("Enter predictor values in the order shown in the input table, separated by semicolons. Use exact factor labels and decimal points.")
+            TextField { name: "glmNormValues"; label: qsTr("Predictor values"); fieldWidth: 220 }
+            DoubleField { name: "glmNormScore"; label: qsTr("Observed score (success count for binomial)"); negativeValues: true; defaultValue: 0; fieldWidth: 80 }
+            IntegerField { name: "glmNormTrials"; label: qsTr("Binomial trials"); min: 1; defaultValue: 1; fieldWidth: 75 }
+            DoubleField { name: "glmNormWeight"; label: qsTr("Precision weight (continuous)"); min: 0.000001; defaultValue: 1; fieldWidth: 75 }
+            DoubleField { name: "glmNormOffset"; label: qsTr("Offset (link scale)"); negativeValues: true; defaultValue: 0; fieldWidth: 75 }
+            CheckBox { name: "glmIndividualCI"; label: qsTr("Confidence intervals for individual percentiles") }
+        }
+        Group {
+            title: qsTr("Individual confidence interval settings")
+            info: qsTr("The confidence level is shared with the formula export. Exports always use the parametric delta method.")
+            DropDown { name: "glmIndividualCIMethod"; label: qsTr("Method"); startValue: "delta"
+                values: [{label: qsTr("Parametric delta"), value: "delta"}, {label: qsTr("Parametric bootstrap"), value: "bootstrap"}] }
+            CIField { name: "glmIndividualCILevel" }
+            IntegerField { name: "glmIndividualCISimulations"; label: qsTr("Simulations"); min: 99; max: 1999; defaultValue: 199 }
+            IntegerField { name: "glmIndividualCISeed"; label: qsTr("Seed"); min: 1; defaultValue: 42 }
+        }
+        CheckBox { name: "glmNormT"; label: qsTr("T scores (mean 50, SD 10)"); checked: true }
+        CheckBox { name: "glmNormStandard"; label: qsTr("Standard scores (mean 100, SD 15)"); checked: true }
+        CheckBox { name: "glmNormCases"; label: qsTr("Conditional scores for fitted cases"); info: qsTr("Copyable table of in-sample centiles and normal-equivalent scores.") }
+        CheckBox {
+            name: "glmSaveCentiles"; label: qsTr("Save conditional percentiles to data")
+            info: qsTr("Save in-sample scores from the model selected for normative assessment. Excluded observations remain missing.")
+            TextField { name: "glmCentilePrefix"; label: qsTr("Column prefix"); defaultValue: "GLM"; fieldWidth: 140 }
+            CheckBox { name: "glmSaveMid"; label: qsTr("Mid-percentiles (discrete families)"); checked: true }
+            CheckBox { name: "glmSaveZ"; label: qsTr("Normal-equivalent z scores"); checked: true }
+            CheckBox { name: "glmSaveT"; label: qsTr("T scores") }
+            CheckBox { name: "glmSaveStandard"; label: qsTr("Standard scores") }
+        }
+    }
+
+    Section {
+        title: qsTr("Predictive Validation")
+        enabled: input.otherFamilyNotSelected
+        CheckBox {
+            name: "glmCV"; label: qsTr("Repeated K-fold cross-validation")
+            DropDown {
+                name: "glmCVModel"; label: qsTr("Model to validate"); startValue: "classical"
+                values: [ { label: qsTr("Classical GLM"), value: "classical" },
+                          { label: qsTr("Constant dispersion (maximum likelihood)"), value: "constantML" },
+                          { label: qsTr("Variable dispersion"), value: "variable" } ]
+            }
+            IntegerField { name: "glmCVFolds"; label: qsTr("Folds"); min: 2; max: 20; defaultValue: 10 }
+            IntegerField { name: "glmCVRepeats"; label: qsTr("Repetitions"); min: 1; max: 20; defaultValue: 1 }
+            IntegerField { name: "glmCVSeed"; label: qsTr("Seed"); min: 1; defaultValue: 42; fieldWidth: 75 }
+            DropDown { name: "glmCVGroup"; label: qsTr("Keep groups in the same fold"); source: "factors"; addEmptyValue: true }
+            CIField { name: "glmCVCoverage"; label: qsTr("Predictive interval coverage") }
+            CheckBox { name: "glmCVPredictions"; label: qsTr("Show out-of-fold predictions") }
+        }
+    }
+
+    Section {
+        title: qsTr("Dispersion Model")
+        enabled: input.otherFamilyNotSelected
+        CheckBox {
+            name: "glmVariableDispersion"; label: qsTr("Model dispersion (continuous families)")
+            info: qsTr("Separate maximum-likelihood fit for Gaussian, Gamma and inverse Gaussian models. Select dispersion predictors. Existing GLM tables remain unchanged.")
+            VariablesForm {
+                preferredHeight: jaspTheme.smallDefaultVariablesFormHeight
+                AvailableVariablesList { name: "glmDispersionAvailable"; title: qsTr("Predictors"); source: ["covariates", "factors"] }
+                AssignedVariablesList { name: "glmDispersionPredictors"; title: qsTr("Dispersion predictors") }
+            }
+            CheckBox { name: "glmUseVariableDispersion"; label: qsTr("Use this model for normative assessment and percentile curves"); checked: true }
+        }
+    }
+
+	Section
+	{
 		title: qsTr("Advanced Options")
 		SetSeed {}
-		info: qsTr("Set seeds: This gives you the possibility of setting a random seed for the plots and tables based on quantile residuals in the Diagnostics Section. Concretely, every time you generate a plot or a table based on quantile residuals, you get a slightly different plot or table because one step in the calculation of the quantile residuals involves drawing random values from a distribution. By setting a random seed of your choice here (the default is 1), you make sure that you can get exactly the same plots and tables based on quantile residuals.")
+		info: qsTr("Set seeds: This gives you the possibility of setting a random seed for the bootstrap dispersion diagnostics and the plots and tables based on quantile residuals in the Diagnostics Section. Concretely, every time you generate a plot or a table based on quantile residuals, you get a slightly different plot or table because one step in the calculation of the quantile residuals involves drawing random values from a distribution. By setting a random seed of your choice here (the default is 1), you make sure that you can get exactly the same plots and tables based on quantile residuals.")
 		enabled: input.otherFamilyNotSelected
 	}
 
