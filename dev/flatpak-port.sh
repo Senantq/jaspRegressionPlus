@@ -68,7 +68,7 @@ prepare() {
 }
 install() {
     prepare
-    if [[ -n "${JASP_PORT:-}" ]]; then port="$JASP_PORT"; else port="$(cat "$cache/port.path")"; fi
+    port="${JASP_PORT:-$root}"
     port="$(cd "$port" && pwd -P)"
     grep -qx 'Package: jaspRegressionPlus' "$port/DESCRIPTION" || fail 'Expected Regression Plus source.'
     [[ -f "$port/tools/validate_glm.R" && -f "$port/tools/repoint_examples.py" ]] || fail 'Use the corrected port, not the old source.'
