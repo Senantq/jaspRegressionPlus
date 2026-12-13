@@ -56,6 +56,8 @@ def migrate(path, apply=False):
                 if json.loads(result.read("analyses.json")) != expected:
                     raise ValueError(f"{path}: rewritten analyses differ")
             os.chmod(tmp, path.stat().st_mode & 0o777)
+            # Windows cannot replace an archive while it is open.
+            original.close()
             os.replace(tmp, path)
         finally:
             tmp.unlink(missing_ok=True)
