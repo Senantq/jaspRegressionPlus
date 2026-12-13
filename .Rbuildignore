@@ -9,3 +9,5 @@
 ^compatibility-test-.*[.]log$
 ^tests/vdiffr[.]Rout[.]fail$
 ^tests/testthat/_snaps/.*[.]new[.](svg|rds)$
+
+^bundles_build$

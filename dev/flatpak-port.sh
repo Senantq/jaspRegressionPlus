@@ -2,8 +2,6 @@
 # Build the validated port with JASP's own Flatpak R and binary dependencies.
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-sha=d668992267288ea7fbf68e4f14b683886b30a1ab
-cache="${JASP_COMPAT_CACHE:-$root/dev/cache/compat-$sha}"
 branch="${JASP_FLATPAK_BRANCH:-beta}"
 app=org.jaspstats.JASP
 workspace="${JASP_FLATPAK_WORKSPACE:-$HOME/Desktop/JASP-Development-Diagnostics}"

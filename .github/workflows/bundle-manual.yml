@@ -1,0 +1,59 @@
+name: Build candidate JASP bundles
+on:
+  workflow_dispatch:
+    inputs:
+      tools_ref:
+        description: Reviewed jaspModuleTools commit SHA
+        required: true
+        type: string
+      target_version:
+        description: JASP target / cellar version
+        default: development
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  bundle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+      - uses: r-hub/actions/setup-r-sysreqs@v1
+        if: runner.os == 'macOS'
+        with:
+          type: full
+      - name: Prepare Regression examples
+        if: github.event.repository.name == 'jaspRegressionPlus'
+        run: python tools/repoint_examples.py --root . --apply
+      - name: Build candidate bundle
+        shell: Rscript {0}
+        env:
+          GITHUB_PAT: ${{ github.token }}
+          TOOLS_REF: ${{ inputs.tools_ref }}
+          TARGET_VERSION: ${{ inputs.target_version }}
+        run: |
+          ref <- Sys.getenv('TOOLS_REF')
+          stopifnot(grepl('^[0-9a-f]{40}$', ref))
+          install.packages('remotes', repos='https://cloud.r-project.org')
+          remotes::install_github(paste0('jasp-stats/jaspModuleTools@',ref), upgrade='never')
+          root <- normalizePath('.')
+          work <- tempfile('jasp-work-'); dir.create(work)
+          result <- tempfile('jasp-result-'); dir.create(result)
+          jaspModuleTools::compile(root, workdir=work, resultdir=result,
+            buildforJaspVersion=Sys.getenv('TARGET_VERSION'), repoName=Sys.getenv('TARGET_VERSION'))
+          files <- list.files(result, pattern='[.]JASPModule$', recursive=TRUE, full.names=TRUE)
+          stopifnot(length(files)>0L)
+          out <- file.path(root,'bundles_build'); dir.create(out)
+          stopifnot(all(file.copy(files,out)))
+      - uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ matrix.os }}
+          path: bundles_build/**/*.JASPModule
+          if-no-files-found: error

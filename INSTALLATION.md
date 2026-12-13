@@ -1,43 +1,15 @@
 # Installing Regression Plus
 
-## Community module library
+## Independent distribution
 
-Integration into the JASP community module library is planned.
-Once approved and published:
+Download from [GitHub Releases](https://github.com/Senantq/jaspRegressionPlus/releases). The existing releases provide source archives. Precompiled `.JASPModule` bundles are under development and must be validated before public distribution. Once a compatible bundle is published, select it using JASP's local module installation option. Choose the exact operating system, architecture and compatible JASP version. Source ZIP and tar.gz downloads are not precompiled bundles.
 
-1. Open a compatible version of JASP.
-2. Click the `+` button in the analysis ribbon.
-3. Open the Online Module Library.
-4. Search for Regression Plus.
-5. Install and activate the module.
-
-## Current availability
-
-The source code is available from the
-[GitHub releases page](https://github.com/Senantq/jaspRegressionPlus/releases).
-
-The current release is version 0.96.6.
+The official community library is optional; neither the independent build nor local distribution requires a pull request to JASP. The module is not currently listed there.
 
 ## Developer installation
 
-The module is an R package with a JASP graphical interface.
-Developer installation requires a compatible JASP and R environment,
-including the dependencies declared in DESCRIPTION.
+See [development guide](dev/README.md) for the existing Linux Flatpak environment. The developer procedure requires compatible dependencies and is distinct from end-user installation.
 
-See the official
-[JASP module development tutorial](https://github.com/jasp-stats/jasp-desktop/blob/development/Docs/development/jasp-modules-tutorial.md).
+## Support
 
-## Compatibility
-
-Development and functional checks have primarily been conducted
-on Linux using the JASP Flatpak environment.
-
-Compatibility with other operating systems and JASP versions
-requires further verification.
-
-## Troubleshooting
-
-Report installation problems on the
-[GitHub issue tracker](https://github.com/Senantq/jaspRegressionPlus/issues).
-Include your operating system, JASP version, module version,
-installation method and relevant error messages.
+Report the JASP version, OS, architecture, module version and installation logs in the [issue tracker](https://github.com/Senantq/jaspRegressionPlus/issues). Avoid confidential data. Cross-platform installation and independent statistical validation remain ongoing.

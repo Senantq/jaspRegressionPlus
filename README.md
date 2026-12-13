@@ -117,11 +117,7 @@ The following features describe the current experimental implementation. Statist
 
 ## Installation
 
-Regression Plus is designed for distribution as a community module through the [JASP Online Module Library](https://module-library.jasp-stats.org/).
-
-Once the module is listed, open a compatible standard installation of JASP, open the Online Module Library, search for **Regression Plus**, and install and enable the module. Regression Plus is intended to coexist with the original Regression module and to be installed and updated independently of the core modules.
-
-The intended end-user installation requires neither a separate R installation nor developer mode, a compiler or a development environment. The community build must supply the required package dependencies. Publication and clean-installation testing are pending; the currently working developer installation does not yet demonstrate community distribution compatibility.
+See the [installation guide](INSTALLATION.md) and [GitHub releases](https://github.com/Senantq/jaspRegressionPlus/releases). Independent precompiled bundles are in development; source archives and the Linux developer installation are currently available. Community library integration is optional.
 
 ## Documentation
 
@@ -179,10 +175,6 @@ The original module is developed by the JASP team. The upstream README credits [
 
 The project acknowledges the original authors and contributors of JASP, the Regression module and its R dependencies.
 
-## Citation
-
-A formal citation is in preparation. In the meantime, please refer to the [Regression Plus repository](https://github.com/Senantq/jaspRegressionPlus), identify the version or Git commit used in your analysis, and acknowledge JASP and the relevant statistical packages.
-
 ## Licence
 
 Regression Plus retains the copyright and licence notices of the original source files. The modified R source carries a GNU GPL version 2 or later notice, and the modified QML source carries a GNU AGPL version 3 or later notice. The repository-level licensing documentation will be reviewed against the original module and package metadata before wider distribution.
@@ -234,7 +226,7 @@ to report problems or suggest improvements.
 
 
 <!-- PLUS:BEGIN:DOCUMENTATION -->
-## Documentation
+## Project resources
 
 - [Installation guide](INSTALLATION.md)
 - [Changelog](CHANGELOG.md)
@@ -252,3 +244,7 @@ to report problems or suggest improvements.
 - Residual dependence diagnostics
 - Predictive validation
 <!-- PLUS:END:DOCUMENTATION -->
+
+## Developer resources
+
+[Development guide](dev/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
