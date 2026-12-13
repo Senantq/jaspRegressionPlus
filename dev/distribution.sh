@@ -8,7 +8,32 @@ base=${JASP_DISTRIBUTION_DIR:-$HOME/Desktop/JASP-Distribution}
 mkdir -p "$base"
 base=$(realpath "$base")
 run=$(mktemp -d "$base/${pkg}-${mode}-XXXXXXXX")
-mkdir -p "$run/source/$pkg" "$run/result" "$run/work" "$run/tools"
+mkdir -p "$run/source/$pkg" "$run/result" "$run/work"
+
+tools="$run/tools"
+
+if [[ $mode == bundle || $mode == lock ]]; then
+    : "${JASP_MODULE_TOOLS_REF:?Set JASP_MODULE_TOOLS_REF}"
+
+    [[ $JASP_MODULE_TOOLS_REF =~ ^[0-9a-f]{40}$ ]] || exit 2
+
+    runtime_key="$(
+        {
+            flatpak info --show-commit "org.jaspstats.JASP//$branch"
+            flatpak info --show-runtime "org.jaspstats.JASP//$branch"
+            flatpak info --show-sdk "org.jaspstats.JASP//$branch"
+        } | sha256sum | cut -c1-16
+    )"
+
+    tools="$base/tools/$branch-$runtime_key-$JASP_MODULE_TOOLS_REF"
+
+    mkdir -p "$tools" "$base/cache"
+
+    exec 9>"$tools/.build.lock"
+    flock 9
+fi
+
+mkdir -p "$tools"
 # Work from a committed snapshot, never from a legacy port or dirty tree.
 [[ -z $(git -C "$root" status --porcelain) ]] || { echo 'Commit or stash changes before building a distribution snapshot.' >&2; exit 1; }
 git -C "$root" archive HEAD | tar -xf - -C "$run/source/$pkg"
@@ -17,7 +42,7 @@ printf 'commit=%s\n' "$(git -C "$root" rev-parse HEAD)" > "$run/result/build-inf
 flatpak info "org.jaspstats.JASP//$branch" >> "$run/result/build-info.txt"
 printf 'Build workspace: %s\n' "$run"
 exec > >(tee "$run/build.log") 2>&1
-r() { flatpak run --branch="$branch" --devel --env=USE_BUNDLED_LIBUV=1 --env=R_LIBS_USER="$run/tools" --env=R_LIBS_SITE= --env=R_LIBS= --env=R_MAKEVARS_USER=/dev/null --env=RENV_CONFIG_AUTOLOADER_ENABLED=false --env=MAKEFLAGS="-j${JASP_JOBS:-1}" --command=/app/lib64/R/bin/Rscript org.jaspstats.JASP --vanilla "$@"; }
+r() { flatpak run --branch="$branch" --devel --env=USE_BUNDLED_LIBUV=1 --env=R_LIBS_USER="$tools" --env=R_LIBS_SITE= --env=R_LIBS= --env=R_MAKEVARS_USER=/dev/null --env=RENV_CONFIG_AUTOLOADER_ENABLED=false --env=MAKEFLAGS="-j${JASP_JOBS:-1}" --command=/app/lib64/R/bin/Rscript org.jaspstats.JASP --vanilla "$@"; }
 case "$mode" in
  build) r - "$run/source/$pkg" "$run/result" <<'RS'
 a <- commandArgs(TRUE); setwd(a[2]); quit(status=system2(file.path(R.home('bin'),'R'),c('CMD','build','--no-build-vignettes','--no-manual','--no-resave-data',shQuote(a[1]))))
@@ -25,10 +50,32 @@ RS
  ;;
  bundle|lock) : "${JASP_MODULE_TOOLS_REF:?Set JASP_MODULE_TOOLS_REF to a reviewed jaspModuleTools commit SHA}"
  [[ $JASP_MODULE_TOOLS_REF =~ ^[0-9a-f]{40}$ ]] || exit 2
- r - "$run/source/$pkg" "$run/work" "$run/result" "$run/tools" "$JASP_MODULE_TOOLS_REF" "${JASP_TARGET_VERSION:-development}" "$mode" <<'RS'
+ r - "$run/source/$pkg" "$run/work" "$run/result" "$tools" "$JASP_MODULE_TOOLS_REF" "${JASP_TARGET_VERSION:-development}" "$mode" <<'RS'
 a <- commandArgs(TRUE); .libPaths(c(a[4],.Library),include.site=FALSE)
 options(repos=c(CRAN='https://cloud.r-project.org'))
-install.packages('remotes',lib=a[4]); remotes::install_github(paste0('jasp-stats/jaspModuleTools@',a[5]),lib=a[4],upgrade='never',dependencies=NA)
+if (!requireNamespace('remotes', quietly=TRUE))
+    install.packages('remotes', lib=a[4])
+
+ready <- requireNamespace('jaspModuleTools', quietly=TRUE)
+
+if (ready) {
+    sha <- packageDescription('jaspModuleTools',
+                              lib.loc=a[4])$RemoteSha
+    ready <- identical(tolower(sha), tolower(a[5]))
+}
+
+if (!ready) {
+    remotes::install_github(
+        paste0('jasp-stats/jaspModuleTools@', a[5]),
+        lib=a[4],
+        upgrade='never',
+        dependencies=NA
+    )
+} else {
+    message('Reusing shared jaspModuleTools: ', a[4])
+}
+
+options(warn=1)
 setwd(a[2]); if (a[7] == 'lock') { setwd(dirname(a[1])); jaspModuleTools::updateLockfile(basename(a[1])); stopifnot(file.copy(file.path(a[1],'renv.lock'),file.path(a[3],'renv.candidate.lock'))); quit(status=0) }
 if (!file.exists(file.path(a[1],'renv.lock'))) stop('Missing lockfile')
 d <- read.dcf(file.path(a[1],'DESCRIPTION'))
