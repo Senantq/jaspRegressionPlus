@@ -231,3 +231,24 @@ validations and bug reports are welcome.
 Please use the [GitHub issue tracker](https://github.com/Senantq/jaspRegressionPlus/issues)
 to report problems or suggest improvements.
 <!-- PLUS:END:CONTRIBUTIONS -->
+
+
+<!-- PLUS:BEGIN:DOCUMENTATION -->
+## Documentation
+
+- [Installation guide](INSTALLATION.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing and independent validation](CONTRIBUTING.md)
+- [Statistical documentation](inst/help/)
+- [Downloads and releases](https://github.com/Senantq/jaspRegressionPlus/releases)
+
+### Main additional features
+
+- Explicit statistical model equations
+- Generalised linear model diagnostics
+- Regression-based normative assessment
+- Custom standard scores and percentiles
+- Conditional distribution assessment
+- Residual dependence diagnostics
+- Predictive validation
+<!-- PLUS:END:DOCUMENTATION -->
