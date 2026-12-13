@@ -1,0 +1,23 @@
+{
+  "title": "Regression Plus for JASP",
+  "description": "An open-source extension of JASP for advanced regression, generalised linear models, regression-based normative assessment and distribution-specific model diagnostics.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Sénant, Quentin",
+      "affiliation": "Laboratoire de Psychologie et NeuroCognition (LPNC), UMR 5105"
+    }
+  ],
+  "keywords": [
+    "JASP",
+    "statistics",
+    "regression",
+    "GLM",
+    "psychometrics",
+    "neuropsychology",
+    "normative assessment"
+  ],
+  "version": "0.96.5",
+  "language": "eng",
+  "access_right": "open"
+}

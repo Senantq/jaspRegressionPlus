@@ -1,0 +1,10 @@
+jaspSyntax 
+Version: 1.4.8 
+Git SHA: 8535c4e1e4a9632881f6b49db579c57eb7efc9dc 
+
+roxygen2 
+Version: 8.1.2 
+
+remotes 
+Version: 2.5.0 
+

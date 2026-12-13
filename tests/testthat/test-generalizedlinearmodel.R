@@ -123,20 +123,44 @@ options$seed     <- 123
 
 results <- jaspTools::runAnalysis("GeneralizedLinearModel", testthat::test_path("turbines.csv"), options)
 
-# model summary table
+# Independent reference for the original grouped-binomial fixture.
+turbineData <- read.csv(testthat::test_path("turbines.csv"))
+turbineFit <- stats::glm(DV ~ Hours, data = turbineData,
+                         weights = Turbines, family = stats::binomial())
+turbineNull <- stats::glm(DV ~ 1, data = turbineData,
+                          weights = Turbines, family = stats::binomial())
+
 test_that("Model summary table results match", {
   table <- results[["results"]][["modelSummary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("H\u2080", 112.67, 150.147, 150.545,  10, "", "", "",
-                                      "H\u2081", 10.33,  49.808,  50.604,   9,  102.339, 1, 0.000))})
+  # Retain the original regression assertion for every existing field.
+  original <- lapply(table, function(row) {
+    row$explainedDev <- NULL
+    row
+  })
+  jaspTools::expect_equal_tables(original,
+                                 list("H\u2080", 112.67, 150.147, 150.545, 10, "", "", "",
+                                      "H\u2081", 10.33, 49.808, 50.604, 9, 102.339, 1, 0.000))
+  expect_equal(table[[2]][["explainedDev"]],
+               1 - stats::deviance(turbineFit) / stats::deviance(turbineNull))
+})
 
-
-# model fit table
 test_that("Model fit table results match", {
   table <- results[["results"]][["modelFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Deviance", 10.331, 9, 0.3243,
-                                      "Pearson",  9.251,  9, 0.4144))})
+  expect_length(table, 2L)
+  expect_equal(table[[1]][["gofType"]], "Deviance")
+  expect_equal(table[[2]][["gofType"]], "Pearson")
+  expect_equal(table[[1]][["gof"]], stats::deviance(turbineFit))
+  expect_equal(table[[2]][["gof"]], sum(stats::residuals(turbineFit, type = "pearson")^2))
+  expectedCounts <- c(turbineData$Turbines * stats::fitted(turbineFit),
+                      turbineData$Turbines * (1 - stats::fitted(turbineFit)))
+  # The fixture has sparse expected cell counts; the conservative display rule
+  # deliberately suppresses asymptotic goodness-of-fit p-values here.
+  expect_true(any(expectedCounts < 5))
+  for (row in table) {
+    expect_equal(row$dof, stats::df.residual(turbineFit))
+    expect_true(length(row$pval) == 1L && (is.na(row$pval) || identical(row$pval, "")))
+  }
+})
 
 # residual plots
 test_that("The deviance residual vs. fitted plot matches", {
@@ -299,6 +323,15 @@ test_that("Estimated marginal means table matches", {
   )
 
   options$marginalMeansVars <- c("contNormal")
+  options$marginalMeansSd <- 1
+  options$marginalMeansResponse <- TRUE
+  options$marginalMeansCiWidth <- 0.95
+  options$glmEmmWeights <- "equal"
+  options$glmEmmAverageResponse <- FALSE
+  options$glmEffectsScale <- "response"
+  options$glmEmmContrastCI <- TRUE
+  options$marginalMeansPAdjustment <- "none"
+  options$glmCovariance <- "model"
   options$marginalMeansComparison <- TRUE
   options$marginalMeansComparisonWith <- 0
   options$marginalMeansCi <- TRUE
@@ -309,16 +342,57 @@ test_that("Estimated marginal means table matches", {
 
   results <- jaspTools::runAnalysis("GeneralizedLinearModel", testData, options)
 
+  # Fit the reference directly with stats and emmeans, independent of the
+  # module's fitting, grid and table helpers. Keep the original test fixture.
+  dat <- stats::na.omit(as.data.frame(testData)[, c("facGender", "contNormal", "contOutlier", "facFive")])
+  dat$facGender <- factor(dat$facGender)
+  dat$facFive <- factor(dat$facFive)
+  fit <- stats::glm(facGender ~ contNormal + contOutlier + facFive,
+                    data = dat, family = stats::binomial())
+  at <- list(contNormal = mean(dat$contNormal) + c(-1, 0, 1) * stats::sd(dat$contNormal))
+  grid <- emmeans::ref_grid(fit, data = dat, at = at, cov.keep = character(0))
+  emm <- emmeans::emmeans(grid, specs = "contNormal", weights = "equal")
+  means <- as.data.frame(summary(emm, infer = c(TRUE, FALSE), level = 0.95, type = "response"))
+  wald <- as.data.frame(emmeans::test(emmeans::regrid(emm, transform = "response"), null = 0))
+  responseEmm <- emmeans::emmeans(emmeans::regrid(grid, transform = "response"),
+                                  specs = "contNormal", weights = "equal")
+  contrast <- as.data.frame(summary(emmeans::contrast(responseEmm,
+                           method = list("Contrast 1" = c(1, 0, -1)), adjust = "none"),
+                           infer = c(TRUE, TRUE), level = 0.95, adjust = "none", type = "link"))
+
+  expectColumn <- function(rows, field, expected) {
+    expect_true(all(vapply(rows, function(row) length(row[[field]]) == 1L, logical(1))), info = field)
+    actual <- vapply(rows, function(row) as.numeric(row[[field]]), numeric(1))
+    expect_equal(actual, unname(expected), tolerance = 1e-6, info = field)
+  }
+  expectInfiniteDf <- function(rows) {
+    expect_true(all(vapply(rows, function(row) {
+      value <- row[["df"]]
+      length(value) == 1L && as.character(value) %in% c("Inf", "Infinity", "\u221e")
+    }, logical(1))))
+  }
   emmTable <- results[["results"]][["emmContainer"]][["collection"]][["emmContainer_emmSummary"]][["data"]]
-  jaspTools::expect_equal_tables(emmTable,
-                                 list(-1.247,  0.3772, 0.0723, 0.2489, 0.5254, -1.630, 0.1031, 1,
-                                      -0.1887, 0.5023, 0.052,  0.4017, 0.6026, 0.0436, 0.9652, 2,
-                                      0.8697,  0.6271, 0.0752, 0.4723, 0.7596, 1.615,  0.1063, 3))
+  expect_length(emmTable, nrow(means))
+  expectColumn(emmTable, "contNormal", means$contNormal)
+  expectColumn(emmTable, "Level", seq_len(nrow(means)))
+  expectColumn(emmTable, "estimate", means$prob)
+  expectColumn(emmTable, "se", means$SE)
+  expectColumn(emmTable, "lowerCI", means$asymp.LCL)
+  expectColumn(emmTable, "upperCI", means$asymp.UCL)
+  expectColumn(emmTable, "stat", wald$z.ratio)
+  expectColumn(emmTable, "pval", wald$p.value)
+  expectInfiniteDf(emmTable)
 
   contrastsTable <- results[["results"]][["emmContainer"]][["collection"]][["emmContainer_contrastsTable"]][["data"]]
-  jaspTools::expect_equal_tables(contrastsTable,
-                                 list("Contrast 1",  -0.2499, 0.1108, Inf, -2.255, 0.0242))
-
+  expect_length(contrastsTable, 1L)
+  expect_equal(contrastsTable[[1]][["contrast"]], "Contrast 1")
+  expectColumn(contrastsTable, "estimate", contrast$estimate)
+  expectColumn(contrastsTable, "se", contrast$SE)
+  expectColumn(contrastsTable, "lowerCI", contrast$asymp.LCL)
+  expectColumn(contrastsTable, "upperCI", contrast$asymp.UCL)
+  expectColumn(contrastsTable, "stat", contrast$z.ratio)
+  expectColumn(contrastsTable, "pval", contrast$p.value)
+  expectInfiniteDf(contrastsTable)
 })
 
 # test error handling
@@ -488,6 +562,156 @@ test_that("Ordinal logistic regression results match", {
 
 })
 
+# tests for the brant test option for ordinal logistic regression
+test_that("Brant test handles intercept-only models gracefully", {
+  options <- getOptions("GeneralizedLinearModel")
+  options$family <- "other"
+  options$otherGlmModel <- "ordinalLogistic"
+  options$dependent <- "facFive"
+  options$covariates <- character(0) # Empty predictors
+  options$factors <- character(0)
+  options$brantTest <- TRUE
+
+  results <- jaspTools::runAnalysis("GeneralizedLinearModel", testData, options)
+
+  tableError <- results[["results"]][["brantTable"]][["error"]][["errorMessage"]]
+
+  expect_identical(
+    tableError,
+    "The Brant test requires at least one predictor in the model.",
+    "Brant test intercept-only check"
+  )
+})
+
+test_that("Brant test runs successfully and matches STATA's brant output", {
+  dataset <- as.data.frame(quakes)
+  dataset$MagLevel <- cut(dataset$mag,
+                          breaks = 3,
+                          labels = c("Weak", "Moderate", "Strong"),
+                          ordered_result = TRUE)
+
+  options <- getOptions("GeneralizedLinearModel")
+  options$family <- "other"
+  options$otherGlmModel <- "ordinalLogistic"
+  options$dependent <- "MagLevel"
+  options$covariates <- c("depth", "stations")
+  options$modelTerms <- list(
+    list(components = "depth",    isNuisance = FALSE),
+    list(components = "stations", isNuisance = FALSE)
+  )
+  options$brantTest <- TRUE
+
+  results <- jaspTools::runAnalysis("GeneralizedLinearModel", dataset, options)
+  table <- results[["results"]][["brantTable"]][["data"]]
+  jaspTools::expect_equal_tables(table, list(
+    "Omnibus",    7.3465, 2, 0.0254,
+    "depth",      0.0241, 1, 0.8765,
+    "stations",   7.2115, 1, 0.0072
+  ))
+})
+
+test_that("Brant test correctly identifies perfect separation", {
+  dataset <- as.data.frame(mtcars)
+  dataset$cyl <- as.ordered(dataset$cyl)
+
+  #create a perfect separator
+  dataset$is_8_cyl <- ifelse(dataset$cyl == 8, 1, 0)
+  options <- getOptions("GeneralizedLinearModel")
+  options$family <- "other"
+  options$otherGlmModel <- "ordinalLogistic"
+  options$dependent <- "cyl"
+  options$covariates <- c("is_8_cyl")
+
+  options$modelTerms <- list(
+    list(components = "is_8_cyl", isNuisance = FALSE)
+  )
+  options$brantTest <- TRUE
+
+  results <- jaspTools::runAnalysis("GeneralizedLinearModel", dataset, options)
+
+  tableError <- results[["results"]][["brantTable"]][["error"]][["errorMessage"]]
+  expect_identical(
+    tableError,
+    "Brant test failed: An underlying binary model exhibits perfect or near-perfect prediction."
+  )
+})
+
+test_that("Brant test displays 'not supported' message on models with offset terms", {
+  options <- getOptions("GeneralizedLinearModel")
+  options$family <- "other"
+  options$otherGlmModel <- "ordinalLogistic"
+  options$dependent <- "facFive"
+  options$covariates <- c("contNormal")
+  options$modelTerms <- list(
+    list(components = "contNormal", isNuisance = FALSE)
+  )
+  options$offset <- "contOutlier"
+  options$brantTest <- TRUE
+
+  results <- jaspTools::runAnalysis("GeneralizedLinearModel", testData, options)
+
+  tableError <- results[["results"]][["brantTable"]][["error"]][["errorMessage"]]
+
+  expect_identical(
+    tableError,
+    "The Brant test does not support offset terms."
+  )
+})
+
+test_that("Brant test adds footnote for negative chi-square statistics", {
+  # gear ~ hp in mtcars produces negative chi-square statistics
+  dataset <- as.data.frame(mtcars)
+  dataset$gear <- as.ordered(dataset$gear)
+
+  options <- getOptions("GeneralizedLinearModel")
+  options$family <- "other"
+  options$otherGlmModel <- "ordinalLogistic"
+  options$dependent <- "gear"
+  options$covariates <- c("hp")
+  options$modelTerms <- list(
+    list(components = "hp", isNuisance = FALSE)
+  )
+  options$brantTest <- TRUE
+
+  results <- jaspTools::runAnalysis("GeneralizedLinearModel", dataset, options)
+
+  footnotes <- results[["results"]][["brantTable"]][["footnotes"]]
+  footnote_texts <- sapply(footnotes, function(x) x$text)
+
+  expect_true(
+    any(grepl("Negative \u03A7\u00B2 statistics are computational artifacts", footnote_texts)),
+    "Negative chi-square footnote was not generated."
+  )
+})
+
+test_that("Brant test handles weighted models gracefully", {
+  dataset <- as.data.frame(quakes)
+  dataset$MagLevel <- cut(dataset$mag,
+                          breaks = 3,
+                          labels = c("Weak", "Moderate", "Strong"),
+                          ordered_result = TRUE)
+
+  options <- getOptions("GeneralizedLinearModel")
+  options$family <- "other"
+  options$otherGlmModel <- "ordinalLogistic"
+  options$dependent <- "MagLevel"
+  options$covariates <- c("depth")
+  options$modelTerms <- list(
+    list(components = "depth", isNuisance = FALSE)
+  )
+  options$weights <- "stations"
+  options$brantTest <- TRUE
+
+  results <- jaspTools::runAnalysis("GeneralizedLinearModel", dataset, options)
+
+  tableError <- results[["results"]][["brantTable"]][["error"]][["errorMessage"]]
+
+  expect_identical(
+    tableError,
+    "The Brant test does not support weighted models.",
+    "Brant test weights check"
+  )
+})
 
 # test firth logistic regression
 test_that("Firth logistic regression results match", {

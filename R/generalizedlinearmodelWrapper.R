@@ -61,7 +61,7 @@
 #'    Defaults to \code{FALSE}.
 #' @param covariates, Quantitative variables, such as age, height and IQ.
 #' @param dependent, The response variable.
-#' @param devianceGoodnessOfFit, Goodness-of-fit test based on deviance residuals, comparing the current model against the saturated model.
+#' @param devianceGoodnessOfFit, Reports the residual deviance. The chi-square p-value is available only when the count-model approximation is appropriate.
 #'    Defaults to \code{FALSE}.
 #' @param devianceResidualQqPlot, Displays a Q-Q plot of the standardized deviance residuals.
 #'    Defaults to \code{FALSE}.
@@ -73,8 +73,58 @@
 #'    Defaults to \code{FALSE}.
 #' @param dffits, The difference between the predicted value for a case when the model is estimated including or excluding that case. Indicated in the table when the absolute value of DFFITS is greater than 3 * sqrt(k/(n-k)).
 #'    Defaults to \code{FALSE}.
+#' @param distributionTable, Display the conditional distribution and its estimated variance.
+#'    Defaults to \code{FALSE}.
+#' @param equationTable, Display the fitted model in vector notation on the link and response scales.
+#'    Defaults to \code{FALSE}.
 #' @param factors, Qualitative variables, such as gender and group memberships.
 #' @param family, Distribution of the response variable:
+#' @param formulaExport, Display executable formulas with fitted coefficients and dispersion for new observations.
+#'    Defaults to \code{FALSE}.
+#' @param glmCompareCV, Uses the fold, repetition and seed settings in Predictive Validation.
+#'    Defaults to \code{FALSE}.
+#' @param glmCovariance, Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.
+#' @param glmCustomPlot, Add styling expressions to the existing plot. Only supported ggplot2 styling calls and literal arguments are accepted; general R scripts are not executed. Ctrl+Enter applies the code.
+#'    Defaults to \code{FALSE}.
+#' @param glmDiagnosticsPage, Switch between option groups. Selected diagnostics remain active.
+#' @param glmDispersionCheck, For Poisson and grouped binomial models, test under- and overdispersion. For continuous models, test variation of dispersion with predictors. Individual Bernoulli data have no separate dispersion parameter.
+#'    Defaults to \code{FALSE}.
+#' @param glmEffectsScale, Independent of the estimated marginal means display. Response-scale effects average predictions on the response scale over the reference grid.
+#' @param glmEmmAverageResponse, Applies when response-scale estimated marginal means are selected. Otherwise, average on the link scale and then apply the inverse link.
+#'    Defaults to \code{FALSE}.
+#' @param glmEmmPairwise, Compare levels separately for each combination of the other selected variables. Contrasts are differences on the selected scale.
+#'    Defaults to \code{FALSE}.
+#' @param glmEmmSlopes, Estimate slopes at the selected reference-grid values on the selected effects scale.
+#'    Defaults to \code{FALSE}.
+#' @param glmExplainedDeviance, Relative reduction in deviance from the displayed reference model to the full model.
+#'    Defaults to \code{TRUE}.
+#' @param glmExportIndividualCI, Compact model-based delta formulas using the confidence level in Normative Assessment.
+#'    Defaults to \code{FALSE}.
+#' @param glmIndividualNorm, Enter predictor values in the order shown in the input table, separated by semicolons. Use exact factor labels and decimal points.
+#'    Defaults to \code{FALSE}.
+#' @param glmLinkEffects, Exponentiate coefficients for log, logit and complementary log-log links. For other links use response-scale differences or slopes.
+#'    Defaults to \code{FALSE}.
+#' @param glmNormCases, Copyable table of in-sample centiles and normal-equivalent scores.
+#'    Defaults to \code{FALSE}.
+#' @param glmPercentileCI, Uncertainty of estimated quantiles, assuming independent observations and the fitted distribution. Not prediction intervals.
+#'    Defaults to \code{FALSE}.
+#' @param glmPercentilePlot, Use the axes, groups and panels of the model plot. Unselected factors are fixed at reference levels; covariates at means.
+#'    Defaults to \code{FALSE}.
+#' @param glmPlotJitterX, In predictor units, or in units of subgroup spacing for categorical predictors.
+#' @param glmPlotJitterY, In response units.
+#' @param glmPlotMode, Unselected covariates are held at their means. Response-scale averaging applies only when the vertical axis is on the response scale.
+#' @param glmPlotTheme, Applies to the fitted model and conditional percentile plots. Diagnostic plots retain the JASP theme. Void hides axes and axis labels.
+#' @param glmPlotViolins, Observed score densities for a categorical horizontal axis, excluding Bernoulli responses. These are descriptive, not model-based distributions.
+#'    Defaults to \code{FALSE}.
+#' @param glmQQEnvelope, Simulate from the classical GLM and refit each simulated data set. The simulated envelope is the reference for all residual types.
+#'    Defaults to \code{FALSE}.
+#' @param glmSaveCentiles, Save in-sample scores from the model selected for normative assessment. Excluded observations remain missing.
+#'    Defaults to \code{FALSE}.
+#' @param glmThemeBackground, R colour name or hexadecimal colour, or transparent.
+#' @param glmThemeFont, Use sans, serif, mono or an installed font name. Font availability varies by platform.
+#' @param glmThemePanel, R colour name or hexadecimal colour. Use a light background for dark plot elements.
+#' @param glmVariableDispersion, Separate maximum-likelihood fit for Gaussian, Gamma and inverse Gaussian models. Select dispersion predictors. Existing GLM tables remain unchanged.
+#'    Defaults to \code{FALSE}.
 #' @param interceptTerm, Selected by default. This adds an intercept term to the model.
 #'    Defaults to \code{TRUE}.
 #' @param leverage, The influence of the observed value of the outcome variable over the predicted values. Indicated in the table when the leverage is greater than 3 * k/n.
@@ -93,13 +143,15 @@
 #' @param marginalMeansVars, Variables for which the estimated marginal means will be computed.
 #' @param partialResidualPlot, Displays partial residual plots across predictors.
 #'    Defaults to \code{FALSE}.
-#' @param pearsonGoodnessOfFit, Goodness-of-fit test based on Pearson residuals, comparing the current model against the saturated model.
+#' @param pearsonGoodnessOfFit, Reports the sum of squared Pearson residuals. The chi-square p-value is available only when the count-model approximation is appropriate.
 #'    Defaults to \code{FALSE}.
 #' @param pearsonResidualQqPlot, Displays a Q-Q plot of the standardized Pearson residuals.
 #'    Defaults to \code{FALSE}.
 #' @param pearsonResidualVsFittedPlot, Displays a scatter plot of the standardized Pearson residuals against the fitted values (with constant-information scale transformations).
 #'    Defaults to \code{FALSE}.
 #' @param pearsonResidualVsPredictorPlot, Displays a scatter plot of the standardized Pearson residuals against every predictor on its original scale.
+#'    Defaults to \code{FALSE}.
+#' @param percentileTable, Display the conditional cumulative distribution function and percentile formulas.
 #'    Defaults to \code{FALSE}.
 #' @param predictionsSavedToData, Save the predictions of the most complex model as a new column in the data file
 #'    Defaults to \code{FALSE}.
@@ -134,6 +186,9 @@
 #' @param weights, Prior weights of the model. Mandatory when the binomial family is selected. In this case, the name changes to total Number of Trials, and the dependent variable now refers to the proportion of success (between 0 and 1).
 #' @param workingResponseVsLinearPredictorPlot, Displays a scatter plot of the model's working responses z against the predicted linear predictor values.
 #'    Defaults to \code{FALSE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 GeneralizedLinearModel <- function(
           data = NULL,
           version = "1",
@@ -152,8 +207,136 @@ GeneralizedLinearModel <- function(
           devianceResidualVsPredictorPlot = FALSE,
           dfbetas = FALSE,
           dffits = FALSE,
+          distributionTable = FALSE,
+          equationTable = FALSE,
           factors = list(types = list(), value = list()),
           family = "bernoulli",
+          formulaExport = FALSE,
+          formulaExportFormat = "r",
+          formulaExportModel = "classical",
+          glmAME = FALSE,
+          glmAMECI = 0.95,
+          glmAMEFinite = FALSE,
+          glmAMEMeasure = "difference",
+          glmAMEStep = 1,
+          glmAMETarget = "observed",
+          glmAMEVar = list(types = "unknown", value = ""),
+          glmBandAlpha = 0.16,
+          glmCV = FALSE,
+          glmCVCoverage = 0.95,
+          glmCVFolds = 10,
+          glmCVGroup = list(types = "unknown", value = ""),
+          glmCVModel = "classical",
+          glmCVPredictions = FALSE,
+          glmCVRepeats = 1,
+          glmCVSeed = 42,
+          glmCentilePrefix = "GLM",
+          glmCluster = list(types = "unknown", value = ""),
+          glmColourLabel = "",
+          glmCompareCV = FALSE,
+          glmCompareModels = FALSE,
+          glmCookPlot = FALSE,
+          glmCovariance = "model",
+          glmCustomPlot = FALSE,
+          glmCustomPlotCode = "theme(axis.title = element_text(face = 'bold'))",
+          glmDiagnosticsPage = "residual",
+          glmDispersionCheck = FALSE,
+          glmDispersionPredictors = list(types = list(), value = list()),
+          glmDispersionSimulations = 499,
+          glmEffectsScale = "response",
+          glmEmmAverageResponse = FALSE,
+          glmEmmContrastCI = TRUE,
+          glmEmmPairwise = FALSE,
+          glmEmmSlopeVar = list(types = "unknown", value = ""),
+          glmEmmSlopes = FALSE,
+          glmEmmWeights = "equal",
+          glmEstimateSize = 2.5,
+          glmExplainedDeviance = TRUE,
+          glmExportIndividualCI = FALSE,
+          glmFlip = FALSE,
+          glmIndividualCI = FALSE,
+          glmIndividualCILevel = 0.95,
+          glmIndividualCIMethod = "delta",
+          glmIndividualCISeed = 42,
+          glmIndividualCISimulations = 199,
+          glmIndividualNorm = FALSE,
+          glmLineLabel = "",
+          glmLineWidth = 0.9,
+          glmLinkEffects = FALSE,
+          glmLogX = FALSE,
+          glmLogY = FALSE,
+          glmManualPalette = "#0072B2;#D55E00;#009E73",
+          glmNormCases = FALSE,
+          glmNormOffset = 0,
+          glmNormScore = 0,
+          glmNormStandard = TRUE,
+          glmNormT = TRUE,
+          glmNormTrials = 1,
+          glmNormValues = "",
+          glmNormWeight = 1,
+          glmPalette = "default",
+          glmPercentileCI = FALSE,
+          glmPercentileCILevel = 0.95,
+          glmPercentileCIMethod = "delta",
+          glmPercentileCISeed = 42,
+          glmPercentileCISimulations = 199,
+          glmPercentileLevels = "5;10;25;50;75;90;95",
+          glmPercentilePlot = FALSE,
+          glmPercentileTrials = 1,
+          glmPercentileWeight = 1,
+          glmPlotCI = TRUE,
+          glmPlotCILevel = 0.95,
+          glmPlotFacet = list(types = "unknown", value = ""),
+          glmPlotGroup = list(types = "unknown", value = ""),
+          glmPlotJitterX = 0.1,
+          glmPlotJitterY = 0,
+          glmPlotLegend = "right",
+          glmPlotLine = list(types = "unknown", value = ""),
+          glmPlotMode = "marginal",
+          glmPlotObservations = FALSE,
+          glmPlotTheme = "jasp",
+          glmPlotViolins = FALSE,
+          glmPlotX = list(types = "unknown", value = ""),
+          glmPlotXLimits = FALSE,
+          glmPlotXMax = 1,
+          glmPlotXMin = 0,
+          glmPlotY = "response",
+          glmPlotYLimits = FALSE,
+          glmPlotYMax = 1,
+          glmPlotYMin = 0,
+          glmPointAlpha = 0.35,
+          glmPointSize = 1.5,
+          glmQQEnvelope = FALSE,
+          glmQQEnvelopeB = 199,
+          glmQQEnvelopeLevel = 0.95,
+          glmQQEnvelopeResidual = "quantile",
+          glmQQEnvelopeSeed = 42,
+          glmQQEnvelopeType = "pointwise",
+          glmResidualOrder = FALSE,
+          glmSaveCentiles = FALSE,
+          glmSaveMid = TRUE,
+          glmSaveStandard = FALSE,
+          glmSaveT = FALSE,
+          glmSaveZ = TRUE,
+          glmScaleLocation = FALSE,
+          glmThemeAxisAngle = 0,
+          glmThemeAxisLines = TRUE,
+          glmThemeBackground = "white",
+          glmThemeBase = "classic",
+          glmThemeBoldLabels = FALSE,
+          glmThemeBorder = FALSE,
+          glmThemeFont = "sans",
+          glmThemeMajorGrid = FALSE,
+          glmThemeMinorGrid = FALSE,
+          glmThemePanel = "white",
+          glmThemeSize = 12,
+          glmTitle = "",
+          glmUseVariableDispersion = TRUE,
+          glmVariableDispersion = FALSE,
+          glmViolinAlpha = 0.2,
+          glmViolinWidth = 0.9,
+          glmXLabel = "",
+          glmYLabel = "",
           interceptTerm = TRUE,
           leverage = FALSE,
           link = "logit",
@@ -175,6 +358,7 @@ GeneralizedLinearModel <- function(
           pearsonResidualQqPlot = FALSE,
           pearsonResidualVsFittedPlot = FALSE,
           pearsonResidualVsPredictorPlot = FALSE,
+          percentileTable = FALSE,
           plotHeight = 320,
           plotWidth = 480,
           predictionsSavedToData = FALSE,
@@ -201,9 +385,15 @@ GeneralizedLinearModel <- function(
           tolerance = FALSE,
           vif = FALSE,
           weights = list(types = list(), value = ""),
-          workingResponseVsLinearPredictorPlot = FALSE) {
+          workingResponseVsLinearPredictorPlot = FALSE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to GeneralizedLinearModel must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("GeneralizedLinearModel has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 
@@ -218,7 +408,7 @@ GeneralizedLinearModel <- function(
       }
       options$formula <- jaspBase::jaspFormula(formula, data)
    }
-   optionsWithFormula <- c("isNuisance", "contrasts", "covariates", "dependent", "factors", "family", "marginalMeansPAdjustment", "marginalMeansVars", "modelTerms", "offset", "otherGlmModel", "weights")
+   optionsWithFormula <- c("isNuisance", "contrasts", "covariates", "dependent", "factors", "family", "formulaExportFormat", "formulaExportModel", "glmAMEMeasure", "glmAMETarget", "glmAMEVar", "glmCVGroup", "glmCVModel", "glmCluster", "glmCovariance", "glmCustomPlotCode", "glmDiagnosticsPage", "glmDispersionPredictors", "glmEffectsScale", "glmEmmSlopeVar", "glmEmmWeights", "glmIndividualCIMethod", "glmPalette", "glmPercentileCIMethod", "glmPlotFacet", "glmPlotGroup", "glmPlotLegend", "glmPlotLine", "glmPlotMode", "glmPlotTheme", "glmPlotX", "glmPlotY", "glmQQEnvelopeResidual", "glmQQEnvelopeType", "glmThemeBase", "marginalMeansPAdjustment", "marginalMeansVars", "modelTerms", "offset", "otherGlmModel", "weights")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

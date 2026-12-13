@@ -181,33 +181,35 @@ Upgrades
 		fromVersion:		"0.96.5"
 		toVersion:			"0.96.6"
 
-		ChangeRename
-		{
-			condition: function(options) { return options["priorRegressionCoefficients"] === "gPrior"; }
-			from: "gPriorAlpha"
-			to: "gPriorG"
-		}
+		// A payload can contain both legacy and current options. Preserve the
+		// current value and only migrate a genuinely legacy parameter.
 		ChangeSetValue
 		{
-			condition: function(options) { return options["priorRegressionCoefficients"] === "gPrior"; }
+			condition: function(options) { return options["priorRegressionCoefficients"] === "gPrior" && options["gPriorAlpha"] !== undefined && options["gPriorG"] === undefined && options["gPriorType"] === undefined; }
 			name: "gPriorType"
 			jsonValue: "userDefined"
 		}
 		ChangeRename
 		{
-			condition: function(options) { return options["priorRegressionCoefficients"] === "hyperG"; }
+			condition: function(options) { return options["priorRegressionCoefficients"] === "gPrior" && options["gPriorAlpha"] !== undefined && options["gPriorG"] === undefined; }
+			from: "gPriorAlpha"
+			to: "gPriorG"
+		}
+		ChangeRename
+		{
+			condition: function(options) { return options["priorRegressionCoefficients"] === "hyperG" && options["gPriorAlpha"] !== undefined && options["hyperGAlpha"] === undefined; }
 			from: "gPriorAlpha"
 			to: "hyperGAlpha"
 		}
 		ChangeRename
 		{
-			condition: function(options) { return options["priorRegressionCoefficients"] === "hyperGLaplace"; }
+			condition: function(options) { return options["priorRegressionCoefficients"] === "hyperGLaplace" && options["gPriorAlpha"] !== undefined && options["hyperGLaplaceAlpha"] === undefined; }
 			from: "gPriorAlpha"
 			to: "hyperGLaplaceAlpha"
 		}
 		ChangeRename
 		{
-			condition: function(options) { return options["priorRegressionCoefficients"] === "hyperGN"; }
+			condition: function(options) { return options["priorRegressionCoefficients"] === "hyperGN" && options["gPriorAlpha"] !== undefined && options["hyperGNAlpha"] === undefined; }
 			from: "gPriorAlpha"
 			to: "hyperGNAlpha"
 		}

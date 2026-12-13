@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# Portable developer commands. Run on the host, not inside a Flatpak sandbox.
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$root"
+if [[ ! -f DESCRIPTION || ! -f inst/Description.qml ]]; then
+    echo 'Run this script from a checkout of the JASP module.' >&2; exit 1
+fi
+if [[ -f /.flatpak-info ]]; then
+    echo 'Use a host terminal for dev/jasp; see dev/README.md for Flatpak R.' >&2; exit 1
+fi
+# Avoid loading the user's site or personal Makevars for reproducible builds.
+export R_MAKEVARS_USER="${JASP_MAKEVARS_USER:-$root/dev/Makevars}"
+if [[ $(uname -s) == Linux ]]; then export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}"; fi
+r() { "${JASP_RSCRIPT:-Rscript}" --vanilla dev/run.R "$@"; }
+# Keep tests reproducible and prevent BLAS/OpenMP oversubscription. These
+# settings are scoped to test subprocesses, not the user's general R session.
+t() {
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 TESTTHAT_PARALLEL=false \
+    CI=true r "$@"
+}
+case "${1:-help}" in
+  restore) r restore ;;
+  setup) r restore; r setup ;;
+  prepare-lock) r prepare-lock ;;
+  r) JASP_DEV_ROOT="$root" R_PROFILE_USER="$root/dev/profile.R" "${JASP_R:-R}" --no-save ;;
+  jobs) "${JASP_RSCRIPT:-Rscript}" --vanilla -e 'source("dev/resources.R"); cat(jasp_jobs(), "\n")' ;;
+  quick) r check; git diff --check; python3 tools/audit_module.py; t numeric ;;
+  verify) "$root/dev/jasp" setup; "$root/dev/jasp" test ;;
+  check) r check; git diff --check ;;
+  audit) python3 tools/audit_module.py ;;
+  glm) t glm ;;
+  compatibility-report) "${JASP_RSCRIPT:-Rscript}" --vanilla dev/compatibility-report.R ;;
+  compatibility-trial) bash dev/compatibility-trial.sh ;;
+  compatibility-port) shift; bash dev/compatibility-port.sh "$@" ;;
+  test-numeric) t numeric ;;
+  test-integration) t integration ;;
+  baseline)
+    [[ $# == 2 ]] || { echo 'Usage: dev/jasp baseline /path/to/upstream-checkout' >&2; exit 1; }
+    t baseline "$2" ;;
+  test)
+    status=0
+    t numeric || status=1
+    t integration || status=1
+    exit "$status" ;;
+  record-wrappers)
+    [[ $# == 2 ]] || { echo 'Usage: bash dev/jasp record-wrappers /path/to/jasp-actions' >&2; exit 1; }
+    [[ -f "$2/update-wrappers/updateWrappers.R" ]] || { echo 'Missing official generator' >&2; exit 1; }
+    git -C "$2" diff --quiet HEAD -- update-wrappers/updateWrappers.R || { echo 'Generator has local edits' >&2; exit 1; }
+    git -C "$2" rev-parse HEAD > dev/jasp-actions.ref ;;
+  wrappers)
+    [[ -f dev/jasp-actions.ref ]] || { echo 'Record the official generator commit first.' >&2; exit 1; }
+    ref=$(cat dev/jasp-actions.ref)
+    [[ $ref =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected a full Git SHA' >&2; exit 1; }
+    cache=dev/cache/jasp-actions
+    mkdir -p "$cache"
+    if [[ ! -d "$cache/.git" ]]; then git init -q "$cache"; fi
+    if ! git -C "$cache" cat-file -e "$ref^{commit}" 2>/dev/null; then
+      git -C "$cache" fetch --depth 1 https://github.com/jasp-stats/jasp-actions.git "$ref"
+    fi
+    git -C "$cache" checkout --detach "$ref"
+    git -C "$cache" diff --quiet HEAD -- update-wrappers/updateWrappers.R || { echo 'Cached generator has local edits' >&2; exit 1; }
+    "${JASP_RSCRIPT:-Rscript}" --vanilla -e 'source("renv/activate.R"); Sys.setenv(R_LIBS_USER=paste(.libPaths(),collapse=.Platform$path.sep)); source("dev/cache/jasp-actions/update-wrappers/updateWrappers.R")' "$root" ;;
+  flatpak-port) shift; bash dev/flatpak-port.sh "$@" ;;
+  flatpak-r) flatpak run --branch="${JASP_FLATPAK_BRANCH:-beta}" --devel org.jaspstats.JASP ;;
+  flatpak-info) flatpak info "org.jaspstats.JASP//${JASP_FLATPAK_BRANCH:-beta}" ;;
+  flatpak-install)
+    lib="${2:-$root/dev/flatpak-local-library}"
+    [[ -d "$lib" ]] || { echo 'Restore a Flatpak library first, or pass an existing Flatpak library path.' >&2; exit 1; }
+    lib="$(cd "$lib" && pwd -P)"
+    flatpak run --branch="${JASP_FLATPAK_BRANCH:-beta}" --devel \
+      --env=JASP_MODULE_ROOT="$root" --env=JASP_FLATPAK_LIB="$lib" \
+      --env=JASP_JOBS="${JASP_JOBS:-}" org.jaspstats.JASP <<'RSCRIPT'
+status <- tryCatch({
+  setwd(Sys.getenv("JASP_MODULE_ROOT"))
+  source("dev/flatpak.R")
+  flatpak_install(Sys.getenv("JASP_FLATPAK_LIB"))
+  0L
+}, error = function(e) { message(conditionMessage(e)); 1L })
+q(save = "no", status = status)
+RSCRIPT
+    ;;
+  *) cat <<'HELP'
+Usage: bash dev/jasp <command>
+  setup             Restore native R lockfile and initialise jaspTools
+  restore           Restore native R lockfile only
+  prepare-lock      Maintainers only: install development tools and write candidate lock
+  r                 Open project R session
+  jobs              Show the automatic compilation worker budget
+  glm               Run GLM integration tests; fail on test failures
+  compatibility-report  Record versions and test sources for review
+  compatibility-trial   Try an independent official upstream environment
+  compatibility-port MODE  Reuse or recreate the pinned Regression Plus port
+  quick             Syntax, audit and numerical tests (daily development)
+  verify            Restore/setup and run both test suites (validation gate)
+  baseline PATH     Run official tests in a separate upstream checkout
+  flatpak-port [MODE]  Prepare, install, test, all (default), or launch the validated beta port
+  flatpak-install [LIB]  Install the module in an existing Flatpak-specific library
+  check             Parse R files and check git diff
+  audit             Run static module audit
+  test-numeric      Run independent statistical tests
+  test-integration  Run existing official JASP tests
+  test              Run both suites (non-zero exit if either fails)
+  record-wrappers   Record the commit of a local jasp-actions checkout
+  wrappers          Regenerate wrappers using the recorded official generator
+  flatpak-r         Open JASP's separate R development runtime (Linux)
+  flatpak-info      Show installed Flatpak version and runtime
+HELP
+  ;;
+esac

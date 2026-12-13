@@ -1,0 +1,7 @@
+
+/cache/
+/flatpak-local-library/
+# Local development libraries
+/native-local-library/
+/renv.candidate.lock
+/wrapper-local-library/

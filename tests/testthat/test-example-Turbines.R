@@ -48,16 +48,42 @@ test_that("GeneralizedLinearModel results match", {
      "jaspColumn1", 2.06501535779309e-18, 0.000114150499713778, 8.75368249383753
     ))
 
+  # The CSV fixture contains the same 11 grouped-binomial observations as
+  # Turbines.jasp. Compute independent references using base R, not the module.
+  turbineData <- read.csv(testthat::test_path("turbines.csv"))
+  turbineFit <- stats::glm(DV ~ Hours, data = turbineData,
+                           weights = Turbines, family = stats::binomial())
+  turbineNull <- stats::glm(DV ~ 1, data = turbineData,
+                            weights = Turbines, family = stats::binomial())
+  expectedCounts <- c(turbineData$Turbines * stats::fitted(turbineFit),
+                      turbineData$Turbines * (1 - stats::fitted(turbineFit)))
+
   table <- results[["results"]][["modelFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(9, 10.3314656594169, "Deviance", 0.324323585924635, 9, 9.25083866566519,
-     "Pearson", 0.414449329827485))
+  expect_length(table, 2L)
+  expect_equal(table[[1]][["gofType"]], "Deviance")
+  expect_equal(table[[2]][["gofType"]], "Pearson")
+  expect_equal(table[[1]][["gof"]], stats::deviance(turbineFit))
+  expect_equal(table[[2]][["gof"]], sum(stats::residuals(turbineFit, type = "pearson")^2))
+  # The conservative display rule suppresses both asymptotic p-values for
+  # sparse grouped counts; it does not suppress either test statistic.
+  expect_true(any(expectedCounts < 5))
+  for (row in table) {
+    expect_equal(row$dof, stats::df.residual(turbineFit))
+    expect_true(length(row$pval) == 1L && (is.na(row$pval) || identical(row$pval, "")))
+  }
 
   table <- results[["results"]][["modelSummary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
+  original <- lapply(table, function(row) {
+    row$explainedDev <- NULL
+    row
+  })
+  jaspTools::expect_equal_tables(original,
     list(150.14676873699, 150.544664009789, "", "", 112.670049156685, 10, "H<unicode>",
      "", 49.8081852397221, 50.6039757853188, 102.338583497268, 1, 10.3314656594169,
      9, "H<unicode>", 4.67987874608065e-24))
+  expect_length(table, 2L)
+  expect_equal(table[[2]][["explainedDev"]],
+               1 - stats::deviance(turbineFit) / stats::deviance(turbineNull))
 
 })
 

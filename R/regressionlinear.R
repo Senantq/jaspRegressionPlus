@@ -1859,7 +1859,7 @@ RegressionLinearInternal <- function(jaspResults, dataset = NULL, options) {
       data = data.frame(res),
       mapping = ggplot2::aes(x = res, y = ..density..),
       binwidth = (h$breaks[2] - h$breaks[1]),
-      fill = "grey", col = "black", size = .3,
+      fill = "grey", col = "black",
       center = ((h$breaks[2] - h$breaks[1])/2)
     ) +
     ggplot2::geom_line(data = data.frame(x = density$x, y = density$y), mapping = ggplot2::aes(x = x, y = y), lwd = .7, col = "black") +

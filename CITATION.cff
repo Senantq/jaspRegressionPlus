@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Regression Plus for JASP"
+type: software
+authors:
+  - family-names: "Sénant"
+    given-names: "Quentin"
+    affiliation: "Laboratoire de Psychologie et NeuroCognition (LPNC), UMR 5105"
+version: "0.96.5"
+abstract: "An open-source extension of JASP for advanced regression, generalised linear models, regression-based normative assessment and distribution-specific model diagnostics."
+keywords:
+  - "JASP"
+  - "statistics"
+  - "regression"
+  - "GLM"
+  - "psychometrics"
+  - "neuropsychology"
+  - "normative assessment"

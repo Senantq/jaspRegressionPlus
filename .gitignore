@@ -64,3 +64,8 @@ Rproj.user
 .Rproj.user
 
 _processedLockFile.lock
+
+# Local test diagnostics (keep reference snapshots tracked)
+/compatibility-test-*.log
+/tests/testthat/_snaps/**/*.new.svg
+/tests/testthat/_snaps/**/*.new.rds

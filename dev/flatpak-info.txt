@@ -1,0 +1,20 @@
+
+JASP - Classical and Bayesian Statistics
+
+          ID: org.jaspstats.JASP
+         Ref: app/org.jaspstats.JASP/x86_64/beta
+        Arch: x86_64
+      Branch: beta
+     Version: 0.98.0
+     License: AGPL-3.0+
+      Origin: flathub-beta
+  Collection: org.flathub.Beta
+Installation: system
+   Installed: 3.2 GB
+     Runtime: org.kde.Platform/x86_64/6.10
+         Sdk: org.kde.Sdk/x86_64/6.10
+
+      Commit: 7ff589e8bc39347958c8ff0b650aa29b338bdb3ad0b70ab16033041546e598c6
+      Parent: 35815d1278397ff1fbe2cd9cf380dd492efb8c3752b45e70deb9fe08e5a14321
+     Subject: _x (#191) (fc1d23540e44)
+        Date: 2026-07-01 13:52:32 +0000

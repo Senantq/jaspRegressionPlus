@@ -4,3 +4,8 @@
 ^\.Rproj\.user$
 ^tests/upgrades$
 ^examples$
+^dev$
+^tools$
+^compatibility-test-.*[.]log$
+^tests/vdiffr[.]Rout[.]fail$
+^tests/testthat/_snaps/.*[.]new[.](svg|rds)$

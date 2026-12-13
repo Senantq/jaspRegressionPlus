@@ -895,3 +895,1366 @@ Failed doppelganger: posterior-coefficients-with-95-credible-interval (/home/kyl
   <text x='4.98' y='269.04' style='font-size: 20.00px; font-family: sans;' textL
   ength='9.28px' lengthAdjust='spacingAndGlyphs'>β</text>                       
 
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-1 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-1.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn1</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='45.18px' lengthAdjust
+: ='spacingAndGlyphs'>sales</text>                                              
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-2 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-2.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn2</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='63.46px' lengthAdjust
+: ='spacingAndGlyphs'>adverts</text>                                            
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-3 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-3.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn3</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='57.00px' lengthAdjust
+: ='spacingAndGlyphs'>airplay</text>                                            
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-4 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-4.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn4</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='53.77px' lengthAdjust
+: ='spacingAndGlyphs'>attract</text>                                            
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-5 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-5.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn1</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='45.18px' lengthAdjust='spacingAndGlyphs'>sales</
+: text>                                                                         
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-10 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-10.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn2</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='63.46px' lengthAdjust='spacingAndGlyphs'>adverts
+: </text>                                                                       
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-15 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-15.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn3</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='57.00px' lengthAdjust='spacingAndGlyphs'>airplay
+: </text>                                                                       
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-3-figure-1-correlation-plot-subplot-20 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Album Sales/analysis-3-figure-1-correlation-plot-subplot-20.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn4</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='53.77px' lengthAdjust='spacingAndGlyphs'>attract
+: </text>                                                                       
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-posterior-coefficients-with-95-credible-interval (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Auction/analysis-2-figure-1-posterior-coefficients-with-95-credible-interval.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 59,6 / 59,6 @@                                                               
+  <polyline points='245.86,515.60 245.86,507.09 ' style='stroke-width: 0.64; str
+  oke-linecap: butt;' />                                                        
+  <polyline points='542.20,515.60 542.20,507.09 ' style='stroke-width: 0.64; str
+  oke-linecap: butt;' />                                                        
+< <text x='245.86' y='534.27' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='99.24px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn1</text>                                                                   
+> <text x='245.86' y='534.27' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='30.25px' lengthAdjust='spacingAndGlyphs'>Age</te
+: xt>                                                                           
+< <text x='542.20' y='534.27' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='99.24px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn2</text>                                                                   
+> <text x='542.20' y='534.27' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='57.65px' lengthAdjust='spacingAndGlyphs'>Bidders
+: </text>                                                                       
+  <text x='4.98' y='269.04' style='font-size: 20.00px; font-family: sans;' textL
+  ength='9.28px' lengthAdjust='spacingAndGlyphs'>β</text>                       
+  <text x='394.03' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='496.10px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-2_figure-1_posterior-coefficients-with-95-credible-interval</text>          
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-1 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-1.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn1</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='32.28px' lengthAdjust
+: ='spacingAndGlyphs'>gpa</text>                                                
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-2 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-2.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn2</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='36.57px' lengthAdjust
+: ='spacingAndGlyphs'>hsm</text>                                                
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-3 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-3.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn3</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='30.12px' lengthAdjust
+: ='spacingAndGlyphs'>hss</text>                                                
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-4 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-4.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn4</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='31.20px' lengthAdjust
+: ='spacingAndGlyphs'>hse</text>                                                
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-5 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-5.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn5</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='41.94px' lengthAdjust
+: ='spacingAndGlyphs'>satm</text>                                               
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-6 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-6.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn6</text>                                       
+> <text transform='translate(366.66,296.65) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='35.50px' lengthAdjust
+: ='spacingAndGlyphs'>satv</text>                                               
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-7 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-7.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn1</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='32.28px' lengthAdjust='spacingAndGlyphs'>gpa</te
+: xt>                                                                           
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-14 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-14.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn2</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='36.57px' lengthAdjust='spacingAndGlyphs'>hsm</te
+: xt>                                                                           
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-21 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-21.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn3</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='30.12px' lengthAdjust='spacingAndGlyphs'>hss</te
+: xt>                                                                           
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-28 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-28.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn4</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='31.20px' lengthAdjust='spacingAndGlyphs'>hse</te
+: xt>                                                                           
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-35 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-35.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn5</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='41.94px' lengthAdjust='spacingAndGlyphs'>satm</t
+: ext>                                                                          
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-2-figure-1-correlation-plot-subplot-42 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-College Success/analysis-2-figure-1-correlation-plot-subplot-42.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn6</text>                                                                  
+> <text x='360.00' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='35.50px' lengthAdjust='spacingAndGlyphs'>satv</t
+: ext>                                                                          
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-optimization-plot-subplot-1 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-doe_realDataExample3/analysis-1-figure-1-optimization-plot-subplot-1.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 61,5 / 61,5 @@                                                               
+  <text x='570.63' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='28.37px' lengthAdjust='spacingAndGlyphs'>120</te
+  xt>                                                                           
+  <text x='690.13' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='28.37px' lengthAdjust='spacingAndGlyphs'>140</te
+  xt>                                                                           
+< <text x='391.39' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='89.31px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn1</text>                                                                   
+> <text x='391.39' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='44.25px' lengthAdjust='spacingAndGlyphs'>Speed</
+: text>                                                                         
+  <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+  le='font-size: 15.30px; font-family: sans;' textLength='74.83px' lengthAdjust=
+  'spacingAndGlyphs'>Desirability</text>                                        
+  <text x='391.39' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='352.49px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-1_figure-1_optimization-plot-subplot-1</text>                               
+
+
+Failed doppelganger: analysis-1-figure-1-optimization-plot-subplot-2 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-doe_realDataExample3/analysis-1-figure-1-optimization-plot-subplot-2.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 63,6 / 63,6 @@                                                               
+  <text x='572.99' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='28.37px' lengthAdjust='spacingAndGlyphs'>120</te
+  xt>                                                                           
+  <text x='690.60' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='28.37px' lengthAdjust='spacingAndGlyphs'>140</te
+  xt>                                                                           
+< <text x='396.59' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='89.31px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn1</text>                                                                   
+> <text x='396.59' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='44.25px' lengthAdjust='spacingAndGlyphs'>Speed</
+: text>                                                                         
+< <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 15.30px; font-family: sans;' textLength='89.31px' lengthAdjust=
+: 'spacingAndGlyphs'>jaspColumn3</text>                                         
+> <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 15.30px; font-family: sans;' textLength='67.20px' lengthAdjust=
+: 'spacingAndGlyphs'>Syruploss</text>                                           
+  <text x='396.59' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='352.49px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-1_figure-1_optimization-plot-subplot-2</text>                               
+  </g>                                                                          
+
+
+Failed doppelganger: analysis-1-figure-1-optimization-plot-subplot-3 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-doe_realDataExample3/analysis-1-figure-1-optimization-plot-subplot-3.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 57,5 / 57,5 @@                                                               
+  <text x='532.90' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>15</tex
+  t>                                                                            
+  <text x='690.13' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>20</tex
+  t>                                                                            
+< <text x='391.39' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='89.31px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn2</text>                                                                   
+> <text x='391.39' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='61.24px' lengthAdjust='spacingAndGlyphs'>Pressur
+: e</text>                                                                      
+  <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+  le='font-size: 15.30px; font-family: sans;' textLength='74.83px' lengthAdjust=
+  'spacingAndGlyphs'>Desirability</text>                                        
+  <text x='391.39' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='352.49px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-1_figure-1_optimization-plot-subplot-3</text>                               
+
+
+Failed doppelganger: analysis-1-figure-1-optimization-plot-subplot-4 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-doe_realDataExample3/analysis-1-figure-1-optimization-plot-subplot-4.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 53,6 / 53,6 @@                                                               
+  <text x='536.94' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>15</tex
+  t>                                                                            
+  <text x='690.77' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>20</tex
+  t>                                                                            
+< <text x='398.48' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='89.31px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn2</text>                                                                   
+> <text x='398.48' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='61.24px' lengthAdjust='spacingAndGlyphs'>Pressur
+: e</text>                                                                      
+< <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 15.30px; font-family: sans;' textLength='89.31px' lengthAdjust=
+: 'spacingAndGlyphs'>jaspColumn3</text>                                         
+> <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 15.30px; font-family: sans;' textLength='67.20px' lengthAdjust=
+: 'spacingAndGlyphs'>Syruploss</text>                                           
+  <text x='398.48' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='352.49px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-1_figure-1_optimization-plot-subplot-4</text>                               
+  </g>                                                                          
+
+
+Failed doppelganger: analysis-1-figure-1-optimization-plot-subplot-5 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-doe_realDataExample3/analysis-1-figure-1-optimization-plot-subplot-5.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 56,5 / 56,5 @@                                                               
+  <text x='391.39' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='9.46px' lengthAdjust='spacingAndGlyphs'>2</text>
+  <text x='596.77' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='9.46px' lengthAdjust='spacingAndGlyphs'>3</text>
+< <text x='391.39' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='89.31px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn4</text>                                                                   
+> <text x='391.39' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='46.78px' lengthAdjust='spacingAndGlyphs'>Nozzle<
+: /text>                                                                        
+  <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+  le='font-size: 15.30px; font-family: sans;' textLength='74.83px' lengthAdjust=
+  'spacingAndGlyphs'>Desirability</text>                                        
+  <text x='391.39' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='352.49px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-1_figure-1_optimization-plot-subplot-5</text>                               
+
+
+Failed doppelganger: analysis-1-figure-1-optimization-plot-subplot-6 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-doe_realDataExample3/analysis-1-figure-1-optimization-plot-subplot-6.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 56,6 / 56,6 @@                                                               
+  <text x='393.76' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='9.46px' lengthAdjust='spacingAndGlyphs'>2</text>
+  <text x='597.66' y='548.80' text-anchor='middle' style='font-size: 17.00px; fo
+  nt-family: sans;' textLength='9.46px' lengthAdjust='spacingAndGlyphs'>3</text>
+< <text x='393.76' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='89.31px' lengthAdjust='spacingAndGlyphs'>jaspCol
+: umn4</text>                                                                   
+> <text x='393.76' y='572.82' text-anchor='middle' style='font-size: 15.30px; fo
+: nt-family: sans;' textLength='46.78px' lengthAdjust='spacingAndGlyphs'>Nozzle<
+: /text>                                                                        
+< <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 15.30px; font-family: sans;' textLength='89.31px' lengthAdjust=
+: 'spacingAndGlyphs'>jaspColumn3</text>                                         
+> <text transform='translate(10.53,271.17) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 15.30px; font-family: sans;' textLength='67.20px' lengthAdjust=
+: 'spacingAndGlyphs'>Syruploss</text>                                           
+  <text x='393.76' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+  t-family: sans;' textLength='352.49px' lengthAdjust='spacingAndGlyphs'>analysi
+  s-1_figure-1_optimization-plot-subplot-6</text>                               
+  </g>                                                                          
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-1 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-1.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn1</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='77.42px' lengthAdjust
+: ='spacingAndGlyphs'>M AROU</text>                                             
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-2 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-2.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn2</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='58.08px' lengthAdjust
+: ='spacingAndGlyphs'>M VAL</text>                                              
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-3 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-3.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn3</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='66.66px' lengthAdjust
+: ='spacingAndGlyphs'>M DOM</text>                                              
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-4 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-4.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn4</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='63.43px' lengthAdjust
+: ='spacingAndGlyphs'>M CNC</text>                                              
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-5 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-5.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn5</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='70.96px' lengthAdjust
+: ='spacingAndGlyphs'>M IMAG</text>                                             
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-6 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-6.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn6</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='62.35px' lengthAdjust
+: ='spacingAndGlyphs'>M FAM</text>                                              
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-7 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-7.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn7</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='62.37px' lengthAdjust
+: ='spacingAndGlyphs'>M AOA</text>                                              
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-8 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-8.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn8</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='64.51px' lengthAdjust
+: ='spacingAndGlyphs'>M SIZE</text>                                             
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-9 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-9.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='112.94px' lengthAdjus
+: t='spacingAndGlyphs'>jaspColumn9</text>                                       
+> <text transform='translate(366.66,220.47) rotate(-90)' text-anchor='middle' st
+: yle='font-size: 19.35px; font-family: sans;' textLength='77.42px' lengthAdjust
+: ='spacingAndGlyphs'>M GEND</text>                                             
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-10 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-10.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn1</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='77.42px' lengthAdjust='spacingAndGlyphs'>M AROU<
+: /text>                                                                        
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-20 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-20.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn2</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='58.08px' lengthAdjust='spacingAndGlyphs'>M VAL</
+: text>                                                                         
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-30 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-30.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn3</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='66.66px' lengthAdjust='spacingAndGlyphs'>M DOM</
+: text>                                                                         
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-40 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-40.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn4</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='63.43px' lengthAdjust='spacingAndGlyphs'>M CNC</
+: text>                                                                         
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-50 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-50.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn5</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='70.96px' lengthAdjust='spacingAndGlyphs'>M IMAG<
+: /text>                                                                        
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-60 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-60.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn6</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='62.35px' lengthAdjust='spacingAndGlyphs'>M FAM</
+: text>                                                                         
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-70 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-70.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn7</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='62.37px' lengthAdjust='spacingAndGlyphs'>M AOA</
+: text>                                                                         
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-80 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-80.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn8</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='64.51px' lengthAdjust='spacingAndGlyphs'>M SIZE<
+: /text>                                                                        
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-90 (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/example-Glasgow Norms/analysis-1-figure-1-bayesian-correlation-matrix-plot-subplot-90.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 27,5 / 27,5 @@                                                               
+  </defs>                                                                       
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MTcuMzB8NTc2LjAw)'>                      
+< <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='112.94px' lengthAdjust='spacingAndGlyphs'>jaspCo
+: lumn9</text>                                                                  
+> <text x='392.73' y='303.31' text-anchor='middle' style='font-size: 19.35px; fo
+: nt-family: sans;' textLength='77.42px' lengthAdjust='spacingAndGlyphs'>M GEND<
+: /text>                                                                        
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+
+
+Failed doppelganger: descriptives-separate-lines (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/regressionlinear/descriptives-separate-lines.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 22,31 / 22,31 @@                                                             
+  </g>                                                                          
+  <defs>                                                                        
+<   <clipPath id='cpNzQuOTR8NTgzLjkzfDIwLjcxfDUxMC4xNA=='>                      
+>   <clipPath id='cpNzQuOTR8NTY2LjkyfDIwLjcxfDUxMC4xNA=='>                      
+<     <rect x='74.94' y='20.71' width='508.98' height='489.43' />               
+>     <rect x='74.94' y='20.71' width='491.97' height='489.43' />               
+    </clipPath>                                                                 
+  </defs>                                                                       
+< <g clip-path='url(#cpNzQuOTR8NTgzLjkzfDIwLjcxfDUxMC4xNA==)'>                  
+> <g clip-path='url(#cpNzQuOTR8NTY2LjkyfDIwLjcxfDUxMC4xNA==)'>                  
+< <rect x='74.94' y='20.71' width='508.98' height='489.43' style='stroke-width: 
+: 10.67; stroke: none;' />                                                      
+> <rect x='74.94' y='20.71' width='491.97' height='489.43' style='stroke-width: 
+: 10.67; stroke: none;' />                                                      
+< <polyline points='190.62,285.62 213.76,285.62 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='186.76,285.62 209.12,285.62 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='202.19,285.62 202.19,460.30 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='197.94,285.62 197.94,460.30 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='190.62,460.30 213.76,460.30 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='186.76,460.30 209.12,460.30 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='213.76,261.20 236.89,261.20 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='209.12,261.20 231.48,261.20 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='225.33,261.20 225.33,418.97 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='220.30,261.20 220.30,418.97 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='213.76,418.97 236.89,418.97 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='209.12,418.97 231.48,418.97 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='421.98,89.44 445.11,89.44 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='410.38,89.44 432.74,89.44 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='433.54,89.44 433.54,383.16 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+> <polyline points='421.56,89.44 421.56,383.16 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+< <polyline points='421.98,383.16 445.11,383.16 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='410.38,383.16 432.74,383.16 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='445.11,196.55 468.25,196.55 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='432.74,196.55 455.11,196.55 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='456.68,196.55 456.68,342.87 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='443.92,196.55 443.92,342.87 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='445.11,342.87 468.25,342.87 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='432.74,342.87 455.11,342.87 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='202.19,372.96 433.54,236.30 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='197.94,372.96 421.56,236.30 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='225.33,340.09 456.68,269.71 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='220.30,340.09 443.92,269.71 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+< <circle cx='202.19' cy='372.96' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+> <circle cx='197.94' cy='372.96' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+< <circle cx='225.33' cy='340.09' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+> <circle cx='220.30' cy='340.09' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+< <circle cx='433.54' cy='236.30' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+> <circle cx='421.56' cy='236.30' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+< <circle cx='456.68' cy='269.71' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+> <circle cx='443.92' cy='269.71' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+< <line x1='213.44' y1='510.14' x2='445.43' y2='510.14' style='stroke-width: 0.6
+: 4; stroke-linecap: butt;' />                                                  
+> <line x1='208.80' y1='510.14' x2='433.06' y2='510.14' style='stroke-width: 0.6
+: 4; stroke-linecap: butt;' />                                                  
+  <line x1='74.94' y1='488.21' x2='74.94' y2='42.64' style='stroke-width: 0.64; 
+  stroke-linecap: butt;' />                                                     
+< <rect x='74.94' y='20.71' width='508.98' height='489.43' style='stroke-width: 
+: 0.00; stroke: none;' />                                                       
+> <rect x='74.94' y='20.71' width='491.97' height='489.43' style='stroke-width: 
+: 0.00; stroke: none;' />                                                       
+  </g>                                                                          
+  <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+@@ 62,21 / 62,21 @@                                                             
+  <polyline points='66.44,154.19 74.94,154.19 ' style='stroke-width: 0.64; strok
+  e-linecap: butt;' />                                                          
+  <polyline points='66.44,42.95 74.94,42.95 ' style='stroke-width: 0.64; stroke-
+  linecap: butt;' />                                                            
+< <polyline points='74.94,510.14 583.93,510.14 ' style='stroke-width: 0.00; stro
+: ke: none; stroke-linecap: butt;' />                                           
+> <polyline points='74.94,510.14 566.92,510.14 ' style='stroke-width: 0.00; stro
+: ke: none; stroke-linecap: butt;' />                                           
+< <polyline points='213.76,518.64 213.76,510.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='209.12,518.64 209.12,510.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='445.11,518.64 445.11,510.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='432.74,518.64 432.74,510.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+< <text x='213.76' y='537.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='4.72px' lengthAdjust='spacingAndGlyphs'>f</text>
+> <text x='209.12' y='537.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='4.72px' lengthAdjust='spacingAndGlyphs'>f</text>
+< <text x='445.11' y='537.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='14.17px' lengthAdjust='spacingAndGlyphs'>m</text
+: >                                                                             
+> <text x='432.74' y='537.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='14.17px' lengthAdjust='spacingAndGlyphs'>m</text
+: >                                                                             
+< <text x='329.44' y='567.49' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='79.40px' lengthAdjust='spacingAndGlyphs'>facGend
+: er</text>                                                                     
+> <text x='320.93' y='567.49' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='79.40px' lengthAdjust='spacingAndGlyphs'>facGend
+: er</text>                                                                     
+  <text transform='translate(16.68,265.42) rotate(-90)' text-anchor='middle' sty
+  le='font-size: 17.00px; font-family: sans;' textLength='86.93px' lengthAdjust=
+  'spacingAndGlyphs'>contNormal</text>                                          
+< <rect x='594.88' y='20.71' width='125.12' height='74.87' style='stroke-width: 
+: 0.75; stroke: none;' />                                                       
+> <rect x='577.88' y='20.71' width='142.12' height='88.36' style='stroke-width: 
+: 0.75; stroke: none;' />                                                       
+< <rect x='594.88' y='20.71' width='125.12' height='74.87' style='stroke-width: 
+: 10.67; stroke: none;' />                                                      
+> <rect x='577.88' y='20.71' width='142.12' height='88.36' style='stroke-width: 
+: 10.67; stroke: none;' />                                                      
+< <text x='657.44' y='39.65' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='85.05px' lengthAdjust='spacingAndGlyphs'>facExper
+: im</text>                                                                     
+> <text x='648.94' y='39.65' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='85.05px' lengthAdjust='spacingAndGlyphs'>facExper
+: im</text>                                                                     
+< <rect x='600.36' y='46.90' width='11.34' height='21.60' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+> <rect x='583.36' y='46.90' width='28.35' height='28.35' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+< <circle cx='606.03' cy='57.70' r='4.62' style='stroke-width: 0.71; fill: #FFFF
+: FF;' />                                                                       
+> <circle cx='597.53' cy='61.07' r='4.62' style='stroke-width: 0.71; fill: #FFFF
+: FF;' />                                                                       
+< <rect x='600.36' y='68.50' width='11.34' height='21.60' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+> <rect x='583.36' y='75.24' width='28.35' height='28.35' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+< <circle cx='606.03' cy='79.30' r='4.62' style='stroke-width: 0.71; fill: #0000
+: 00;' />                                                                       
+> <circle cx='597.53' cy='89.42' r='4.62' style='stroke-width: 0.71; fill: #0000
+: 00;' />                                                                       
+< <text x='617.18' y='63.55' style='font-size: 17.00px; font-family: sans;' text
+: Length='51.03px' lengthAdjust='spacingAndGlyphs'>control</text>               
+> <text x='617.18' y='66.92' style='font-size: 17.00px; font-family: sans;' text
+: Length='51.03px' lengthAdjust='spacingAndGlyphs'>control</text>               
+< <text x='617.18' y='85.15' style='font-size: 17.00px; font-family: sans;' text
+: Length='97.34px' lengthAdjust='spacingAndGlyphs'>experimental</text>          
+> <text x='617.18' y='95.26' style='font-size: 17.00px; font-family: sans;' text
+: Length='97.34px' lengthAdjust='spacingAndGlyphs'>experimental</text>          
+< <text x='329.44' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='202.24px' lengthAdjust='spacingAndGlyphs'>descrip
+: tives-separate-lines</text>                                                   
+> <text x='320.93' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='202.24px' lengthAdjust='spacingAndGlyphs'>descrip
+: tives-separate-lines</text>                                                   
+  </g>                                                                          
+  </svg>                                                                        
+
+
+Failed doppelganger: descriptives-separate-lines-continuous (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/regressionlinear/descriptives-separate-lines-continuous.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 1,5 / 1,4 @@                                                                 
+  <?xml version='1.0' encoding='UTF-8' ?>                                       
+< <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xl
+: ink' width='504.00pt' height='360.00pt' viewBox='0 0 504.00 360.00'>          
+> <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xl
+: ink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00
+: pt' viewBox='0 0 720.00 576.00'>                                              
+< <g class='svglite'>                                                           
+  <defs>                                                                        
+    <style type='text/css'><![CDATA[                                            
+@@ 10,11 / 9,4 @@                                                               
+        stroke-linejoin: round;                                                 
+        stroke-miterlimit: 10.00;                                               
+<     }                                                                         
+<     .svglite text {                                                           
+<       white-space: pre;                                                       
+<     }                                                                         
+<     .svglite g.glyphgroup path {                                              
+<       fill: inherit;                                                          
+<       stroke: none;                                                           
+      }                                                                         
+    ]]></style>                                                                 
+@@ 22,83 / 14,83 @@                                                             
+  <rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>       
+  <defs>                                                                        
+<   <clipPath id='cpMC4wMHw1MDQuMDB8MC4wMHwzNjAuMDA='>                          
+>   <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>                          
+<     <rect x='0.00' y='0.00' width='504.00' height='360.00' />                 
+>     <rect x='0.00' y='0.00' width='720.00' height='576.00' />                 
+    </clipPath>                                                                 
+  </defs>                                                                       
+< <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwzNjAuMDA=)'>                      
+> <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+< <rect x='-0.000000000000064' y='0.00' width='504.00' height='360.00' style='st
+: roke-width: 10.67; stroke: none;' />                                          
+> <rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 10
+: .67; stroke: none;' />                                                        
+  </g>                                                                          
+  <defs>                                                                        
+<   <clipPath id='cpNzQuOTN8Mzg5LjUyfDAuMDB8Mjk0LjE0'>                          
+>   <clipPath id='cpNzQuOTR8NjAzLjc4fDIwLjcxfDUxMC4xNA=='>                      
+<     <rect x='74.93' y='0.00' width='314.59' height='294.14' />                
+>     <rect x='74.94' y='20.71' width='528.84' height='489.43' />               
+    </clipPath>                                                                 
+  </defs>                                                                       
+< <g clip-path='url(#cpNzQuOTN8Mzg5LjUyfDAuMDB8Mjk0LjE0)'>                      
+> <g clip-path='url(#cpNzQuOTR8NjAzLjc4fDIwLjcxfDUxMC4xNA==)'>                  
+< <rect x='74.93' y='0.00' width='314.59' height='294.14' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+> <rect x='74.94' y='20.71' width='528.84' height='489.43' style='stroke-width: 
+: 10.67; stroke: none;' />                                                      
+< <polyline points='146.43,82.03 155.96,82.03 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='195.13,157.20 211.16,157.20 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='151.19,82.03 151.19,212.55 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+> <polyline points='203.15,157.20 203.15,374.38 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='146.43,212.55 155.96,212.55 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='195.13,374.38 211.16,374.38 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='155.96,162.99 165.49,162.99 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='211.16,291.92 227.19,291.92 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='160.73,162.99 160.73,227.62 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='219.17,291.92 219.17,399.45 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='155.96,227.62 165.49,227.62 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='211.16,399.45 227.19,399.45 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='165.49,59.28 175.03,59.28 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='227.19,119.34 243.21,119.34 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='170.26,59.28 170.26,161.51 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+> <polyline points='235.20,119.34 235.20,289.45 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='165.49,161.51 175.03,161.51 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='227.19,289.45 243.21,289.45 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='289.42,40.65 298.96,40.65 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='435.51,88.35 451.54,88.35 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='294.19,40.65 294.19,150.54 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+> <polyline points='443.53,88.35 443.53,271.20 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+< <polyline points='289.42,150.54 298.96,150.54 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='435.51,271.20 451.54,271.20 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='298.96,27.04 308.49,27.04 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='451.54,65.70 467.57,65.70 ' style='stroke-width: 1.07; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='303.72,27.04 303.72,192.52 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+> <polyline points='459.55,65.70 459.55,341.06 ' style='stroke-width: 1.07; stro
+: ke-linecap: butt;' />                                                         
+< <polyline points='298.96,192.52 308.49,192.52 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='451.54,341.06 467.57,341.06 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='308.49,107.37 318.02,107.37 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='467.57,199.37 483.59,199.37 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='313.26,107.37 313.26,194.59 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='475.58,199.37 475.58,344.49 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='308.49,194.59 318.02,194.59 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='467.57,344.49 483.59,344.49 ' style='stroke-width: 1.07; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='151.19,147.29 294.19,95.60 ' style='stroke-width: 1.49; stro
+: ke-linecap: butt;' />                                                         
+> <polyline points='203.15,265.79 443.53,179.78 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='160.73,195.30 303.72,109.78 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='219.17,345.68 459.55,203.38 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='170.26,110.39 313.26,150.98 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='235.20,204.40 475.58,271.93 ' style='stroke-width: 1.49; str
+: oke-linecap: butt;' />                                                        
+< <circle cx='151.19' cy='147.29' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+> <circle cx='203.15' cy='265.79' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+< <circle cx='160.73' cy='195.30' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+> <circle cx='219.17' cy='345.68' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+< <rect x='166.16' y='106.30' width='8.19' height='8.19' style='stroke-width: 0.
+: 71; fill: #FFFFFF;' />                                                        
+> <rect x='231.10' y='200.30' width='8.19' height='8.19' style='stroke-width: 0.
+: 71; fill: #FFFFFF;' />                                                        
+< <circle cx='294.19' cy='95.60' r='4.62' style='stroke-width: 0.71; fill: #FFFF
+: FF;' />                                                                       
+> <circle cx='443.53' cy='179.78' r='4.62' style='stroke-width: 0.71; fill: #FFF
+: FFF;' />                                                                      
+< <circle cx='303.72' cy='109.78' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+> <circle cx='459.55' cy='203.38' r='4.62' style='stroke-width: 0.71; fill: #000
+: 000;' />                                                                      
+< <rect x='309.16' y='146.88' width='8.19' height='8.19' style='stroke-width: 0.
+: 71; fill: #FFFFFF;' />                                                        
+> <rect x='471.48' y='267.83' width='8.19' height='8.19' style='stroke-width: 0.
+: 71; fill: #FFFFFF;' />                                                        
+< <line x1='160.41' y1='294.14' x2='304.04' y2='294.14' style='stroke-width: 0.6
+: 4; stroke-linecap: butt;' />                                                  
+> <line x1='218.85' y1='510.14' x2='459.87' y2='510.14' style='stroke-width: 0.6
+: 4; stroke-linecap: butt;' />                                                  
+< <line x1='74.93' y1='281.09' x2='74.93' y2='13.05' style='stroke-width: 0.64; 
+: stroke-linecap: butt;' />                                                     
+> <line x1='74.94' y1='488.21' x2='74.94' y2='42.64' style='stroke-width: 0.64; 
+: stroke-linecap: butt;' />                                                     
+< <rect x='74.93' y='0.00' width='314.59' height='294.14' style='stroke-width: 0
+: .00; stroke: none;' />                                                        
+< </g>                                                                          
+< <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwzNjAuMDA=)'>                      
+< <polyline points='74.93,294.14 74.93,0.00 ' style='stroke-width: 0.00; stroke:
+:  none; stroke-linecap: butt;' />                                              
+< <text x='59.45' y='286.62' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='29.28px' lengthAdjust='spacingAndGlyphs'>-1.5</text>
+< <text x='59.45' y='233.14' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='29.28px' lengthAdjust='spacingAndGlyphs'>-1.0</text>
+< <text x='59.45' y='179.66' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='29.28px' lengthAdjust='spacingAndGlyphs'>-0.5</text>
+< <text x='59.45' y='126.18' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='23.62px' lengthAdjust='spacingAndGlyphs'>0.0</text> 
+< <text x='59.45' y='72.70' text-anchor='end' style='font-size: 17.00px; font-fa
+: mily: sans;' textLength='23.62px' lengthAdjust='spacingAndGlyphs'>0.5</text>  
+< <text x='59.45' y='19.22' text-anchor='end' style='font-size: 17.00px; font-fa
+: mily: sans;' textLength='23.62px' lengthAdjust='spacingAndGlyphs'>1.0</text>  
+< <polyline points='66.43,280.77 74.93,280.77 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='66.43,227.29 74.93,227.29 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='66.43,173.81 74.93,173.81 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='66.43,120.33 74.93,120.33 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+< <polyline points='66.43,66.85 74.93,66.85 ' style='stroke-width: 0.64; stroke-
+: linecap: butt;' />                                                            
+< <polyline points='66.43,13.37 74.93,13.37 ' style='stroke-width: 0.64; stroke-
+: linecap: butt;' />                                                            
+< <polyline points='74.93,294.14 389.52,294.14 ' style='stroke-width: 0.00; stro
+: ke: none; stroke-linecap: butt;' />                                           
+< <polyline points='160.73,302.64 160.73,294.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+< <polyline points='303.72,302.64 303.72,294.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+< <text x='160.73' y='321.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='4.72px' lengthAdjust='spacingAndGlyphs'>f</text>
+< <text x='303.72' y='321.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='14.16px' lengthAdjust='spacingAndGlyphs'>m</text
+: >                                                                             
+< <text x='232.23' y='351.49' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='79.36px' lengthAdjust='spacingAndGlyphs'>facGend
+: er</text>                                                                     
+< <text transform='translate(16.68,147.07) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 17.00px; font-family: sans;' textLength='86.91px' lengthAdjust=
+: 'spacingAndGlyphs'>contNormal</text>                                          
+< <rect x='400.48' y='-0.000000000000057' width='103.52' height='96.47' style='s
+: troke-width: 0.75; stroke: none;' />                                          
+< <rect x='400.48' y='-0.000000000000057' width='103.52' height='96.47' style='s
+: troke-width: 10.67; stroke: none;' />                                         
+< <text x='452.24' y='18.94' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='92.56px' lengthAdjust='spacingAndGlyphs'>contGamm
+: a</text>                                                                      
+< <rect x='413.60' y='26.19' width='11.34' height='21.60' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+< <circle cx='419.27' cy='36.99' r='4.62' style='stroke-width: 0.71; fill: #FFFF
+: FF;' />                                                                       
+< <rect x='413.60' y='47.79' width='11.34' height='21.60' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+< <circle cx='419.27' cy='58.59' r='4.62' style='stroke-width: 0.71; fill: #0000
+: 00;' />                                                                       
+< <rect x='413.60' y='69.39' width='11.34' height='21.60' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+< <rect x='415.18' y='76.09' width='8.19' height='8.19' style='stroke-width: 0.7
+: 1; fill: #FFFFFF;' />                                                         
+< <text x='430.42' y='42.84' style='font-size: 17.00px; font-family: sans;' text
+: Length='31.19px' lengthAdjust='spacingAndGlyphs'>Low</text>                   
+< <text x='430.42' y='64.44' style='font-size: 17.00px; font-family: sans;' text
+: Length='60.45px' lengthAdjust='spacingAndGlyphs'>Medium</text>                
+< <text x='430.42' y='86.04' style='font-size: 17.00px; font-family: sans;' text
+: Length='34.97px' lengthAdjust='spacingAndGlyphs'>High</text>                  
+> <rect x='74.94' y='20.71' width='528.84' height='489.43' style='stroke-width: 
+: 0.00; stroke: none;' />                                                       
+  </g>                                                                          
+> <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>                      
+> <polyline points='74.94,510.14 74.94,20.71 ' style='stroke-width: 0.00; stroke
+: : none; stroke-linecap: butt;' />                                             
+> <text x='59.47' y='493.74' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='29.29px' lengthAdjust='spacingAndGlyphs'>-1.5</text>
+> <text x='59.47' y='404.75' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='29.29px' lengthAdjust='spacingAndGlyphs'>-1.0</text>
+> <text x='59.47' y='315.77' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='29.29px' lengthAdjust='spacingAndGlyphs'>-0.5</text>
+> <text x='59.47' y='226.78' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='23.63px' lengthAdjust='spacingAndGlyphs'>0.0</text> 
+> <text x='59.47' y='137.79' text-anchor='end' style='font-size: 17.00px; font-f
+: amily: sans;' textLength='23.63px' lengthAdjust='spacingAndGlyphs'>0.5</text> 
+> <text x='59.47' y='48.80' text-anchor='end' style='font-size: 17.00px; font-fa
+: mily: sans;' textLength='23.63px' lengthAdjust='spacingAndGlyphs'>1.0</text>  
+> <polyline points='66.44,487.89 74.94,487.89 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='66.44,398.91 74.94,398.91 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='66.44,309.92 74.94,309.92 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='66.44,220.93 74.94,220.93 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='66.44,131.94 74.94,131.94 ' style='stroke-width: 0.64; strok
+: e-linecap: butt;' />                                                          
+> <polyline points='66.44,42.95 74.94,42.95 ' style='stroke-width: 0.64; stroke-
+: linecap: butt;' />                                                            
+> <polyline points='74.94,510.14 603.78,510.14 ' style='stroke-width: 0.00; stro
+: ke: none; stroke-linecap: butt;' />                                           
+> <polyline points='219.17,518.64 219.17,510.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+> <polyline points='459.55,518.64 459.55,510.14 ' style='stroke-width: 0.64; str
+: oke-linecap: butt;' />                                                        
+> <text x='219.17' y='537.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='4.72px' lengthAdjust='spacingAndGlyphs'>f</text>
+> <text x='459.55' y='537.32' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='14.17px' lengthAdjust='spacingAndGlyphs'>m</text
+: >                                                                             
+> <text x='339.36' y='567.49' text-anchor='middle' style='font-size: 17.00px; fo
+: nt-family: sans;' textLength='79.40px' lengthAdjust='spacingAndGlyphs'>facGend
+: er</text>                                                                     
+> <text transform='translate(16.68,265.42) rotate(-90)' text-anchor='middle' sty
+: le='font-size: 17.00px; font-family: sans;' textLength='86.93px' lengthAdjust=
+: 'spacingAndGlyphs'>contNormal</text>                                          
+> <rect x='614.74' y='20.71' width='105.26' height='116.71' style='stroke-width:
+:  0.75; stroke: none;' />                                                      
+> <rect x='614.74' y='20.71' width='105.26' height='116.71' style='stroke-width:
+:  10.67; stroke: none;' />                                                     
+> <text x='667.37' y='39.65' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='92.62px' lengthAdjust='spacingAndGlyphs'>contGamm
+: a</text>                                                                      
+> <rect x='620.22' y='46.90' width='28.35' height='28.35' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+> <circle cx='634.39' cy='61.07' r='4.62' style='stroke-width: 0.71; fill: #FFFF
+: FF;' />                                                                       
+> <rect x='620.22' y='75.24' width='28.35' height='28.35' style='stroke-width: 1
+: 0.67; stroke: none;' />                                                       
+> <circle cx='634.39' cy='89.42' r='4.62' style='stroke-width: 0.71; fill: #0000
+: 00;' />                                                                       
+> <rect x='620.22' y='103.59' width='28.35' height='28.35' style='stroke-width: 
+: 10.67; stroke: none;' />                                                      
+> <rect x='630.30' y='113.67' width='8.19' height='8.19' style='stroke-width: 0.
+: 71; fill: #FFFFFF;' />                                                        
+> <text x='654.04' y='66.92' style='font-size: 17.00px; font-family: sans;' text
+: Length='31.19px' lengthAdjust='spacingAndGlyphs'>Low</text>                   
+> <text x='654.04' y='95.26' style='font-size: 17.00px; font-family: sans;' text
+: Length='60.48px' lengthAdjust='spacingAndGlyphs'>Medium</text>                
+> <text x='654.04' y='123.61' style='font-size: 17.00px; font-family: sans;' tex
+: tLength='34.97px' lengthAdjust='spacingAndGlyphs'>High</text>                 
+> <text x='339.36' y='11.70' text-anchor='middle' style='font-size: 17.00px; fon
+: t-family: sans;' textLength='290.14px' lengthAdjust='spacingAndGlyphs'>descrip
+: tives-separate-lines-continuous</text>                                        
+  </g>                                                                          
+  </svg>                                                                        
+
+
+Failed doppelganger: inclusionprobabilities (/home/senantq/Desktop/jaspRegressionPlus/tests/testthat/_snaps/regressionlinearbayesian/inclusionprobabilities.svg)
+
+< before                                                                        
+> after                                                                         
+@@ 32,6 / 32,6 @@                                                               
+  <rect x='160.87' y='51.11' width='299.61' height='121.60' style='stroke-width:
+   1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CCCC
+  CC;' />                                                                       
+  <polyline points='552.09,324.70 552.09,203.10 ' style='stroke-width: 2.67; str
+  oke-dasharray: 14.23,14.23; stroke-linecap: butt;' />                         
+< <polyline points='552.09,172.70 552.09,51.11 ' style='stroke-width: 2.67; stro
+: ke-dasharray: 14.23,14.23; stroke-linecap: butt;' />                          
+  <polyline points='552.09,476.69 552.09,355.10 ' style='stroke-width: 2.67; str
+  oke-dasharray: 14.23,14.23; stroke-linecap: butt;' />                         
+> <polyline points='552.09,172.70 552.09,51.11 ' style='stroke-width: 2.67; stro
+: ke-dasharray: 14.23,14.23; stroke-linecap: butt;' />                          
+  <line x1='160.55' y1='507.09' x2='552.41' y2='507.09' style='stroke-width: 0.6
+  4; stroke-linecap: butt;' />                                                  
+  <line x1='141.31' y1='416.22' x2='141.31' y2='111.59' style='stroke-width: 0.6
+  4; stroke-linecap: butt;' />                                                  
+
