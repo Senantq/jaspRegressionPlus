@@ -36,7 +36,8 @@ Imports:
   grDevices,
   grid,
   stats,
-  utils
+  utils,
+  sandwich
 Remotes:
   AlexanderLyNL/bstats,
   jasp-stats/jaspAnova,
@@ -49,6 +50,5 @@ LinkingTo:
   Rcpp
 Suggests:
   jaspTools,
-  sandwich,
   testthat,
   withr

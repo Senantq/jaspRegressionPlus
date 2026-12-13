@@ -48,6 +48,7 @@ GeneralizedLinearModel(
   glmCVSeed = 42,
   glmCentilePrefix = "GLM",
   glmCluster = list(types = "unknown", value = ""),
+  glmClusters = list(types = list(), value = list()),
   glmColourLabel = "",
   glmCompareCV = FALSE,
   glmCompareModels = FALSE,
@@ -258,7 +259,11 @@ Defaults to \code{FALSE}.}
 \item{glmCompareCV, }{Uses the fold, repetition and seed settings in Predictive Validation.
 Defaults to \code{FALSE}.}
 
-\item{glmCovariance, }{Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.}
+\item{glmCovariance}{Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.}
+
+\item{glmCluster}{Legacy single cluster variable.}
+
+\item{glmClusters}{One to four independent cluster identifiers for multiCluster covariance.}
 
 \item{glmCustomPlot, }{Add styling expressions to the existing plot. Only supported ggplot2 styling calls and literal arguments are accepted; general R scripts are not executed. Ctrl+Enter applies the code.
 Defaults to \code{FALSE}.}

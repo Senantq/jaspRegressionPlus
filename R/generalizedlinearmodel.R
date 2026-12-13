@@ -69,6 +69,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     .glmIndividualOutput(jaspResults, fit, dataset, options, dispersion)
     .glmNormCasesOutput(jaspResults, fit, dataset, options, dispersion)
     .glmPercentilePlotOutput(jaspResults, fit, dataset, options, dispersion)
+    .glmMultiClusterOutput(jaspResults,fit,dataset,options)
     .glmAMEOutput(jaspResults, fit, dataset, options)
     .glmCVOutput(jaspResults, fit, dataset, options)
     .glmComparisonOutput(jaspResults, fit, dataset, options, dispersion)
@@ -94,8 +95,10 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   dependentVar <- options[["dependent"]]
   dependentVar <- dependentVar[dependentVar != ""]
 
+  clusterVars <- if (.glmOption(options,"glmCovariance","model")=="multiCluster" && options$family!="other") unique(as.character(unlist(options$glmClusters))) else character()
+  clusterVars <- clusterVars[nzchar(clusterVars)]
   return(
-    excludeNaListwise(dataset, columns = c(numericVars, factorVars, dependentVar, recursive = TRUE))
+    excludeNaListwise(dataset, columns = c(numericVars, factorVars, dependentVar, clusterVars, recursive = TRUE))
   )
 }
 
@@ -242,7 +245,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   }
 
   dependList <- c("dependent", "family", "link", "modelTerms", "interceptTerm", "weights", "offset", "otherGlmModel",
-                  "glmExplainedDeviance", "glmCovariance")
+                  "glmExplainedDeviance", "glmCovariance", "glmClusters", "glmClusters.types")
   modelSummary$dependOn(dependList)
   modelSummary$position <- position
   modelSummary$showSpecifiedColumnsOnly <- TRUE
@@ -292,7 +295,10 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       jaspResults[["modelSummary"]]$addFootnote(message)
     }
 
-    if (options[["family"]] != "other" && .glmOption(options, "glmCovariance", "model") != "model")
+    multiCluster <- options[["family"]] != "other" && .glmOption(options,"glmCovariance","model")=="multiCluster"
+    if (multiCluster) {
+      jaspResults[["modelSummary"]]$addFootnote(gettext("Likelihood and information criteria describe the working GLM. The independence-based nested-model test is withheld; see cluster-robust joint Wald tests."))
+    } else if (options[["family"]] != "other" && .glmOption(options, "glmCovariance", "model") != "model")
       jaspResults[["modelSummary"]]$addFootnote(gettext("Model comparison uses the original model-based test, not robust covariance."))
 
     # compare the nested models (null vs full) with a likelihood ratio test, or an F-test if the dispersion is estimated
@@ -353,6 +359,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       pValue       <- anovaRes[[pvalName]][[2]]
     }
 
+    if (multiCluster) { chiValue <- NA_real_; pValue <- NA_real_ }
     rows <- list(
       list(mod = "H\u2080",
            dev = devNullModel,
@@ -444,7 +451,9 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     dof <- df.residual(modelObj)
   }
 
-  useChiSquare <- .glmChiSquareGofAvailable(modelObj, options[["family"]])
+  multiCluster <- options[["family"]]!="other" && .glmOption(options,"glmCovariance","model")=="multiCluster"
+  useChiSquare <- !multiCluster && .glmChiSquareGofAvailable(modelObj, options[["family"]])
+  if (multiCluster) jaspResults[["modelFitTable"]]$addFootnote(gettext("Independence-based goodness-of-fit p-values are withheld for cluster-robust inference."))
   if (!useChiSquare) {
     jaspResults[["modelFitTable"]]$addFootnote(gettext("Chi-square tests require suitable count data and expected frequencies. Use bootstrap diagnostics where available."))
   } else {
@@ -477,7 +486,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
   estimatesTable <- createJaspTable(gettext("Coefficients"))
   estimatesTable$dependOn(optionsFromObject   = jaspResults[["modelSummary"]],
-                          options             = c("coefficientEstimate", "coefficientCi", "coefficientCiLevel", "glmLinkEffects", "glmCovariance", "glmCluster"))
+                          options             = c("coefficientEstimate", "coefficientCi", "coefficientCiLevel", "glmLinkEffects", "glmCovariance", "glmCluster", "glmClusters"))
   estimatesTable$position <- position
   estimatesTable$showSpecifiedColumnsOnly <- TRUE
 
@@ -1935,7 +1944,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
       "marginalMeansVars", "marginalMeansSd", "marginalMeansCi", "marginalMeansCiWidth",
       "marginalMeansComparison", "marginalMeansComparisonWith", "marginalMeansResponse",
       "marginalMeansContrast", "marginalMeansPAdjustment", "contrasts", "glmEmmWeights",
-      "glmEmmAverageResponse", "glmEmmPairwise", "glmEmmContrastCI", "glmEmmSlopes", "glmEmmSlopeVar", "glmEffectsScale", "glmCovariance", "glmCluster"))
+      "glmEmmAverageResponse", "glmEmmPairwise", "glmEmmContrastCI", "glmEmmSlopes", "glmEmmSlopeVar", "glmEffectsScale", "glmCovariance", "glmCluster", "glmClusters"))
     jaspResults[["emmContainer"]] <- container
   }
   .glmMarginalMeansTable(jaspResults, dataset, options, ready, position = 1)
@@ -2249,13 +2258,13 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   container$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c(
     "glmPlotX", "glmPlotGroup", "glmPlotLine", "glmPlotFacet", "glmPlotY", "glmPlotMode", "glmPlotObservations",
     "glmPlotViolins", "glmPlotJitterX", "glmPlotJitterY", "glmPlotCI", "glmPlotCILevel", "glmPlotLegend", "glmPlotXLimits", "glmPlotXMin", "glmPlotXMax",
-    "glmPlotYLimits", "glmPlotYMin", "glmPlotYMax", "glmEmmWeights", "glmCovariance", "glmCluster", .glmPlotThemeOptions()))
+    "glmPlotYLimits", "glmPlotYMin", "glmPlotYMax", "glmEmmWeights", "glmCovariance", "glmCluster", "glmClusters", .glmPlotThemeOptions()))
   jaspResults[["predictionPlot"]] <- container
   .glmCreatePlotPlaceholder(container, index = "plot", title = gettext("Fitted Model"))
   state <- jaspResults[["glmPlotSummaryCache"]]
   if (is.null(state)) {
     state <- createJaspState()
-    state$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c("glmPlotX", "glmPlotGroup", "glmPlotLine", "glmPlotFacet", "glmPlotY", "glmPlotMode", "glmPlotCILevel", "glmPlotXLimits", "glmPlotXMin", "glmPlotXMax", "glmEmmWeights", "glmCovariance", "glmCluster"))
+    state$dependOn(optionsFromObject = jaspResults[["modelSummary"]], options = c("glmPlotX", "glmPlotGroup", "glmPlotLine", "glmPlotFacet", "glmPlotY", "glmPlotMode", "glmPlotCILevel", "glmPlotXLimits", "glmPlotXMin", "glmPlotXMax", "glmEmmWeights", "glmCovariance", "glmCluster", "glmClusters"))
     jaspResults[["glmPlotSummaryCache"]] <- state
   }
   .glmInsertPlot(container[["plot"]], .glmFillPredictionPlot,
@@ -2296,7 +2305,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   }
   averageResponse <- response && mode == "marginalResponse"
   ci <- .glmOption(options, "glmPlotCILevel", 0.95)
-  key <- list(vars = vars, at = at, mode = mode, response = response, ci = ci, weights = .glmEmmWeights(options), covariance = .glmOption(options, "glmCovariance", "model"), cluster = .glmOption(options, "glmCluster", ""))
+  key <- list(vars = vars, at = at, mode = mode, response = response, ci = ci, weights = .glmEmmWeights(options), covariance = .glmOption(options, "glmCovariance", "model"), cluster = .glmOption(options, "glmCluster", ""), clusters = .glmOption(options, "glmClusters", character()))
   cached <- if (is.null(cache)) NULL else cache$object
   if (!is.null(cached) && identical(cached$key, key)) out <- cached$value else {
     grid <- .glmReferenceGrid(model, dataset, at, options)
@@ -2439,6 +2448,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 .glmCovarianceMatrix <- function(fit, dataset, options) {
   method <- .glmOption(options, "glmCovariance", "model")
   if (method == "model") return(stats::vcov(fit))
+  if (method == "multiCluster") return(.glmMultiClusterResult(fit,dataset,options)$vcov)
   x <- stats::model.matrix(fit); n <- nrow(x); p <- ncol(x)
   w <- fit$prior.weights; mu <- stats::fitted(fit); y <- fit$y
   fam <- stats::family(fit); dmu <- fam$mu.eta(fit$linear.predictors); v <- fam$variance(mu)
@@ -2472,7 +2482,9 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
 
 .glmCovarianceNote <- function(options) {
   method <- .glmOption(options, "glmCovariance", "model")
-  if (method == "cluster") {
+  if (method == "multiCluster") {
+    gettext("Multi-dimensional cluster-robust HC1 covariance; asymptotic Wald inference. Few clusters can be unreliable.")
+  } else if (method == "cluster") {
     gettext("Cluster-robust covariance; asymptotic Wald inference. Few clusters can be unreliable.")
   } else if (method != "model") gettextf("%s covariance; asymptotic Wald inference.", method) else gettext("Model-based covariance.")
 }
@@ -3010,7 +3022,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   target <- .glmOption(options, "glmAMETarget", "observed")
   title <- if (target == "observed") gettext("Average Marginal Effects") else if (target == "reference") gettext("Effects at Reference Profile") else gettext("Effects at Individual Profile")
   tab <- .glmNewTable(jaspResults, "populationEffects", title, 14,
-    c("glmAME", "glmAMEVar", "glmAMEMeasure", "glmAMEFinite", "glmAMEStep", "glmAMECI", "glmAMETarget", "glmNormValues", "glmNormOffset", "glmVariableDispersion", "glmUseVariableDispersion", "glmCovariance", "glmCluster", "marginalMeansPAdjustment"))
+    c("glmAME", "glmAMEVar", "glmAMEMeasure", "glmAMEFinite", "glmAMEStep", "glmAMECI", "glmAMETarget", "glmNormValues", "glmNormOffset", "glmVariableDispersion", "glmUseVariableDispersion", "glmCovariance", "glmCluster", "glmClusters", "marginalMeansPAdjustment"))
   ans <- tryCatch(.glmPopulationEffects(fit, dataset, options), error = function(e) e)
   if (inherits(ans, "error")) { tab$setError(conditionMessage(ans)); return() }
   ci <- 100 * .glmOption(options, "glmAMECI", .95)
@@ -3574,6 +3586,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
     lr[!is.na(lr) & lr < -1e-5] <- NA_real_; lr <- pmax(lr, 0)
     p <- rep(NA_real_, length(df)); ok <- which(!is.na(lr) & !is.na(df) & df > 0)
     p[ok] <- stats::pchisq(lr[ok], df[ok], lower.tail = FALSE)
+    if (.glmOption(options,"glmCovariance","model")=="multiCluster") { p[] <- NA_real_; tab$addFootnote(gettext("Independence-based likelihood-ratio p-values are withheld for cluster-robust inference.")) }
     aic <- -2*vals[, "ll"]+2*vals[, "k"]
     out <- data.frame(model = names, k = vals[, "k"], ll = vals[, "ll"], AIC = aic,
       BIC = -2*vals[, "ll"]+log(nrow(x1))*vals[, "k"], deltaAIC = aic-min(aic), LR = lr, df = df, p = p)
@@ -4023,4 +4036,45 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
   jaspResults[["diagnosticsContainer"]][["qqEnvelope"]] <- box
   .glmCreatePlotPlaceholder(box,index="plot",title=gettext("Classical GLM: Residual Q-Q Plot"))
   .glmInsertPlot(box[["plot"]],.glmFillQQEnvelope,model=fit,options=options)
+}
+
+# Cluster-robust output for the new independent cluster selector.
+.glmMultiCluster <- function(fit,dataset,options) {
+  groups <- unique(as.character(unlist(options[["glmClusters"]])))
+  groups <- groups[nzchar(groups)]
+  if (!length(groups)) stop(gettext("Choose at least one clustering variable."))
+  data <- .glmAlignedData(fit,dataset)
+  if (!all(groups %in% names(data))) stop(gettext("Some selected cluster identifiers are unavailable."))
+  .plusClusterCovariance(fit,data[,groups,drop=FALSE])
+}
+
+.glmMultiClusterResult <- function(fit,dataset,options) {
+  # The state is invalidated by changes in cluster selection and the fitted GLM.
+  stored <- attr(fit,"plusClusterResult",exact=TRUE)
+  if (inherits(stored,"error")) stop(conditionMessage(stored))
+  if (!is.null(stored)) return(stored)
+  .glmMultiCluster(fit,dataset,options)
+}
+
+.glmMultiClusterOutput <- function(jaspResults,fit,dataset,options) {
+  if (.glmOption(options,"glmCovariance","model")!="multiCluster" || !is.null(jaspResults[["clusterRobust"]])) return(invisible(NULL))
+  box <- createJaspContainer(gettext("Cluster-robust inference"))
+  box$position <- 19L
+  box$dependOn(optionsFromObject=jaspResults[["modelSummary"]],options=c("glmCovariance","glmClusters"))
+  jaspResults[["clusterRobust"]] <- box
+  tryCatch({
+    s <- .glmMultiClusterResult(fit,dataset,options)
+    tab <- createJaspTable(gettext("Cluster dimensions")); box[["clusters"]] <- tab
+    .glmAddData(tab,data.frame(dimension=names(s$counts),clusters=unname(s$counts)),c(gettext("Grouping factor"),gettext("Number of clusters")))
+    tab$addFootnote(gettextf("Fitted observations: %d. HC1 covariance with cluster-count correction. Inference uses asymptotic Wald reference distributions.",stats::nobs(fit)))
+    if(s$few) tab$addFootnote(gettext("At least one dimension has fewer than 30 clusters. This heuristic flags possible unreliability with few or unbalanced clusters; it does not establish a validity threshold."))
+    tab$addFootnote(gettext("Working distribution, individual percentiles, predictive intervals, residual diagnostics and likelihood-based criteria are not made cluster-robust by this covariance. Independence-based significance tests must not be interpreted as robust."))
+    w <- .plusClusterWaldTerms(fit,s$vcov)
+    if(!is.null(w)) {
+      t <- createJaspTable(gettext("Joint Wald tests of coefficient blocks")); box[["terms"]] <- t
+      .glmAddData(t,w,c(gettext("Term"),"df",gettext("Chi-square"),"p"),"p")
+      t$addFootnote(gettext("Each test sets the design columns of its term jointly to zero, conditional on the other columns. Interpretation depends on coding and interactions. Singular covariance blocks are not tested."))
+    }
+  },error=function(e) box$setError(conditionMessage(e)))
+  invisible(NULL)
 }

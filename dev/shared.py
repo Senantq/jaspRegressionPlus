@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib, sys, shutil
 root = Path(__file__).resolve().parents[1]
 peer = root.parent / ('jaspMixedModelsPlus' if root.name == 'jaspRegressionPlus' else 'jaspRegressionPlus')
-files = ['ResidualDependence.R', 'conditionalDiagnostics.R']
+files = ['ResidualDependence.R', 'conditionalDiagnostics.R', 'ClusterRobust.R']
 mode = sys.argv[1] if len(sys.argv)>1 else 'check'
 if mode not in ('check','push'): raise SystemExit('shared check | shared push (current checkout -> peer)')
 if not peer.is_dir(): raise SystemExit(f'Missing sibling checkout: {peer}')

@@ -3,7 +3,7 @@ jasp_jobs <- function() {
   cores <- suppressWarnings(parallel::detectCores(logical = TRUE))
   if (length(cores) != 1L || is.na(cores) || cores < 1L) cores <- 1L
   if (Sys.info()[["sysname"]] == "Linux" && nzchar(Sys.which("nproc"))) {
-    available <- tryCatch(suppressWarnings(as.integer(system2("nproc", stdout = TRUE))),
+    available <- tryCatch(suppressWarnings(as.integer(system2("env", c("-u", "OMP_NUM_THREADS", "-u", "OMP_THREAD_LIMIT", "nproc"), stdout = TRUE))),
                           error = function(e) NA_integer_)
     if (length(available) == 1L && !is.na(available) && available > 0L)
       cores <- min(cores, available)
@@ -20,16 +20,7 @@ jasp_jobs <- function() {
       stop("JASP_JOBS must be a positive integer.")
     return(as.integer(min(cores, as.integer(override))))
   }
-  jobs <- max(1L, cores - 4L)
-  # Linux memory safeguard: allow roughly 2 GiB available per compiler process.
-  # This is a conservative heuristic, not a guarantee against OOM.
-  if (file.exists("/proc/meminfo")) {
-    line <- grep("^MemAvailable:", readLines("/proc/meminfo", warn = FALSE), value = TRUE)
-    if (length(line) == 1L) {
-      kib <- suppressWarnings(as.numeric(sub("^MemAvailable:[[:space:]]*([0-9]+).*", "\\1", line)))
-      if (is.finite(kib)) jobs <- min(jobs, max(1L, floor(kib / (2 * 1024^2))))
-    }
-  }
+  jobs <- cores
   as.integer(jobs)
 }
 
@@ -41,7 +32,7 @@ jasp_configure_jobs <- function(mode = c("compile", "packages", "test")) {
   # respect RENV_CONFIG_INSTALL_JOBS, set to one for compile mode.
   if (mode == "compile") {
     options(Ncpus = 1L, renv.config.install.jobs = 1L)
-    Sys.setenv(MAKEFLAGS = paste0("-j", jobs), RENV_CONFIG_INSTALL_JOBS = "1")
+    Sys.setenv(MAKEFLAGS = paste0("-j", jobs), CMAKE_BUILD_PARALLEL_LEVEL = as.character(jobs), RENV_CONFIG_INSTALL_JOBS = "1")
   } else if (mode == "packages") {
     options(Ncpus = jobs, renv.config.install.jobs = jobs)
     Sys.setenv(MAKEFLAGS = "-j1", RENV_CONFIG_INSTALL_JOBS = as.character(jobs))

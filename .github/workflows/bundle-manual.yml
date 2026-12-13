@@ -35,10 +35,19 @@ jobs:
       - name: Build candidate bundle
         shell: Rscript {0}
         env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
           GITHUB_PAT: ${{ github.token }}
           TOOLS_REF: ${{ inputs.tools_ref }}
           TARGET_VERSION: ${{ inputs.target_version }}
         run: |
+          jobs <- suppressWarnings(parallel::detectCores(logical=TRUE))
+          if (length(jobs)!=1L || is.na(jobs) || jobs<1L) jobs <- 1L
+          if (requireNamespace('parallelly', quietly=TRUE)) jobs <- min(jobs, parallelly::availableCores())
+          Sys.setenv(MAKEFLAGS=paste0('-j',jobs), CMAKE_BUILD_PARALLEL_LEVEL=as.character(jobs), RENV_CONFIG_INSTALL_JOBS='1')
+          options(Ncpus=1L,renv.config.install.jobs=1L,warn=1)
+          message('Compiler workers: ',jobs)
           ref <- Sys.getenv('TOOLS_REF')
           stopifnot(grepl('^[0-9a-f]{40}$', ref))
           install.packages('remotes', repos='https://cloud.r-project.org')

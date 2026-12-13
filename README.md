@@ -248,3 +248,9 @@ to report problems or suggest improvements.
 ## Developer resources
 
 [Development guide](dev/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## Extended statistical documentation / Documentation statistique
+
+[English and French analysis guide](inst/help/GeneralizedLinearModel.md) · [Guide en français](inst/help/GeneralizedLinearModel_fr.md)
+
+The extended analysis supports cluster-robust GLM inference using one to four grouping dimensions. The French guide covers the added Plus features; original JASP documentation remains available. This is a working-mean alternative, not a numerically equivalent substitute for a mixed model.

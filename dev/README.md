@@ -38,3 +38,7 @@ A file lock prevents concurrent builds from modifying the shared library.
 
 Removing this generated tool library forces a fresh toolchain installation.
 It does not remove installed JASP developer modules.
+
+## Compilation resources
+
+By default, local compilation uses every logical CPU available to the process. No fixed four-CPU cap or CPU-affinity change is imposed. `JASP_JOBS` optionally sets a lower total worker budget. For example, `JASP_JOBS=8 bash dev/jasp bundle` requests eight workers, subject to the existing operating-system constraints. Package installation is sequential by default, allowing a single package compilation to use the entire worker budget. To request parallel package installation where supported, set `JASP_PACKAGE_JOBS` (e.g. `JASP_PACKAGE_JOBS=3 bash dev/jasp bundle`); the Make/CMake worker budget is divided between package jobs. Support for package-level parallelism depends on the installer, and some build stages remain serial. Numerical-library threads are restricted only inside build processes to avoid nested parallelism. No memory-based worker cap is imposed: reduce `JASP_JOBS` if the build exhausts RAM. Windows/macOS workflows detect the available runner CPUs dynamically. The shared toolchain remains versioned and locked between builds; runtime dependencies remain isolated. No automated statistical tests are launched.

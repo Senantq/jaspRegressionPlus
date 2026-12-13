@@ -14,6 +14,9 @@ if [[ "$mode" == launch ]]; then
     [[ -f "$lib/jaspRegressionPlus/Description.qml" ]] || fail 'Install Regression Plus first.'
     exec flatpak run --branch="$branch" "$app"
 fi
+if [[ "$mode" == prepare || "$mode" == install || "$mode" == all ]]; then
+    source "$root/dev/build-resources.sh"
+fi
 [[ "$branch" == beta ]] || fail 'This workflow is validated only for beta; use a separate workflow for stable.'
 command -v flatpak >/dev/null || fail 'Flatpak not found.'
 flatpak info "$app//$branch" >/dev/null

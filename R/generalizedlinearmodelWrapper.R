@@ -24,7 +24,7 @@
 #'  The systematic component specifies how the explanatory variables relate to the mean of the response. For example, in binary logistic regression, the logit link function is used to map the responses (i.e. probabilities) to the linear combination of predictors (i.e. linear predictor).
 #' ## Family and link
 #' The following table summarizes the available distributions, also called families, and link functions, as well as the suitable type of response data. The asterisk * indicates the canonical/default link function for a specific family.
-#' 
+#'
 #' - Bernoulli
 #' 	- Links: Logit*, Probit, Cauchit, Complementary log-log, log.
 #' 	- Response type: Proportions, counts.
@@ -84,7 +84,9 @@
 #'    Defaults to \code{FALSE}.
 #' @param glmCompareCV, Uses the fold, repetition and seed settings in Predictive Validation.
 #'    Defaults to \code{FALSE}.
-#' @param glmCovariance, Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.
+#' @param glmCovariance Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.
+#' @param glmCluster Legacy single cluster variable.
+#' @param glmClusters Independent selection of one to four cluster identifiers for the multiCluster method.
 #' @param glmCustomPlot, Add styling expressions to the existing plot. Only supported ggplot2 styling calls and literal arguments are accepted; general R scripts are not executed. Ctrl+Enter applies the code.
 #'    Defaults to \code{FALSE}.
 #' @param glmDiagnosticsPage, Switch between option groups. Selected diagnostics remain active.
@@ -238,6 +240,7 @@ GeneralizedLinearModel <- function(
           glmCVSeed = 42,
           glmCentilePrefix = "GLM",
           glmCluster = list(types = "unknown", value = ""),
+          glmClusters = list(types = list(), value = list()),
           glmColourLabel = "",
           glmCompareCV = FALSE,
           glmCompareModels = FALSE,
@@ -417,7 +420,7 @@ GeneralizedLinearModel <- function(
       }
       options$formula <- jaspBase::jaspFormula(formula, data)
    }
-   optionsWithFormula <- c("isNuisance", "contrasts", "covariates", "dependent", "factors", "family", "formulaExportFormat", "formulaExportModel", "glmAMEMeasure", "glmAMETarget", "glmAMEVar", "glmCVGroup", "glmCVModel", "glmCluster", "glmCovariance", "glmCustomPlotCode", "glmDiagnosticsPage", "glmDispersionPredictors", "glmEffectsScale", "glmEmmSlopeVar", "glmEmmWeights", "glmIndividualCIMethod", "glmPalette", "glmPercentileCIMethod", "glmPlotFacet", "glmPlotGroup", "glmPlotLegend", "glmPlotLine", "glmPlotMode", "glmPlotTheme", "glmPlotX", "glmPlotY", "glmQQEnvelopeResidual", "glmQQEnvelopeType", "glmThemeBase", "marginalMeansPAdjustment", "marginalMeansVars", "modelTerms", "offset", "otherGlmModel", "weights")
+   optionsWithFormula <- c("isNuisance", "contrasts", "covariates", "dependent", "factors", "family", "formulaExportFormat", "formulaExportModel", "glmAMEMeasure", "glmAMETarget", "glmAMEVar", "glmCVGroup", "glmCVModel", "glmCluster", "glmClusters", "glmCovariance", "glmCustomPlotCode", "glmDiagnosticsPage", "glmDispersionPredictors", "glmEffectsScale", "glmEmmSlopeVar", "glmEmmWeights", "glmIndividualCIMethod", "glmPalette", "glmPercentileCIMethod", "glmPlotFacet", "glmPlotGroup", "glmPlotLegend", "glmPlotLine", "glmPlotMode", "glmPlotTheme", "glmPlotX", "glmPlotY", "glmQQEnvelopeResidual", "glmQQEnvelopeType", "glmThemeBase", "marginalMeansPAdjustment", "marginalMeansVars", "modelTerms", "offset", "otherGlmModel", "weights")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

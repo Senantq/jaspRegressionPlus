@@ -272,6 +272,8 @@
     jaspBase::.quitAnalysis(msg)
   }
 
+  if (options$family != "other" && .glmOption(options,"glmCovariance","model")=="multiCluster")
+    attr(fullModel,"plusClusterResult") <- tryCatch(.glmMultiCluster(fullModel,dataset,options),error=function(e) e)
   glmModels <- list("nullModel" = nullModel,
                     "fullModel" = fullModel)
   # combine both models

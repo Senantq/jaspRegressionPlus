@@ -27,12 +27,12 @@ import "./common"		as Common
 
 // All Analysis forms must be built with the From QML item
 Form
-{   
+{
 	info: qsTr("A generalized linear model (GLM) is a flexible extension of ordinary linear regression. A widely used GLM is binary logistic regression. Generally speaking, a GLM consists of a random component and a systematic component:\n") +
     " The random component specifies an appropriate probability distribution for the response variable. For example, a binomial distribution is appropriate for proportions of a total.\n" +
     " The systematic component specifies how the explanatory variables relate to the mean of the response. For example, in binary logistic regression, the logit link function is used to map the responses (i.e. probabilities) to the linear combination of predictors (i.e. linear predictor).\n" +
-	"## " + qsTr("Family and link") + "\n" + "The following table summarizes the available distributions, also called families, and link functions, as well as the suitable type of response data. The asterisk * indicates the canonical/default link function for a specific family.\n" + "\n" + 
-	"- Bernoulli\n" + "\t" + "- Links: Logit*, Probit, Cauchit, Complementary log-log, log.\n" + "\t" + "- Response type: Proportions, counts.\n" + 
+	"## " + qsTr("Family and link") + "\n" + "The following table summarizes the available distributions, also called families, and link functions, as well as the suitable type of response data. The asterisk * indicates the canonical/default link function for a specific family.\n" + "\n" +
+	"- Bernoulli\n" + "\t" + "- Links: Logit*, Probit, Cauchit, Complementary log-log, log.\n" + "\t" + "- Response type: Proportions, counts.\n" +
 	"- Binomial\n" + "\t" + "- Links: Logit*, Probit, Cauchit, Complementary Log-Log, Log.\n" + "\t" + "- Response type: Proportions, counts.\n" +
 	"- Gaussian\n" + "\t" + "- Links: Identity*, Log, Inverse.\n" + "\t" + "- Response type: Continuous.\n" +
 	"- Gamma\n" + "\t" + "- Links: Identity, Log, Inverse*.\n" + "\t" + "- Response type: Positive continuous.\n" +
@@ -41,8 +41,8 @@ Form
 	"## " + qsTr("Assumptions") + "\n" + "- Lack of outliers: All responses were generated from the same process, so that the same model is appropriate for all the observations.\n" +
     "- Independence: The responses are independent of each other.\n" + "- Distribution: The responses come from the specified EDM.\n" + "- Link function: The correct link function is used.\n" +
 	"- Linearity: All important explanatory variables are included, and each explanatory variable is included in the linear predictor on the correct scale.\n" + "- Variance function: The correct variance function is used.\n" +
-	"- Dispersion parameter: The dispersion parameter is constant only when a constant-dispersion model is specified.\n" + "## " + qsTr("Input") 
-	
+	"- Dispersion parameter: The dispersion parameter is constant only when a constant-dispersion model is specified.\n" + "## " + qsTr("Input")
+
 	id: form
 	property int analysis:	Common.Type.Analysis.GLM
 	property int framework:	Common.Type.Framework.Classical
@@ -57,7 +57,7 @@ Form
 	Common.GlmInputComponent {id: input}
 
 	Section
-	{   
+	{
 		title: qsTr("Model")
 
 		VariablesForm
@@ -68,7 +68,7 @@ Form
 			{
 				name: 	"availableTerms"
 				title: 	qsTr("Components")
-				info: qsTr("All the independent variables and covariates that can be included in the model.") 
+				info: qsTr("All the independent variables and covariates that can be included in the model.")
 				source: ['covariates', 'factors']
 				width: 	parent.width / 4
 			}
@@ -82,7 +82,7 @@ Form
 			info: qsTr("Selected by default. This adds an intercept term to the model.")
 			checked:	true
 		}
-	
+
     Group {
         title: qsTr("Dispersion model")
         enabled: input.otherFamilyNotSelected
@@ -134,13 +134,26 @@ Form
                           { label: "HC0", value: "HC0" }, { label: "HC1", value: "HC1" },
                           { label: "HC2", value: "HC2" }, { label: "HC3", value: "HC3" },
                           { label: "HC4", value: "HC4" },
-                          { label: qsTr("Cluster-robust (one-way)"), value: "cluster" } ]
+                          { label: qsTr("Cluster-robust (one-way)"), value: "cluster" },
+                          { label: qsTr("Cluster-robust (one or more dimensions)"), value: "multiCluster" } ]
                 info: qsTr("Robust covariance affects coefficient and effect inference, not the fitted distribution or likelihood tests.")
             }
             DropDown {
                 name: "glmCluster"; label: qsTr("Cluster variable")
                 source: "factors"; addEmptyValue: true
                 visible: glmCovariance.currentValue === "cluster"
+            }
+            VariablesForm {
+                visible: glmCovariance.currentValue === "multiCluster"
+                enabled: visible
+                preferredHeight: jaspTheme.smallDefaultVariablesFormHeight
+                AvailableVariablesList { name: "glmClusterAvailable"; title: qsTr("Available variables") }
+                AssignedVariablesList {
+                    name: "glmClusters"; title: qsTr("Cluster identifiers (1 to 4)")
+                    allowedColumns: ["nominal", "ordinal"]
+                    allowTypeChange: true
+                    info: qsTr("Select crossed or nested grouping identifiers. They are not added as predictors. Use unique identifiers for nested units; few clusters may make asymptotic inference unreliable.")
+                }
             }
         }
 
@@ -312,7 +325,7 @@ Form
 }
 
 			CheckBox { info: qsTr("Examine the spread of standardised residuals across fitted values. The response variance need not be constant in a GLM."); name: "glmScaleLocation"; label: qsTr("Scale-location plot") }
-			CheckBox { info: qsTr("Look for systematic changes across observation order. This plot is useful only when the row order has a meaningful interpretation."); name: "glmResidualOrder"; label: qsTr("Residual dependence (included observation order)") 
+			CheckBox { info: qsTr("Look for systematic changes across observation order. This plot is useful only when the row order has a meaningful interpretation."); name: "glmResidualOrder"; label: qsTr("Residual dependence (included observation order)")
                 IntegerField { name: "glmDependenceMaxLag"; label: qsTr("Maximum lag"); defaultValue: 10; min: 1; max: 100 }
             }
 		}
@@ -378,7 +391,7 @@ Form
 			CheckBox { name: "tolerance";	label: qsTr("Tolerance"); info: qsTr("Indicates how much of a predictor’s variance is not explained by other predictors.")	}
 			CheckBox { name: "vif";			label: qsTr("VIF")	; info: qsTr("Variance inflation factor, which indicates how much variance of a predictor is inflated by multicollinearity among the predictor variables.")		}
 		}
-	
+
 		Group
 		{
 			title:   qsTr("Proportional odds")
@@ -699,10 +712,9 @@ Form
 
 
 
-	Common.ExportFreq 
-	{  
-		enabled: input.otherFamilyNotSelected 
+	Common.ExportFreq
+	{
+		enabled: input.otherFamilyNotSelected
 		id: exportComponent
 	}
 }
-

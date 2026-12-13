@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/build-resources.sh"
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 mode=${1:?build or bundle}
 pkg=$(awk '/^Package:/{print $2}' "$root/DESCRIPTION")
@@ -42,7 +43,7 @@ printf 'commit=%s\n' "$(git -C "$root" rev-parse HEAD)" > "$run/result/build-inf
 flatpak info "org.jaspstats.JASP//$branch" >> "$run/result/build-info.txt"
 printf 'Build workspace: %s\n' "$run"
 exec > >(tee "$run/build.log") 2>&1
-r() { flatpak run --branch="$branch" --devel --env=USE_BUNDLED_LIBUV=1 --env=R_LIBS_USER="$tools" --env=R_LIBS_SITE= --env=R_LIBS= --env=R_MAKEVARS_USER=/dev/null --env=RENV_CONFIG_AUTOLOADER_ENABLED=false --env=MAKEFLAGS="-j${JASP_JOBS:-1}" --command=/app/lib64/R/bin/Rscript org.jaspstats.JASP --vanilla "$@"; }
+r() { flatpak run --branch="$branch" --devel --env=USE_BUNDLED_LIBUV=1 --env=R_LIBS_USER="$tools" --env=R_LIBS_SITE= --env=R_LIBS= --env=R_MAKEVARS_USER=/dev/null --env=RENV_CONFIG_AUTOLOADER_ENABLED=false --env=MAKEFLAGS="$MAKEFLAGS" --env=RENV_CONFIG_INSTALL_JOBS="$JASP_PACKAGE_JOBS" --env=CMAKE_BUILD_PARALLEL_LEVEL="$JASP_MAKE_JOBS" --env=JASP_JOBS="$JASP_JOBS" --env=JASP_PACKAGE_JOBS="$JASP_PACKAGE_JOBS" --env=JASP_MAKE_JOBS="$JASP_MAKE_JOBS" --env=OMP_NUM_THREADS=1 --env=OMP_THREAD_LIMIT=1 --env=OPENBLAS_NUM_THREADS=1 --env=MKL_NUM_THREADS=1 --env=BLIS_NUM_THREADS=1 --command=/app/lib64/R/bin/Rscript org.jaspstats.JASP --vanilla "$@"; }
 case "$mode" in
  build) r - "$run/source/$pkg" "$run/result" <<'RS'
 a <- commandArgs(TRUE); setwd(a[2]); quit(status=system2(file.path(R.home('bin'),'R'),c('CMD','build','--no-build-vignettes','--no-manual','--no-resave-data',shQuote(a[1]))))
@@ -52,7 +53,7 @@ RS
  [[ $JASP_MODULE_TOOLS_REF =~ ^[0-9a-f]{40}$ ]] || exit 2
  r - "$run/source/$pkg" "$run/work" "$run/result" "$tools" "$JASP_MODULE_TOOLS_REF" "${JASP_TARGET_VERSION:-development}" "$mode" <<'RS'
 a <- commandArgs(TRUE); .libPaths(c(a[4],.Library),include.site=FALSE)
-options(repos=c(CRAN='https://cloud.r-project.org'))
+options(repos=c(CRAN='https://cloud.r-project.org'),Ncpus=as.integer(Sys.getenv('JASP_PACKAGE_JOBS','1')),renv.config.install.jobs=as.integer(Sys.getenv('JASP_PACKAGE_JOBS','1')),warn=1)
 if (!requireNamespace('remotes', quietly=TRUE))
     install.packages('remotes', lib=a[4])
 
