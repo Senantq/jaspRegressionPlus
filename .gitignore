@@ -80,3 +80,7 @@ _processedLockFile.lock
 # Generated distribution artifacts
 *.JASPModule
 /bundles_build/
+
+# Python cache
+__pycache__/
+*.pyc
